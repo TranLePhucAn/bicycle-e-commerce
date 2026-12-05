@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { getRoleLabel } from '../../services/permissions';
 import {
     getUserAddresses,
     saveAddress,
@@ -20,12 +21,10 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
 
     const [activeTab, setActiveTab] = useState<'profile' | 'addresses' | 'password'>('profile');
 
-    // Profile State
     const [name, setName] = useState(user?.name || '');
     const [phone, setPhone] = useState(user?.phone || '');
     const [isSavingProfile, setIsSavingProfile] = useState(false);
 
-    // Address State
     const [addresses, setAddresses] = useState<AddressItem[]>([]);
     const [showAddressModal, setShowAddressModal] = useState(false);
     const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
@@ -39,7 +38,6 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
         isDefault: false,
     });
 
-    // Password State
     const [oldPassword, setOldPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
@@ -49,9 +47,11 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
         if (user) {
             setName(user.name || '');
             setPhone(user.phone || '');
-            setAddresses(getUserAddresses(user.id));
+            getUserAddresses(user.id).then(setAddresses).catch((error) => {
+                showToast(error instanceof Error ? error.message : 'Không thể tải sổ địa chỉ.', 'danger');
+            });
         }
-    }, [user]);
+    }, [user, showToast]);
 
     const handleSaveProfile = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -93,12 +93,12 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
         setShowAddressModal(true);
     };
 
-    const handleSaveAddress = (e: React.FormEvent) => {
+    const handleSaveAddress = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!user) return;
         try {
-            saveAddress(user.id, addrForm, editingAddressId || undefined);
-            setAddresses(getUserAddresses(user.id));
+            await saveAddress(user.id, addrForm, editingAddressId || undefined);
+            setAddresses(await getUserAddresses(user.id));
             setShowAddressModal(false);
             showToast(editingAddressId ? 'Đã cập nhật địa chỉ!' : 'Đã thêm địa chỉ mới!', 'success');
         } catch (err) {
@@ -106,18 +106,26 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
         }
     };
 
-    const handleDeleteAddress = (id: string) => {
+    const handleDeleteAddress = async (id: string) => {
         if (!user || !window.confirm('Bạn có chắc muốn xóa địa chỉ này?')) return;
-        deleteAddress(user.id, id);
-        setAddresses(getUserAddresses(user.id));
-        showToast('Đã xóa địa chỉ thành công.', 'info');
+        try {
+            await deleteAddress(user.id, id);
+            setAddresses(await getUserAddresses(user.id));
+            showToast('Đã xóa địa chỉ thành công.', 'info');
+        } catch (error) {
+            showToast(error instanceof Error ? error.message : 'Không thể xóa địa chỉ.', 'danger');
+        }
     };
 
-    const handleSetDefaultAddress = (id: string) => {
+    const handleSetDefaultAddress = async (id: string) => {
         if (!user) return;
-        setDefaultAddress(user.id, id);
-        setAddresses(getUserAddresses(user.id));
-        showToast('Đã đổi địa chỉ mặc định!', 'success');
+        try {
+            await setDefaultAddress(user.id, id);
+            setAddresses(await getUserAddresses(user.id));
+            showToast('Đã đổi địa chỉ mặc định!', 'success');
+        } catch (error) {
+            showToast(error instanceof Error ? error.message : 'Không thể đổi địa chỉ mặc định.', 'danger');
+        }
     };
 
     const handleChangePassword = async (e: React.FormEvent) => {
@@ -163,7 +171,6 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
             </div>
 
             <div className="row g-4">
-                {/* Sidebar menu */}
                 <div className="col-12 col-md-4 col-lg-3">
                     <div className="list-group shadow-sm rounded-3">
                         <button
@@ -204,9 +211,7 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
                     </div>
                 </div>
 
-                {/* Content Panel */}
                 <div className="col-12 col-md-8 col-lg-9">
-                    {/* Tab 1: Hồ sơ */}
                     {activeTab === 'profile' && (
                         <div className="card border-0 shadow-sm rounded-3">
                             <div className="card-header bg-white py-3 border-bottom">
@@ -248,7 +253,7 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
                                         <label className="form-label fw-semibold">Hạng thành viên</label>
                                         <div>
                                             <span className="badge bg-warning text-dark px-3 py-2 fs-6">
-                                                <i className="fa-solid fa-crown me-1"></i> {user?.role || 'Thành viên'}
+                                                <i className="fa-solid fa-crown me-1"></i> {getRoleLabel(user?.role)}
                                             </span>
                                         </div>
                                     </div>
@@ -264,7 +269,7 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
                         </div>
                     )}
 
-                    {/* Tab 2: Sổ địa chỉ */}
+                    {/* Sổ địa chỉ */}
                     {activeTab === 'addresses' && (
                         <div className="card border-0 shadow-sm rounded-3">
                             <div className="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -350,7 +355,7 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
                         </div>
                     )}
 
-                    {/* Tab 3: Đổi mật khẩu */}
+                    {/* Đổi mật khẩu */}
                     {activeTab === 'password' && (
                         <div className="card border-0 shadow-sm rounded-3">
                             <div className="card-header bg-white py-3 border-bottom">
@@ -405,7 +410,6 @@ export default function AccountPage({ onGoHome }: AccountPageProps) {
                 </div>
             </div>
 
-            {/* Modal Thêm/Sửa Địa chỉ */}
             {showAddressModal && (
                 <div
                     className="modal show d-block"

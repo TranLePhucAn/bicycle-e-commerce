@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
+import { readCollection, writeCollection, type FakeRecord } from '../services/fakeApi';
 
 interface WishlistContextType {
     wishlistItems: any[];
@@ -9,6 +10,13 @@ interface WishlistContextType {
     toggleWishlist: (bike: any) => boolean;
     removeFromWishlist: (bikeId: string | number) => void;
     clearWishlist: () => void;
+}
+
+interface FavoriteRecord extends FakeRecord {
+    id: string;
+    userId: string;
+    productId: string;
+    product: any;
 }
 
 const WishlistContext = createContext<WishlistContextType>({
@@ -37,8 +45,27 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
             return;
         }
         try {
-            const saved = localStorage.getItem(userKey);
-            setWishlistItems(saved ? JSON.parse(saved) : []);
+            const userId = user?.id || user?.email || user?.username;
+            const favorites = readCollection<FavoriteRecord>('favorites');
+            let savedItems = favorites.filter((favorite) => favorite.userId === userId).map((favorite) => favorite.product);
+            if (savedItems.length === 0) {
+                const legacy = localStorage.getItem(userKey);
+                const parsedLegacy = legacy ? JSON.parse(legacy) : [];
+                if (Array.isArray(parsedLegacy) && parsedLegacy.length > 0) {
+                    savedItems = parsedLegacy;
+                    writeCollection('favorites', [
+                        ...favorites,
+                        ...savedItems.map((product) => ({
+                            id: `${userId}-${product.id}`,
+                            userId,
+                            productId: String(product.id),
+                            product,
+                        })),
+                    ]);
+                    localStorage.removeItem(userKey);
+                }
+            }
+            setWishlistItems(savedItems);
         } catch {
             setWishlistItems([]);
         }
@@ -48,7 +75,17 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         setWishlistItems(items);
         if (userKey) {
             try {
-                localStorage.setItem(userKey, JSON.stringify(items));
+                const userId = user?.id || user?.email || user?.username;
+                const favorites = readCollection<FavoriteRecord>('favorites');
+                writeCollection('favorites', [
+                    ...favorites.filter((favorite) => favorite.userId !== userId),
+                    ...items.map((product) => ({
+                        id: `${userId}-${product.id}`,
+                        userId,
+                        productId: String(product.id),
+                        product,
+                    })),
+                ]);
             } catch (err) {
                 console.error('Lỗi lưu danh sách yêu thích:', err);
             }

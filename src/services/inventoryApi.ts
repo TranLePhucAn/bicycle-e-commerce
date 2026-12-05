@@ -1,4 +1,4 @@
-import { apiRequest } from './apiClient';
+import { getProductById } from './productService';
 
 export interface StockCheckResult {
     id: string;
@@ -9,20 +9,15 @@ export interface StockCheckResult {
 }
 
 export async function checkCartStock(items: { id: string; name: string; quantity: number }[]) {
-    const { bikes } = await apiRequest<{ bikes: { id: string; stock: number }[] }>('/api/bikes');
-    const stockMap = new Map(bikes.map((bike) => [bike.id, bike.stock]));
-
-    const results: StockCheckResult[] = items.map((item) => {
-        const available = stockMap.get(item.id) ?? 0;
-
+    return Promise.all(items.map(async (item): Promise<StockCheckResult> => {
+        const bike = await getProductById(item.id);
+        const available = bike?.stock ?? 0;
         return {
             id: item.id,
-            name: item.name,
+            name: bike?.name ?? item.name,
             requested: item.quantity,
             available,
             isOverStock: item.quantity > available,
         };
-    });
-
-    return results;
+    }));
 }
