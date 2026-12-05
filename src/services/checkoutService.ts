@@ -1,11 +1,13 @@
-import bikesData from '../data/bikes.json';
 import {
     getCouponDiscount,
     getShippingFee,
     isCouponCodeValid,
     normalizeCouponCode,
 } from './couponService';
-import { apiRequest } from './apiClient';
+import { createRecord, readCollection, writeCollection, type FakeRecord } from './fakeApi';
+import { getCartItems, getCartOwnerId, replaceCartItems } from './cartFakeService';
+import { readCurrentUser } from './authFakeService';
+import { getProductsSnapshot, saveProductsSnapshot, type BikeProduct } from './productService';
 import type { DeliveryMethod, PaymentMethod } from './couponService';
 export type { DeliveryMethod, PaymentMethod } from './couponService';
 
@@ -22,6 +24,7 @@ export interface RecipientDetails {
     phone: string;
     email: string;
     address: string;
+    note?: string;
 }
 
 export type OrderStatus =
@@ -31,7 +34,7 @@ export type OrderStatus =
     | 'Giao hàng thành công'
     | 'Đã hủy';
 
-export interface OrderRecord {
+export interface OrderRecord extends FakeRecord {
     id: string;
     createdAt: string;
     userId: string | null;
@@ -47,19 +50,27 @@ export interface OrderRecord {
     paymentMethod: PaymentMethod;
     status: OrderStatus;
     demoStatus?: OrderStatus;
+    paymentStatus?: 'paid' | 'pending';
+    paymentTxnRef?: string;
 }
 
-export const ORDERS_STORAGE_KEY = 'my_orders';
-export const STOCK_STORAGE_KEY = 'bike_stock';
+export const ORDERS_STORAGE_KEY = 'bike_fake_orders';
+export const STOCK_STORAGE_KEY = 'bike_fake_stock';
+const LEGACY_ORDERS_KEY = 'my_orders';
 
-function readStorage<T>(key: string, fallback: T): T {
-    const raw = localStorage.getItem(key);
-    if (raw === null) return fallback;
-
+function readOrders(): OrderRecord[] {
+    const orders = readCollection<OrderRecord>('orders');
+    if (orders.length > 0) return orders;
+    const legacyRaw = localStorage.getItem(LEGACY_ORDERS_KEY);
+    if (!legacyRaw) return orders;
     try {
-        return JSON.parse(raw) as T;
+        const legacyOrders = JSON.parse(legacyRaw);
+        if (!Array.isArray(legacyOrders)) return orders;
+        writeCollection('orders', legacyOrders);
+        localStorage.removeItem(LEGACY_ORDERS_KEY);
+        return legacyOrders as OrderRecord[];
     } catch {
-        throw new Error(`Dữ liệu ${key} trong bộ nhớ trình duyệt không hợp lệ.`);
+        throw new Error('Dữ liệu lịch sử đơn hàng cũ không hợp lệ.');
     }
 }
 
@@ -71,43 +82,38 @@ export function getOrderStatus(order: OrderRecord, now = Date.now()): OrderStatu
     if (!Number.isFinite(createdAt)) return 'Chờ xác nhận';
 
     const elapsed = Math.max(0, now - createdAt);
-    if (elapsed >= 3 * 60 * 1000) return 'Giao hàng thành công';
-    if (elapsed >= 2 * 60 * 1000) return 'Đang vận chuyển';
-    if (elapsed >= 60 * 1000) return 'Đang chuẩn bị';
+    if (elapsed >= 90 * 1000) return 'Giao hàng thành công';
+    if (elapsed >= 60 * 1000) return 'Đang vận chuyển';
+    if (elapsed >= 30 * 1000) return 'Đang chuẩn bị';
     return 'Chờ xác nhận';
 }
 
 export function getOrdersForUser(userId: string): OrderRecord[] {
-    const orders = readStorage<OrderRecord[]>(ORDERS_STORAGE_KEY, []);
+    const orders = readOrders();
     if (!Array.isArray(orders)) {
         throw new Error(`Dữ liệu ${ORDERS_STORAGE_KEY} trong bộ nhớ trình duyệt không hợp lệ.`);
     }
 
-    return orders.filter((order) => order.userId === userId);
+    return orders.filter((order) => order.userId === userId).map((order) => ({ ...order, status: getOrderStatus(order) }));
 }
 
-function persistOrderAndStock(orders: OrderRecord[], stock: Record<string, number>): void {
-    const previousOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
-    const previousStock = localStorage.getItem(STOCK_STORAGE_KEY);
-
-    try {
-        localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stock));
-        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-    } catch (error) {
-        try {
-            if (previousStock === null) localStorage.removeItem(STOCK_STORAGE_KEY);
-            else localStorage.setItem(STOCK_STORAGE_KEY, previousStock);
-            if (previousOrders === null) localStorage.removeItem(ORDERS_STORAGE_KEY);
-            else localStorage.setItem(ORDERS_STORAGE_KEY, previousOrders);
-        } catch {
-            throw new Error('Không thể cập nhật đơn hàng hoặc khôi phục tồn kho.');
-        }
-        throw new Error(error instanceof Error ? `Không thể cập nhật đơn hàng: ${error.message}` : 'Không thể cập nhật đơn hàng.');
-    }
+export function syncOrderStatuses(userId: string): { orders: OrderRecord[]; changed: OrderRecord[] } {
+    const orders = readOrders();
+    const changed: OrderRecord[] = [];
+    const updated = orders.map((order) => {
+        if (order.userId !== userId) return order;
+        const status = getOrderStatus(order);
+        if (status === order.status) return order;
+        const next = { ...order, status };
+        changed.push(next);
+        return next;
+    });
+    if (changed.length > 0) writeCollection('orders', updated);
+    return { orders: updated.filter((order) => order.userId === userId), changed };
 }
 
 export function cancelOrder(orderId: string, userId: string): OrderRecord {
-    const orders = readStorage<OrderRecord[]>(ORDERS_STORAGE_KEY, []);
+    const orders = readOrders();
     if (!Array.isArray(orders)) {
         throw new Error(`Dữ liệu ${ORDERS_STORAGE_KEY} trong bộ nhớ trình duyệt không hợp lệ.`);
     }
@@ -117,14 +123,11 @@ export function cancelOrder(orderId: string, userId: string): OrderRecord {
 
     const order = orders[orderIndex];
     const status = getOrderStatus(order);
-    if (status === 'Giao hàng thành công' || status === 'Đã hủy') {
-        throw new Error('Không thể hủy đơn hàng đã giao thành công hoặc đã hủy.');
-    }
+    if (status !== 'Chờ xác nhận') throw new Error('Chỉ có thể hủy đơn hàng đang chờ xác nhận.');
+    if (order.paymentStatus === 'paid') throw new Error('Đơn đã thanh toán VNPay; cần xử lý hoàn tiền trước khi hủy.');
 
-    const stock = readStorage<Record<string, number>>(STOCK_STORAGE_KEY, {});
-    if (typeof stock !== 'object' || stock === null || Array.isArray(stock)) {
-        throw new Error(`Dữ liệu ${STOCK_STORAGE_KEY} trong bộ nhớ trình duyệt không hợp lệ.`);
-    }
+    const previousProducts = getProductsSnapshot();
+    const products = previousProducts.map((product) => ({ ...product }));
 
     const quantities = new Map<string, number>();
     for (const item of order.items) {
@@ -135,24 +138,29 @@ export function cancelOrder(orderId: string, userId: string): OrderRecord {
     }
 
     for (const [bikeId, quantity] of quantities) {
-        const bike = bikesData.find((candidate) => candidate.id === bikeId);
+        const bike = products.find((candidate) => candidate.id === bikeId);
         if (!bike) throw new Error(`Không tìm thấy sản phẩm mã ${bikeId} để hoàn tồn kho.`);
-        const available = stock[bikeId] ?? bike.stock;
-        const restored = available + quantity;
-        if (!Number.isSafeInteger(available) || available < 0 || !Number.isSafeInteger(restored)) {
+        const restored = bike.stock + quantity;
+        if (!Number.isSafeInteger(bike.stock) || bike.stock < 0 || !Number.isSafeInteger(restored)) {
             throw new Error(`Tồn kho sản phẩm "${bike.name}" không hợp lệ.`);
         }
-        stock[bikeId] = restored;
+        bike.stock = restored;
     }
 
     const cancelledOrder: OrderRecord = { ...order, status: 'Đã hủy' };
     const updatedOrders = orders.map((savedOrder, index) => index === orderIndex ? cancelledOrder : savedOrder);
-    persistOrderAndStock(updatedOrders, stock);
+    try {
+        saveProductsSnapshot(products);
+        writeCollection('orders', updatedOrders);
+    } catch (error) {
+        saveProductsSnapshot(previousProducts);
+        throw error instanceof Error ? error : new Error('Không thể hủy đơn hàng.');
+    }
     return cancelledOrder;
 }
 
 export function advanceOrderStatus(orderId: string, userId: string, now = Date.now()): OrderRecord {
-    const orders = readStorage<OrderRecord[]>(ORDERS_STORAGE_KEY, []);
+    const orders = readOrders();
     if (!Array.isArray(orders)) {
         throw new Error(`Dữ liệu ${ORDERS_STORAGE_KEY} trong bộ nhớ trình duyệt không hợp lệ.`);
     }
@@ -170,10 +178,15 @@ export function advanceOrderStatus(orderId: string, userId: string, now = Date.n
     const nextOrderStatus = nextStatus[status];
     if (!nextOrderStatus) throw new Error('Đơn hàng đã ở trạng thái cuối, không thể đẩy nhanh thêm.');
 
-    const advancedOrder = { ...order, demoStatus: nextOrderStatus };
+    const advancedOrder = {
+        ...order,
+        status: nextOrderStatus,
+        demoStatus: nextOrderStatus,
+        statusUpdatedAt: new Date(now).toISOString(),
+    };
     const updatedOrders = orders.map((savedOrder, index) => index === orderIndex ? advancedOrder : savedOrder);
     try {
-        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updatedOrders));
+        writeCollection('orders', updatedOrders);
     } catch (error) {
         throw new Error(error instanceof Error ? `Không thể cập nhật trạng thái đơn hàng: ${error.message}` : 'Không thể cập nhật trạng thái đơn hàng.');
     }
@@ -186,12 +199,18 @@ export async function createOrder({
     couponCode,
     deliveryMethod,
     paymentMethod,
+    orderId,
+    expectedTotal,
+    paymentTxnRef,
 }: {
     items: CheckoutItem[];
     recipient: RecipientDetails;
     couponCode: string;
     deliveryMethod: DeliveryMethod;
     paymentMethod: PaymentMethod;
+    orderId?: string;
+    expectedTotal?: number;
+    paymentTxnRef?: string;
 }): Promise<OrderRecord> {
     const normalizedCoupon = normalizeCouponCode(couponCode);
     if (items.length === 0) throw new Error('Giỏ hàng đang trống.');
@@ -199,15 +218,88 @@ export async function createOrder({
         throw new Error('Mã giảm giá không hợp lệ.');
     }
 
-    const result = await apiRequest<{ order: OrderRecord; cart: unknown[] }>('/api/orders', {
-        method: 'POST',
-        body: JSON.stringify({
-            items,
-            recipient,
-            couponCode: normalizedCoupon,
-            deliveryMethod,
-            paymentMethod,
-        }),
+    const user = readCurrentUser();
+    const existingOrder = orderId ? readOrders().find((order) => order.id === orderId) : null;
+    if (existingOrder) {
+        if (existingOrder.userId !== (user?.id ?? null) || existingOrder.paymentTxnRef !== paymentTxnRef) {
+            throw new Error('Mã đơn đã được sử dụng cho một giao dịch khác.');
+        }
+        return existingOrder;
+    }
+    const ownerId = getCartOwnerId(user?.id);
+    const cartItems = await getCartItems(ownerId);
+    const previousProducts = getProductsSnapshot();
+    const products = previousProducts.map((product) => ({ ...product }));
+    const orderItems: CheckoutItem[] = [];
+
+    for (const requested of items) {
+        const cartLine = cartItems.find((item) => item.id === requested.id);
+        const product = products.find((bike) => bike.id === requested.id);
+        if (!cartLine || !product || !Number.isSafeInteger(requested.quantity) || requested.quantity < 1 || requested.quantity > cartLine.quantity) {
+            throw new Error(`Sản phẩm "${requested.name || requested.id}" không còn trong giỏ hàng.`);
+        }
+        if (requested.quantity > product.stock) throw new Error(`Sản phẩm "${product.name}" không đủ tồn kho.`);
+
+        orderItems.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: requested.quantity,
+            image: product.image,
+        });
+        product.stock -= requested.quantity;
+    }
+
+    const subtotal = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const discount = getCouponDiscount(normalizedCoupon, subtotal);
+    const shipping = getShippingFee(deliveryMethod, normalizedCoupon);
+    const total = Math.max(0, subtotal - discount + shipping);
+    if (expectedTotal !== undefined && total !== expectedTotal) {
+        throw new Error('Tổng tiền đơn hàng đã thay đổi. Vui lòng tạo lại giao dịch thanh toán.');
+    }
+    const now = new Date().toISOString();
+    const order: OrderRecord = {
+        id: orderId || `DH-${Date.now()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`,
+        createdAt: now,
+        userId: user?.id ?? null,
+        userEmail: user?.email ?? recipient.email,
+        recipient,
+        items: orderItems,
+        subtotal,
+        discount,
+        shipping,
+        total,
+        couponCode: normalizedCoupon,
+        deliveryMethod,
+        paymentMethod,
+        status: 'Chờ xác nhận',
+        paymentStatus: paymentMethod === 'vnpay' ? 'paid' : 'pending',
+        paymentTxnRef,
+    };
+    const nextCart = cartItems.flatMap((cartLine) => {
+        const purchased = orderItems.find((item) => item.id === cartLine.id);
+        if (!purchased) return [cartLine];
+        const remaining = cartLine.quantity - purchased.quantity;
+        return remaining > 0 ? [{ ...cartLine, quantity: remaining }] : [];
     });
-    return result.order;
+    const previousCart = cartItems;
+    const previousOrders = readOrders();
+
+    try {
+        saveProductsSnapshot(products);
+        replaceCartItems(ownerId, nextCart);
+        await createRecord<OrderRecord & FakeRecord>('orders', order, []);
+    } catch (error) {
+        try {
+            saveProductsSnapshot(previousProducts);
+            replaceCartItems(ownerId, previousCart);
+            writeCollection('orders', previousOrders);
+        } catch (rollbackError) {
+            throw new Error(rollbackError instanceof Error
+                ? `Không thể hoàn tác dữ liệu sau lỗi đặt hàng: ${rollbackError.message}`
+                : 'Không thể hoàn tác dữ liệu sau lỗi đặt hàng.');
+        }
+        throw error instanceof Error ? error : new Error('Không thể lưu đơn hàng.');
+    }
+    return order;
 }

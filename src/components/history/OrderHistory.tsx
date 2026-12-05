@@ -7,12 +7,15 @@ import 'datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useCart } from '../../context/CartContext';
-import { apiRequest } from '../../services/apiClient';
 import {
+    advanceOrderStatus,
+    cancelOrder,
     getOrderStatus,
+    syncOrderStatuses,
     type OrderRecord,
     type OrderStatus,
 } from '../../services/checkoutService';
+import { loadBikes } from '../../services/bikeService';
 import {
     createReturnRequest,
     getReturnRequest,
@@ -20,7 +23,7 @@ import {
     saveProductReview,
     addNotification,
     type ReturnRequest,
-} from '../../services/customerService';
+} from '../../services/customerFakeService';
 import InvoiceModal from './InvoiceModal';
 
 DataTable.use(DataTablesBootstrap);
@@ -61,8 +64,8 @@ function getStatusClass(status: OrderStatus): string {
     return 'bg-primary';
 }
 
-function canCancelOrderStatus(status: OrderStatus): boolean {
-    return status !== 'Giao hàng thành công' && status !== 'Đã hủy';
+function canCancelOrder(order: OrderRecord): boolean {
+    return getOrderStatus(order) === 'Chờ xác nhận' && order.paymentStatus !== 'paid';
 }
 
 export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHistoryProps) {
@@ -82,14 +85,28 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
     useEffect(() => {
         if (!user) return;
         let isActive = true;
-        apiRequest<{ orders: OrderRecord[] }>('/api/orders/me')
-            .then(({ orders: serverOrders }) => {
-                if (isActive) setOrders(serverOrders);
-            })
-            .catch((error: Error) => {
-                if (isActive) showToast(error.message || 'Không thể tải lịch sử đơn hàng.', 'danger');
-            });
-        return () => { isActive = false; };
+        const refresh = () => {
+            try {
+                const result = syncOrderStatuses(user.id);
+                if (!isActive) return;
+                setOrders(result.orders);
+                result.changed.forEach((order) => addNotification(
+                    user.id,
+                    'Cập nhật trạng thái đơn hàng',
+                    `Đơn ${order.id} chuyển sang ${order.status}.`,
+                    'order',
+                    order.id,
+                ));
+            } catch (error) {
+                if (isActive) showToast(error instanceof Error ? error.message : 'Không thể tải lịch sử đơn hàng.', 'danger');
+            }
+        };
+        refresh();
+        const interval = window.setInterval(refresh, 5_000);
+        return () => {
+            isActive = false;
+            window.clearInterval(interval);
+        };
     }, [showToast, user]);
 
     const filteredOrders = useMemo(
@@ -135,12 +152,9 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
         if (!user || !pendingCancelOrder) return;
         const order = pendingCancelOrder;
         try {
-            const { order: cancelled } = await apiRequest<{ order: OrderRecord }>(
-                `/api/orders/${encodeURIComponent(order.id)}/cancel`,
-                { method: 'POST' },
-            );
+            const cancelled = cancelOrder(order.id, user.id);
             setOrders((current) => current.map((item) => item.id === cancelled.id ? cancelled : item));
-            addNotification(user.id, 'Đơn hàng đã hủy', `Đơn ${cancelled.id} đã được hủy và sản phẩm đã hoàn lại.`, 'order');
+            addNotification(user.id, 'Đơn hàng đã hủy', `Đơn ${cancelled.id} đã được hủy và sản phẩm đã hoàn lại.`, 'order', cancelled.id);
             showToast('Đã hủy đơn hàng và hoàn tồn kho.', 'success');
             setPendingCancelOrder(null);
         } catch (error) {
@@ -153,12 +167,9 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
         if (!user) return;
 
         try {
-            const { order: advanced } = await apiRequest<{ order: OrderRecord }>(
-                `/api/orders/${encodeURIComponent(order.id)}/advance`,
-                { method: 'POST' },
-            );
+            const advanced = advanceOrderStatus(order.id, user.id);
             setOrders((current) => current.map((item) => item.id === advanced.id ? advanced : item));
-            addNotification(user.id, 'Cập nhật đơn hàng', `Đơn ${advanced.id} đã chuyển sang ${getOrderStatus(advanced)}.`, 'order');
+            addNotification(user.id, 'Cập nhật đơn hàng', `Đơn ${advanced.id} đã chuyển sang ${getOrderStatus(advanced)}.`, 'order', advanced.id);
             showToast(`Đã đẩy trạng thái đơn thành ${getOrderStatus(advanced)}.`, 'success');
         } catch (error) {
             showToast(error instanceof Error ? error.message : 'Không thể đẩy nhanh trạng thái.', 'danger');
@@ -169,7 +180,7 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
         if (repurchasingOrderId) return;
         setRepurchasingOrderId(order.id);
         try {
-            const result = await apiRequest<{ bikes: { id: string; name: string; price: number; image: string; stock: number }[] }>('/api/bikes');
+            const bikes = await loadBikes();
             const unavailable: string[] = [];
             const orderItems = new Map<string, { item: OrderRecord['items'][number]; quantity: number }>();
             for (const item of order.items) {
@@ -177,7 +188,7 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
                 orderItems.set(item.id, { item, quantity: (current?.quantity || 0) + item.quantity });
             }
             const availableItems = Array.from(orderItems.values()).flatMap(({ item, quantity }) => {
-                const bike = result.bikes.find((candidate) => candidate.id === item.id);
+                const bike = bikes.find((candidate) => candidate.id === item.id);
                 const inCart = cartItems.find((cartItem) => cartItem.id === item.id)?.quantity || 0;
                 if (!bike || quantity + inCart > bike.stock) {
                     unavailable.push(item.name);
@@ -287,7 +298,6 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
                                 <Column data={null} title="Thao tác">
                                     {(_data, type, order) => {
                                         if (type !== 'display') return null;
-                                        const status = getOrderStatus(order);
                                         return (
                                             <div className="d-flex gap-2 justify-content-end">
                                                 <button type="button" className="btn btn-sm btn-outline-primary"
@@ -297,7 +307,7 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
                                                         onClick={() => setInvoiceOrder(order)}>
                                                     <i className="fa-solid fa-print me-1" aria-hidden="true"></i>In hóa đơn
                                                 </button>
-                                                {canCancelOrderStatus(status) && (
+                                                {canCancelOrder(order) && (
                                                     <button type="button" className="btn btn-sm btn-outline-danger"
                                                             onClick={() => requestCancelOrder(order)}>Hủy đơn</button>
                                                 )}
@@ -408,14 +418,16 @@ function OrderDetails({
     const handleSaveReview = (productId: string) => {
         if (!user) return;
         const draft = reviewDrafts[productId];
+        const savedDraft = draft ?? { rating: 0, comment: '' };
         try {
             saveProductReview({
                 orderId: order.id,
                 productId,
                 userId: user.id,
-                rating: draft?.rating ?? 0,
-                comment: draft?.comment ?? '',
+                rating: savedDraft.rating,
+                comment: savedDraft.comment,
             });
+            setReviewDrafts((current) => ({ ...current, [productId]: savedDraft }));
             showToast('Đã lưu đánh giá sản phẩm.', 'success');
         } catch (error) {
             showToast(error instanceof Error ? error.message : 'Không thể lưu đánh giá.', 'danger');
@@ -515,42 +527,55 @@ function OrderDetails({
                         <div className="row g-3">
                             {order.items.map((item, index) => {
                                 const draft = reviewDrafts[item.id] ?? { rating: 0, comment: '' };
+                                const savedReview = user ? getProductReview(order.id, item.id, user.id) : null;
                                 return (
                                     <div className="col-12 col-lg-6" key={`${item.id}-${index}`}>
                                         <div className="border rounded p-3 h-100">
                                             <strong>{item.name}</strong>
-                                            <div className="d-flex align-items-center gap-1 my-2" aria-label="Chọn số sao">
-                                                {[1, 2, 3, 4, 5].map((rating) => (
-                                                    <button
-                                                        type="button"
-                                                        key={rating}
-                                                        className="btn btn-link p-0 border-0 text-decoration-none"
-                                                        onClick={() => setReviewDrafts((current) => ({
+                                            {savedReview ? (
+                                                <div className="mt-2">
+                                                    <div className="text-warning" aria-label={`${savedReview.rating} trên 5 sao`}>
+                                                        {'★'.repeat(savedReview.rating)}{'☆'.repeat(5 - savedReview.rating)}
+                                                        <span className="small text-muted ms-2">{savedReview.rating}/5</span>
+                                                    </div>
+                                                    <p className="mb-0 mt-2">{savedReview.comment}</p>
+                                                </div>
+                                            ) : (
+                                                <>
+                                                    <div className="d-flex align-items-center gap-1 my-2" aria-label="Chọn số sao">
+                                                        {[1, 2, 3, 4, 5].map((rating) => (
+                                                            <button
+                                                                type="button"
+                                                                key={rating}
+                                                                className="btn btn-link p-0 border-0 text-decoration-none"
+                                                                onClick={() => setReviewDrafts((current) => ({
+                                                                    ...current,
+                                                                    [item.id]: { ...draft, rating },
+                                                                }))}
+                                                                aria-label={`${rating} sao`}
+                                                            >
+                                                                <i className={`${rating <= draft.rating ? 'fa-solid' : 'fa-regular'} fa-star text-warning fs-4`}></i>
+                                                            </button>
+                                                        ))}
+                                                        {draft.rating > 0 && <span className="small text-muted ms-1">{draft.rating}/5</span>}
+                                                    </div>
+                                                    <textarea
+                                                        className="form-control"
+                                                        rows={3}
+                                                        maxLength={500}
+                                                        value={draft.comment}
+                                                        onChange={(event) => setReviewDrafts((current) => ({
                                                             ...current,
-                                                            [item.id]: { ...draft, rating },
+                                                            [item.id]: { ...draft, comment: event.target.value },
                                                         }))}
-                                                        aria-label={`${rating} sao`}
-                                                    >
-                                                        <i className={`${rating <= draft.rating ? 'fa-solid' : 'fa-regular'} fa-star text-warning fs-4`}></i>
+                                                        placeholder="Chia sẻ cảm nhận của bạn..."
+                                                    />
+                                                    <button type="button" className="btn btn-outline-primary btn-sm mt-2"
+                                                        onClick={() => handleSaveReview(item.id)}>
+                                                        Lưu đánh giá
                                                     </button>
-                                                ))}
-                                                {draft.rating > 0 && <span className="small text-muted ms-1">{draft.rating}/5</span>}
-                                            </div>
-                                            <textarea
-                                                className="form-control"
-                                                rows={3}
-                                                maxLength={500}
-                                                value={draft.comment}
-                                                onChange={(event) => setReviewDrafts((current) => ({
-                                                    ...current,
-                                                    [item.id]: { ...draft, comment: event.target.value },
-                                                }))}
-                                                placeholder="Chia sẻ cảm nhận của bạn..."
-                                            />
-                                            <button type="button" className="btn btn-outline-primary btn-sm mt-2"
-                                                onClick={() => handleSaveReview(item.id)}>
-                                                Lưu đánh giá
-                                            </button>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
                                 );
@@ -627,7 +652,7 @@ function OrderDetails({
                     <button type="button" className="btn btn-outline-secondary" onClick={onBack}>
                         <i className="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>Quay lại lịch sử
                     </button>
-                    {canCancelOrderStatus(status) && (
+                    {canCancelOrder(order) && (
                         <button type="button" className="btn btn-outline-danger" onClick={onCancel}>Hủy đơn hàng</button>
                     )}
                     <button type="button" className="btn btn-primary" onClick={onRepurchase} disabled={isRepurchasing}>
