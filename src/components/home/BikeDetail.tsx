@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
-import { loadBikes } from '../../services/bikeService';
+import { getProductDetail } from '../../services/bikeService';
 import '../../styles/bikedetail.css';
 
 interface ReviewItem {
@@ -24,6 +24,7 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
     const { user, openLoginModal } = useAuth() as any;
     const { isInWishlist, toggleWishlist } = useWishlist();
 
+    const [currentBike, setCurrentBike] = useState<any>(bike);
     const [quantity, setQuantity] = useState<number>(1);
     const [activeTab, setActiveTab] = useState<'description' | 'warranty' | 'reviews'>('description');
     const [relatedBikes, setRelatedBikes] = useState<any[]>([]);
@@ -48,21 +49,25 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
     const [ratingInput, setRatingInput] = useState<number>(5);
     const [commentInput, setCommentInput] = useState<string>('');
 
+    useEffect(() => {
+        setCurrentBike(bike);
+    }, [bike]);
+
     const galleryImages: string[] =
-        Array.isArray(bike?.images) && bike.images.length > 0
-            ? bike.images
-            : bike?.image
-                ? [bike.image]
+        Array.isArray(currentBike?.images) && currentBike.images.length > 0
+            ? currentBike.images
+            : currentBike?.image
+                ? [currentBike.image]
                 : [];
 
     const availableSizes: string[] =
-        Array.isArray(bike?.frameSize) && bike.frameSize.length > 0
-            ? bike.frameSize
+        Array.isArray(currentBike?.frameSize) && currentBike.frameSize.length > 0
+            ? currentBike.frameSize
             : ['S', 'M', 'L'];
 
     const availableColors: string[] =
-        Array.isArray(bike?.colors) && bike.colors.length > 0
-            ? bike.colors.map((c: any) => (typeof c === 'string' ? c : c.name)).filter(Boolean)
+        Array.isArray(currentBike?.colors) && currentBike.colors.length > 0
+            ? currentBike.colors.map((c: any) => (typeof c === 'string' ? c : c.name)).filter(Boolean)
             : [];
 
     const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
@@ -80,30 +85,16 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
         }
     }, [bike?.id]);
 
+    // Truy vấn chi tiết xe + xe liên quan qua service Fake API thống nhất
     useEffect(() => {
         if (!bike?.id) return;
         let isActive = true;
 
-        loadBikes()
-            .then((allBikes) => {
+        getProductDetail(bike.id)
+            .then(({ product, related }) => {
                 if (!isActive) return;
-                const currentCategories = Array.isArray(bike.category) ? bike.category : [bike.category];
-
-                // Ưu tiên sản phẩm cùng loại (category)
-                const sameCategory = allBikes.filter((item: any) => {
-                    if (String(item.id) === String(bike.id)) return false;
-                    const itemCats = Array.isArray(item.category) ? item.category : [item.category];
-                    return itemCats.some((cat: string) => currentCategories.includes(cat));
-                });
-
-                // Bổ sung các sản phẩm khác phía sau để danh sách luôn đủ để trượt
-                const otherBikes = allBikes.filter(
-                    (item: any) =>
-                        String(item.id) !== String(bike.id) &&
-                        !sameCategory.some((sc: any) => String(sc.id) === String(item.id))
-                );
-
-                setRelatedBikes([...sameCategory, ...otherBikes].slice(0, 12));
+                setCurrentBike(product);
+                setRelatedBikes(related);
             })
             .catch(() => {
                 if (isActive) setRelatedBikes([]);
@@ -112,13 +103,12 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
         return () => {
             isActive = false;
         };
-    }, [bike?.id, bike?.category]);
+    }, [bike?.id]);
 
-    const maxStock = bike?.stock ?? 0;
+    if (!currentBike) return null;
 
-    if (!bike) return null;
-
-    const currentImage = galleryImages[activeImageIndex] || bike.image;
+    const maxStock = currentBike?.stock ?? 0;
+    const currentImage = galleryImages[activeImageIndex] || currentBike.image;
 
     const handleIncrease = () => {
         if (quantity < maxStock) setQuantity((prev) => prev + 1);
@@ -138,9 +128,9 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
     const handleAddToCart = async () => {
         const variantSuffix = [selectedSize, selectedColor].filter(Boolean).join('-');
         const itemToAdd = {
-            ...bike,
-            id: variantSuffix ? `${bike.id}-${variantSuffix}` : bike.id,
-            originalBikeId: bike.id,
+            ...currentBike,
+            id: variantSuffix ? `${currentBike.id}-${variantSuffix}` : currentBike.id,
+            originalBikeId: currentBike.id,
             image: getImageSrc(currentImage),
             selectedSize: selectedSize || undefined,
             selectedColor: selectedColor || undefined,
@@ -155,7 +145,7 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
             ].filter(Boolean).join(' - ');
 
             showToast(
-                `Đã thêm ${quantity} x "${bike.name}"${optionText ? ` (${optionText})` : ''} vào giỏ hàng!`,
+                `Đã thêm ${quantity} x "${currentBike.name}"${optionText ? ` (${optionText})` : ''} vào giỏ hàng!`,
                 'success'
             );
         }
@@ -207,13 +197,15 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
         }
     };
 
-    const categoryText = Array.isArray(bike.category) ? bike.category.join(', ') : (bike.category || 'Xe đạp');
+    const categoryText = Array.isArray(currentBike.category)
+        ? currentBike.category.join(', ')
+        : (currentBike.category || 'Xe đạp');
 
     const specGroups: Record<string, Record<string, string>> = (() => {
-        if (bike.specs && typeof bike.specs === 'object') {
-            const values = Object.values(bike.specs);
+        if (currentBike.specs && typeof currentBike.specs === 'object') {
+            const values = Object.values(currentBike.specs);
             if (values.length > 0 && typeof values[0] === 'object' && values[0] !== null) {
-                return bike.specs;
+                return currentBike.specs;
             }
         }
         return {};

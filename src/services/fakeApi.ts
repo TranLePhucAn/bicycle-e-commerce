@@ -1,4 +1,4 @@
-export type FakeCollection = 'bikes' | 'users' | 'addresses' | 'carts' | 'orders' | 'favorites' | 'reviews' | 'returnRequests' | 'notifications';
+export type FakeCollection = 'bikes' | 'users' | 'addresses' | 'carts' | 'orders' | 'favorites' | 'reviews' | 'returnRequests' | 'notifications' | 'contacts';
 export interface FakeRecord { id: string; [key: string]: unknown }
 
 const STORAGE_PREFIX = 'bike_fake_';

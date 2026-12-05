@@ -382,7 +382,6 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
 
 function OrderDetails({
     order,
-    isDemoMode,
     onBack,
     onCancel,
     onAdvance,
@@ -659,15 +658,12 @@ function OrderDetails({
                         <i className={`fa-solid ${isRepurchasing ? 'fa-spinner fa-spin' : 'fa-cart-plus'} me-2`} aria-hidden="true"></i>
                         {isRepurchasing ? 'Đang thêm vào giỏ...' : 'Mua lại'}
                     </button>
-                    {isDemoMode && status !== 'Giao hàng thành công' && status !== 'Đã hủy' && (
-                        <button type="button" className="btn btn-warning" onClick={onAdvance}>
+                    {status !== 'Giao hàng thành công' && status !== 'Đã hủy' && (
+                        <button type="button" className="btn btn-warning fw-semibold" onClick={onAdvance}>
                             <i className="fa-solid fa-forward-step me-2" aria-hidden="true"></i>Đẩy nhanh trạng thái
                         </button>
                     )}
                 </div>
-                {isDemoMode && (
-                    <small className="text-muted d-block mt-2">Chế độ demo đang bật (?demo=1).</small>
-                )}
             </div>
         </div>
     );
