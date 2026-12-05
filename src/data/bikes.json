@@ -5,10 +5,38 @@
     "brand": "Giant",
     "category": "Xe địa hình (MTB)",
     "frameSize": ["S", "M", "L"],
+    "colors": ["Đen đỏ", "Xám ghi", "Xanh dương"],
     "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
     "price": 8500000,
+    "originalPrice": 9800000,
+    "discount": "Giảm 13%",
     "stock": 15,
-    "status": "Còn hàng"
+    "soldCount": 38,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX nhẹ, bền bỉ, thiết kế thể thao địa hình.",
+        "Công nghệ khung": "Sơn tĩnh điện chống trầy xước, chịu tải tốt.",
+        "Phuộc trước": "Phuộc nhún lò xo hành trình 100mm hỗ trợ giảm xóc.",
+        "Ghi-đông (Tay lái)": "Giant hợp kim nhôm tay ngang dễ điều khiển.",
+        "Pô-tăng (Cổ lái)": "Giant hợp kim nhôm cứng cáp, ổn định lái."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ (3 đĩa trước x 7 líp sau).",
+        "Gạt đĩa (Trước)": "Shimano Tourney.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus sang số mượt mà.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim thép 24/34/42T phù hợp nhiều địa hình."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau, phản hồi ổn định.",
+        "Kích thước bánh": "26 inch linh hoạt trên đường mòn và phố.",
+        "Lốp xe": "Lốp gai địa hình 26x1.95\" bám đường tốt.",
+        "Trọng lượng": "14.2 kg"
+      }
+    }
   },
   {
     "id": "BK-002",
@@ -16,10 +44,36 @@
     "brand": "Twitter",
     "category": "Xe đạp đua",
     "frameSize": ["M", "L", "XL"],
+    "colors": ["Đen bạc", "Đỏ đen", "Xanh ngọc"],
     "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
     "price": 14200000,
     "stock": 8,
-    "status": "Còn hàng"
+    "soldCount": 27,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm siêu nhẹ khí động học, dây đi âm sườn gọn gàng.",
+        "Công nghệ khung": "Sơn phủ bóng chống mài mòn, tối ưu độ cứng khi tăng tốc.",
+        "Phuộc trước": "Phuộc đơ sợi carbon nhẹ, hấp thụ rung chấn mặt đường.",
+        "Ghi-đông (Tay lái)": "Twitter hợp kim nhôm dáng cong đua (Drop bar).",
+        "Pô-tăng (Cổ lái)": "Twitter hợp kim nhôm nhẹ, góc lái chuẩn đường trường."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Lắc tay Shimano Sora / Retrospec 2x10 tốc độ.",
+        "Tốc độ": "20 tốc độ (2 đĩa trước x 10 líp sau).",
+        "Gạt đĩa (Trước)": "Shimano Sora R3000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora R3000 chuyển số chính xác.",
+        "Đùi đĩa (Giò dĩa)": "Đùi đĩa rỗng trục 50/34T tối ưu tốc độ đường bằng."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh vành/đĩa thể thao đường trường, bóp nhẹ và dứt khoát.",
+        "Kích thước bánh": "700c lướt nhanh trên đường nhựa.",
+        "Lốp xe": "Lốp đua 700x25C ma sát thấp.",
+        "Trọng lượng": "9.8 kg"
+      }
+    }
   },
   {
     "id": "BK-003",
@@ -27,10 +81,38 @@
     "brand": "Trinx",
     "category": "Xe đường phố (Touring)",
     "frameSize": ["S", "M"],
+    "colors": ["Xanh rêu", "Đen nhám", "Xám bạc"],
     "image": "bike03.png",
+    "images": ["bike03.png", "bike12.png", "bike13.png"],
     "price": 5800000,
+    "originalPrice": 6800000,
+    "discount": "Giảm 15%",
     "stock": 20,
-    "status": "Còn hàng"
+    "soldCount": 51,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 nhẹ, tư thế ngồi thẳng thoải mái.",
+        "Công nghệ khung": "Sơn tĩnh điện bền màu, chống oxy hóa tốt.",
+        "Phuộc trước": "Phuộc cứng hợp kim thép chịu lực, ít bảo dưỡng.",
+        "Ghi-đông (Tay lái)": "Trinx hợp kim nhôm thẳng hơi cong thoải mái cổ tay.",
+        "Pô-tăng (Cổ lái)": "Trinx hợp kim nhôm dễ căn chỉnh tầm với."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ linh hoạt khi đi dạo hoặc đi làm.",
+        "Gạt đĩa (Trước)": "Shimano Tourney.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney vận hành êm ái.",
+        "Đùi đĩa (Giò dĩa)": "Trinx 24/34/42T dễ đạp trên nhiều độ dốc."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau an toàn khi trời mưa.",
+        "Kích thước bánh": "700c trớn tốt, di chuyển đường phố nhẹ nhàng.",
+        "Lốp xe": "CST 700x32C êm ái, chống trượt tốt.",
+        "Trọng lượng": "12.5 kg"
+      }
+    }
   },
   {
     "id": "BK-004",
@@ -38,10 +120,36 @@
     "brand": "Fornix",
     "category": "Xe đạp gấp",
     "frameSize": ["S"],
+    "colors": ["Cam đen", "Trắng đen", "Đen tuyền"],
     "image": "bike04.png",
+    "images": ["bike04.png", "bike15.png", "bike14.png"],
     "price": 4100000,
     "stock": 5,
-    "status": "Sắp hết"
+    "soldCount": 29,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim thép cường lực khớp gập chắc chắn, dễ cất cốp xe.",
+        "Công nghệ khung": "Sơn tĩnh điện chống gỉ, chốt khóa gập an toàn kép.",
+        "Phuộc trước": "Phuộc cứng thép chịu lực, lái gọn trong ngõ hẹp.",
+        "Ghi-đông (Tay lái)": "Tay lái gập điều chỉnh độ cao linh hoạt.",
+        "Pô-tăng (Cổ lái)": "Cổ gập hợp kim thép gọn nhẹ, dễ thao tác."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 7 tốc độ dạng vặn/bấm dễ dùng.",
+        "Tốc độ": "7 líp sau đáp ứng tốt nhu cầu di chuyển đô thị.",
+        "Gạt đĩa (Trước)": "Đĩa đơn chống tuột xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney 7S.",
+        "Đùi đĩa (Giò dĩa)": "Đùi đĩa 48T tối ưu nhịp đạp bánh nhỏ."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau ổn định.",
+        "Kích thước bánh": "20 inch nhỏ gọn, dễ dắt và mang lên chung cư.",
+        "Lốp xe": "Lốp 20x1.75\" bám đường đô thị tốt.",
+        "Trọng lượng": "11.9 kg"
+      }
+    }
   },
   {
     "id": "BK-005",
@@ -49,10 +157,36 @@
     "brand": "Giant",
     "category": "Cổ điển",
     "frameSize": ["S", "M"],
+    "colors": ["Kem sữa", "Xanh pastel", "Nâu đồng"],
     "image": "bike05.png",
+    "images": ["bike05.png", "bike16.png", "bike03.png"],
     "price": 4500000,
     "stock": 4,
-    "status": "Còn hàng"
+    "soldCount": 22,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Khung ống uốn cổ điển thanh lịch, dáng ngồi thẳng thư giãn.",
+        "Công nghệ khung": "Sơn bóng đa lớp giữ màu bền đẹp theo thời gian.",
+        "Phuộc trước": "Phuộc cong cổ điển êm ái trên phố.",
+        "Ghi-đông (Tay lái)": "Tay lái uốn cánh én thoải mái cho lưng và vai.",
+        "Pô-tăng (Cổ lái)": "Cổ lái hợp kim sáng bóng, dễ nâng hạ chiều cao."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 6/7 tốc độ nhẹ nhàng.",
+        "Tốc độ": "7 tốc độ hỗ trợ leo dốc cầu hoặc đi ngược gió.",
+        "Gạt đĩa (Trước)": "Đĩa đơn kèm chắn xích bảo vệ quần áo.",
+        "Củ đề / Gạt líp (Sau)": "Shimano chuyển số mượt mà.",
+        "Đùi đĩa (Giò dĩa)": "Đùi đĩa cổ điển 42T dễ đạp."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh vành/phanh cơ nhẹ nhàng, dễ bảo dưỡng.",
+        "Kích thước bánh": "26 inch lăn êm trên đường nhựa.",
+        "Lốp xe": "Lốp viền nâu cổ điển 26x1.3/8\" hoặc 26x1.75\".",
+        "Trọng lượng": "13.4 kg"
+      }
+    }
   },
   {
     "id": "BK-006",
@@ -60,10 +194,38 @@
     "brand": "Giant",
     "category": "Xe địa hình (MTB)",
     "frameSize": ["L", "XL"],
+    "colors": ["Xanh titan", "Đen carbon", "Đỏ cam"],
     "image": "bike06.png",
+    "images": ["bike06.png", "bike01.png", "bike07.png"],
     "price": 18900000,
+    "originalPrice": 21500000,
+    "discount": "Giảm 12%",
     "stock": 6,
-    "status": "Còn hàng"
+    "soldCount": 19,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX SLR siêu nhẹ chuẩn XC địa hình.",
+        "Công nghệ khung": "Hàn mịn công nghệ cao, tối ưu truyền lực đạp.",
+        "Phuộc trước": "Phuộc hơi hành trình 100mm có khóa hành trình trên tay lái.",
+        "Ghi-đông (Tay lái)": "Giant Contact SL hợp kim nhôm rộng 740mm.",
+        "Pô-tăng (Cổ lái)": "Giant Contact SL hợp kim nhôm cứng vững."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp tầng rộng chinh phục dốc gắt.",
+        "Gạt đĩa (Trước)": "Đĩa đơn narrow-wide chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore 12S Shadow+ ổn định xích khi đổ đèo.",
+        "Đùi đĩa (Giò dĩa)": "Đùi đĩa 32T/34T tối ưu leo dốc địa hình."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200/MT400 hãm lực mạnh.",
+        "Kích thước bánh": "29 inch vượt chướng ngại vật mượt mà.",
+        "Lốp xe": "Maxxis Recon Race 29x2.25\" bám đất và đá sỏi tốt.",
+        "Trọng lượng": "11.8 kg"
+      }
+    }
   },
   {
     "id": "BK-007",
@@ -71,10 +233,36 @@
     "brand": "Trek",
     "category": "Xe địa hình (MTB)",
     "frameSize": ["S", "M", "L", "XL"],
+    "colors": ["Đen nhám", "Xanh navy", "Vàng chanh"],
     "image": "bike07.png",
+    "images": ["bike07.png", "bike01.png", "bike06.png"],
     "price": 16500000,
     "stock": 4,
-    "status": "Sắp hết"
+    "soldCount": 33,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha Silver nhẹ, đi dây âm khung Blendr gọn gàng.",
+        "Công nghệ khung": "Sơn bền bỉ, có ngàm gắn baga và chân chống tiện lợi.",
+        "Phuộc trước": "Phuộc nhún hành trình 100mm (tùy size khung).",
+        "Ghi-đông (Tay lái)": "Bontrager hợp kim nhôm 31.8mm chắc chắn.",
+        "Pô-tăng (Cổ lái)": "Bontrager hợp kim nhôm 7 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT / Shimano 2x8 hoặc 1x8 tốc độ.",
+        "Tốc độ": "16 tốc độ linh hoạt cả đường bằng lẫn dốc nhẹ.",
+        "Gạt đĩa (Trước)": "Shimano Altus / MicroSHIFT.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney / Altus vận hành bền bỉ.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm 36/22T dễ leo dốc."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực kiểm soát tốc độ nhẹ nhàng.",
+        "Kích thước bánh": "27.5\" (size XS/S) và 29\" (size M trở lên).",
+        "Lốp xe": "Bontrager XR2 Comp bám đường ổn định.",
+        "Trọng lượng": "14.1 kg"
+      }
+    }
   },
   {
     "id": "BK-008",
@@ -82,10 +270,36 @@
     "brand": "Giant",
     "category": "Xe đạp Hybrid",
     "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen mờ", "Bạc ánh kim"],
     "image": "bike08.png",
+    "images": ["bike08.png", "bike18.png", "bike19.png"],
     "price": 12900000,
     "stock": 11,
-    "status": "Còn hàng"
+    "soldCount": 31,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX lai giữa touring nhanh nhẹ và độ bền cao.",
+        "Công nghệ khung": "Sơn tĩnh điện cao cấp, hỗ trợ gắn phụ kiện đường dài.",
+        "Phuộc trước": "Phuộc cứng hợp kim nhôm nhẹ, phản hồi tay lái nhạy.",
+        "Ghi-đông (Tay lái)": "Giant Sport XC hợp kim nhôm thoải mái.",
+        "Pô-tăng (Cổ lái)": "Giant Sport hợp kim nhôm ổn định."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ phù hợp tập thể dục, đi làm và phượt nhẹ.",
+        "Gạt đĩa (Trước)": "Shimano FD-M315.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus sang số đều và êm.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm 46/30T đa dụng."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro / Shimano an toàn mọi thời tiết.",
+        "Kích thước bánh": "700c lăn nhanh và ổn định.",
+        "Lốp xe": "Giant S-X3 700x38c chống đâm thủng tốt.",
+        "Trọng lượng": "11.6 kg"
+      }
+    }
   },
   {
     "id": "BK-009",
@@ -93,10 +307,36 @@
     "brand": "Specialized",
     "category": "Xe đạp đua",
     "frameSize": ["M", "L"],
+    "colors": ["Đỏ đô", "Đen bóng", "Xanh dương"],
     "image": "bike09.png",
+    "images": ["bike09.png", "bike02.png", "bike10.png"],
     "price": 24500000,
     "stock": 3,
-    "status": "Sắp hết"
+    "soldCount": 14,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm E5 cao cấp, trọng lượng nhẹ nhất phân khúc nhôm đường trường.",
+        "Công nghệ khung": "Ống khung định hình tối ưu độ cứng và sự êm ái.",
+        "Phuộc trước": "Phuộc carbon FACT nhẹ, triệt tiêu rung động mặt đường.",
+        "Ghi-đông (Tay lái)": "Specialized Shallow Drop hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Specialized 3D-forged hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Claris / Sora 2x8 hoặc 2x9 tốc độ.",
+        "Tốc độ": "16 tốc độ mượt mà cho tập luyện đường trường.",
+        "Gạt đĩa (Trước)": "Shimano Claris R2000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Claris R2000.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 50/34T truyền lực hiệu quả."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh kẹp hợp kim nhôm đường trường chính xác.",
+        "Kích thước bánh": "700c tốc độ cao.",
+        "Lốp xe": "Roadsport 700x26c bám đường và lăn nhanh.",
+        "Trọng lượng": "9.1 kg"
+      }
+    }
   },
   {
     "id": "BK-010",
@@ -104,10 +344,36 @@
     "brand": "Cannondale",
     "category": "Xe đạp đua",
     "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh ngọc", "Đen nhám", "Bạc mờ"],
     "image": "bike10.png",
+    "images": ["bike10.png", "bike02.png", "bike09.png"],
     "price": 27900000,
     "stock": 7,
-    "status": "Còn hàng"
+    "soldCount": 16,
+    "isNew": true,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm SmartForm C2 thừa hưởng DNA dòng CAAD danh tiếng.",
+        "Công nghệ khung": "Công nghệ SAVE giảm rung chấn sau, lái đầm và lanh lẹ.",
+        "Phuộc trước": "Phuộc Full Carbon nhẹ, ổn định khi vào cua tốc độ.",
+        "Ghi-đông (Tay lái)": "Cannondale 4 hợp kim nhôm 6061 Compact.",
+        "Pô-tăng (Cổ lái)": "Cannondale 4 hợp kim nhôm 6061, 31.8mm, 7°."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Claris 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ chuyển số dứt khoát.",
+        "Gạt đĩa (Trước)": "Shimano Claris.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Claris GS.",
+        "Đùi đĩa (Giò dĩa)": "Prowheel Ounce 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Promax Decoder R / phanh đường trường ổn định.",
+        "Kích thước bánh": "700c tối ưu đường nhựa.",
+        "Lốp xe": "Zaffiro Pro Slick 700x25c.",
+        "Trọng lượng": "9.3 kg"
+      }
+    }
   },
   {
     "id": "BK-011",
@@ -115,10 +381,38 @@
     "brand": "Giant",
     "category": "Xe đạp điện trợ lực",
     "frameSize": ["M", "L"],
+    "colors": ["Xám titan", "Đen nhám", "Xanh rêu"],
     "image": "bike11.png",
+    "images": ["bike11.png", "bike17.png", "bike14.png"],
     "price": 32900000,
+    "originalPrice": 36900000,
+    "discount": "Giảm 11%",
     "stock": 3,
-    "status": "Sắp hết"
+    "soldCount": 12,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX tích hợp pin gọn gàng, cứng cáp.",
+        "Công nghệ khung": "Thiết kế tối ưu trọng tâm khi chở đồ và đi đường dài.",
+        "Phuộc trước": "Phuộc nhún hành trình 63mm hấp thụ xóc trên phố và đường xấu.",
+        "Ghi-đông (Tay lái)": "Giant Contour hợp kim nhôm dễ quan sát.",
+        "Pô-tăng (Cổ lái)": "Giant Contour hợp kim nhôm điều chỉnh tư thế."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Alivio / Deore 9 tốc độ.",
+        "Tốc độ": "9 tốc độ kết hợp trợ lực điện thông minh Smart Assist.",
+        "Gạt đĩa (Trước)": "Đĩa trợ lực trước tối ưu mô-men xoắn.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Alivio 9S chuyển số mượt.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 38T tương thích động cơ giữa."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro / Shimano hãm an toàn ở tốc độ cao.",
+        "Kích thước bánh": "700c ổn định đường trường.",
+        "Lốp xe": "Giant Crosscut Gravel 700x45c bám đường tốt.",
+        "Trọng lượng": "23.5 kg"
+      }
+    }
   },
   {
     "id": "BK-012",
@@ -126,10 +420,36 @@
     "brand": "Giant",
     "category": "Xe đường phố (Touring)",
     "frameSize": ["S", "M"],
+    "colors": ["Xanh dương", "Đen nhám", "Trắng ngọc"],
     "image": "bike12.png",
+    "images": ["bike12.png", "bike03.png", "bike13.png"],
     "price": 8900000,
     "stock": 9,
-    "status": "Còn hàng"
+    "soldCount": 44,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX nhẹ, dễ điều khiển cho người mới.",
+        "Công nghệ khung": "Sơn chống trầy, hỗ trợ lắp chắn bùn và baga sau.",
+        "Phuộc trước": "Phuộc thép cường lực chịu lực tốt, lái êm.",
+        "Ghi-đông (Tay lái)": "Giant Sport hợp kim nhôm dáng thẳng thoải mái.",
+        "Pô-tăng (Cổ lái)": "Giant Sport hợp kim nhôm bền bỉ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano EF41/EF500 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ đáp ứng đa dạng cung đường phố.",
+        "Gạt đĩa (Trước)": "Shimano Tourney.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney sang số nhẹ.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim thép 28/38/48T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm nhẹ, dễ căn chỉnh.",
+        "Kích thước bánh": "700c lướt nhẹ trên đường nhựa.",
+        "Lốp xe": "Giant S-X3 700x38c êm và bền.",
+        "Trọng lượng": "11.4 kg"
+      }
+    }
   },
   {
     "id": "BK-013",
@@ -137,10 +457,36 @@
     "brand": "Trek",
     "category": "Xe đường phố (Touring)",
     "frameSize": ["S", "M", "L"],
+    "colors": ["Đen tuyền", "Xanh rêu", "Đỏ mận"],
     "image": "bike13.png",
+    "images": ["bike13.png", "bike03.png", "bike12.png"],
     "price": 11900000,
     "stock": 6,
-    "status": "Còn hàng"
+    "soldCount": 25,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha Gold nhẹ, thiết kế linh hoạt đi phố và rèn luyện.",
+        "Công nghệ khung": "Đi dây âm khung sạch sẽ, có sẵn lỗ bắt baga/chắn bùn.",
+        "Phuộc trước": "Phuộc cứng thép cường lực chắc chắn, ít hỏng vặt.",
+        "Ghi-đông (Tay lái)": "Bontrager hợp kim nhôm thoải mái.",
+        "Pô-tăng (Cổ lái)": "Bontrager hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano EF500 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ dễ làm quen và chuyển số.",
+        "Gạt đĩa (Trước)": "Shimano Tourney.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus / Tourney.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm 48/38/28T có chắn đĩa."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Tektro dừng xe tin cậy khi trời mưa.",
+        "Kích thước bánh": "700c tốc độ và độ ổn định cân bằng.",
+        "Lốp xe": "Bontrager H2 700x35c phản quang an toàn.",
+        "Trọng lượng": "11.7 kg"
+      }
+    }
   },
   {
     "id": "BK-014",
@@ -148,10 +494,36 @@
     "brand": "Fornix",
     "category": "Xe đạp điện",
     "frameSize": ["S"],
+    "colors": ["Trắng đen", "Xám bạc", "Xanh dương"],
     "image": "bike14.png",
+    "images": ["bike14.png", "bike04.png", "bike15.png"],
     "price": 6900000,
     "stock": 2,
-    "status": "Sắp hết"
+    "soldCount": 36,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim thép/nhôm gập gọn, dễ mang lên thang máy hoặc cốp xe.",
+        "Công nghệ khung": "Sơn tĩnh điện bền đẹp, khóa gập an toàn.",
+        "Phuộc trước": "Phuộc trước giảm xóc nhẹ hỗ trợ đi phố.",
+        "Ghi-đông (Tay lái)": "Tay lái gập điều chỉnh độ cao linh hoạt.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập gọn gàng."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Tay ga/trợ lực kết hợp líp sau tiện lợi.",
+        "Tốc độ": "Nhiều chế độ chạy điện/trợ lực/đạp thường.",
+        "Gạt đĩa (Trước)": "Đĩa đơn dẫn động ổn định.",
+        "Củ đề / Gạt líp (Sau)": "Bộ líp sau hỗ trợ đạp khi cần.",
+        "Đùi đĩa (Giò dĩa)": "Đùi đĩa 48T dễ đạp."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau an toàn.",
+        "Kích thước bánh": "20 inch nhỏ gọn, xoay trở linh hoạt.",
+        "Lốp xe": "Lốp 20x1.95\" dày dặn bám đường đô thị.",
+        "Trọng lượng": "18.5 kg"
+      }
+    }
   },
   {
     "id": "BK-015",
@@ -159,10 +531,38 @@
     "brand": "Dahon",
     "category": "Xe đạp gấp",
     "frameSize": ["S"],
+    "colors": ["Đen nhám", "Cam đất", "Xanh rêu"],
     "image": "bike15.png",
+    "images": ["bike15.png", "bike04.png", "bike14.png"],
     "price": 9500000,
+    "originalPrice": 10800000,
+    "discount": "Giảm 12%",
     "stock": 10,
-    "status": "Còn hàng"
+    "soldCount": 24,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Khung thép Dahon dạng ống đôi cứng cáp, gập nhanh trong vài giây.",
+        "Công nghệ khung": "Chốt khóa bản lề Dahon chắc chắn, độ bền cao.",
+        "Phuộc trước": "Phuộc thép cường lực chịu tải tốt.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm dễ điều khiển.",
+        "Pô-tăng (Cổ lái)": "Cọc lái gập Dahon điều chỉnh chiều cao linh hoạt."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 6 tốc độ dạng vặn/bấm.",
+        "Tốc độ": "6 líp sau phù hợp đi dạo phố và du lịch.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney 6S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm gọn nhẹ, dễ bảo trì.",
+        "Kích thước bánh": "20 inch cơ động.",
+        "Lốp xe": "Lốp 20x1.75\" đa dụng trên đường phố.",
+        "Trọng lượng": "13.2 kg"
+      }
+    }
   },
   {
     "id": "BK-016",
@@ -170,10 +570,36 @@
     "brand": "Trinx",
     "category": "Cổ điển",
     "frameSize": ["S", "M"],
+    "colors": ["Hồng phấn", "Kem ngà", "Xanh mint"],
     "image": "bike16.png",
+    "images": ["bike16.png", "bike05.png", "bike03.png"],
     "price": 4200000,
     "stock": 14,
-    "status": "Còn hàng"
+    "soldCount": 35,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Khung võng cổ điển bước lên xuống dễ dàng, dáng ngồi thẳng.",
+        "Công nghệ khung": "Sơn bóng chống trầy xước, giữ nét nữ tính thanh lịch.",
+        "Phuộc trước": "Phuộc cứng thép cường lực êm ái.",
+        "Ghi-đông (Tay lái)": "Tay lái uốn cong thoải mái cổ tay.",
+        "Pô-tăng (Cổ lái)": "Cổ lái hợp kim dễ căn chỉnh độ cao."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 6/7 tốc độ thao tác nhẹ.",
+        "Tốc độ": "7 tốc độ hỗ trợ đi dạo, đi chợ hoặc đi học.",
+        "Gạt đĩa (Trước)": "Đĩa đơn có chắn xích an toàn.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney.",
+        "Đùi đĩa (Giò dĩa)": "Đùi đĩa 42T nhẹ nhàng."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh vành/phanh cơ nhẹ tay, phù hợp nhiều đối tượng.",
+        "Kích thước bánh": "26 inch lăn mượt mà.",
+        "Lốp xe": "Lốp 26x1.3/8\" hoặc 26x1.75\" êm ái.",
+        "Trọng lượng": "13.1 kg"
+      }
+    }
   },
   {
     "id": "BK-017",
@@ -181,10 +607,36 @@
     "brand": "Giant",
     "category": "Xe đạp điện trợ lực",
     "frameSize": ["L", "XL"],
+    "colors": ["Đen titan", "Xám bạc", "Xanh đậm"],
     "image": "bike17.png",
+    "images": ["bike17.png", "bike11.png", "bike14.png"],
     "price": 39900000,
     "stock": 5,
-    "status": "Sắp hết"
+    "soldCount": 9,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX cao cấp, tích hợp pin EnergyPak gọn đẹp.",
+        "Công nghệ khung": "Khung cứng vững cho hành trình dài và chở hành lý.",
+        "Phuộc trước": "Phuộc nhún hành trình 63mm/100mm giảm xóc hiệu quả.",
+        "Ghi-đông (Tay lái)": "Giant Contour hợp kim nhôm rộng rãi, dễ kiểm soát.",
+        "Pô-tăng (Cổ lái)": "Giant Contour hợp kim nhôm điều chỉnh góc lái."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore 10 tốc độ.",
+        "Tốc độ": "10 tốc độ phối hợp nhịp nhàng với trợ lực động cơ.",
+        "Gạt đĩa (Trước)": "Đĩa đơn trợ lực tối ưu lực kéo.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore 10S Shadow+ chính xác.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 38T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực 4-piston / hiệu năng cao trên đường dốc.",
+        "Kích thước bánh": "700c / 27.5\" ổn định và bám đường.",
+        "Lốp xe": "Giant Crosscut 700x45c chống thủng tốt.",
+        "Trọng lượng": "24.0 kg"
+      }
+    }
   },
   {
     "id": "BK-018",
@@ -192,10 +644,36 @@
     "brand": "Twitter",
     "category": "Xe đạp Hybrid",
     "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen nhám", "Bạc titan"],
     "image": "bike18.png",
+    "images": ["bike18.png", "bike08.png", "bike19.png"],
     "price": 17900000,
     "stock": 4,
-    "status": "Sắp hết"
+    "soldCount": 18,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Khung nhẹ tối ưu dòng Gravel / lai đa địa hình, dây đi âm sườn.",
+        "Công nghệ khung": "Sơn tĩnh điện bền bỉ, nhiều vị trí gắn bình nước/túi đồ.",
+        "Phuộc trước": "Phuộc nhẹ hấp thụ chấn động trên đường sỏi đá và nhựa.",
+        "Ghi-đông (Tay lái)": "Tay lái loe Gravel / thể thao kiểm soát tốt khi xuống dốc.",
+        "Pô-tăng (Cổ lái)": "Hợp kim nhôm nhẹ, phản hồi lái nhanh."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Lắc tay / tay đề 1x11 hoặc 2x10 tốc độ.",
+        "Tốc độ": "11/20 tốc độ dải tỷ số truyền rộng cho nhiều địa hình.",
+        "Gạt đĩa (Trước)": "Đĩa đơn chống tuột xích trên đường gồ ghề.",
+        "Củ đề / Gạt líp (Sau)": "Củ đề hành trình dài sang số mượt.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rỗng trục nhẹ."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ/thủy lực hiệu quả trên cả đường khô và ướt.",
+        "Kích thước bánh": "700c lướt nhanh và ổn định.",
+        "Lốp xe": "Lốp Gravel 700x38c/40c có gai nhẹ bám đường tốt.",
+        "Trọng lượng": "10.8 kg"
+      }
+    }
   },
   {
     "id": "BK-019",
@@ -203,10 +681,36 @@
     "brand": "Merida",
     "category": "Xe đạp Hybrid",
     "frameSize": ["M", "L"],
+    "colors": ["Xanh rêu", "Đen nhám", "Bạc titan"],
     "image": "bike19.png",
+    "images": ["bike19.png", "bike08.png", "bike18.png"],
     "price": 23900000,
     "stock": 2,
-    "status": "Sắp hết"
+    "soldCount": 11,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm SILEX lite thiết kế đầu ống cao thoải mái đường dài.",
+        "Công nghệ khung": "Sơn tĩnh điện cao cấp, nhiều ngàm gắn bikepacking.",
+        "Phuộc trước": "Phuộc carbon SILEX CF2 nhẹ và êm ái.",
+        "Ghi-đông (Tay lái)": "MERIDA EXPERT GR hợp kim nhôm loe nhẹ.",
+        "Pô-tăng (Cổ lái)": "MERIDA COMP CC hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Sora 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ linh hoạt đường nhựa lẫn đường sỏi.",
+        "Gạt đĩa (Trước)": "Shimano Sora.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano Sora 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Promax DSK-330R kiểm soát phanh ổn định.",
+        "Kích thước bánh": "700c đa dụng.",
+        "Lốp xe": "Maxxis Rambler 700x38c gập, chống thủng tốt.",
+        "Trọng lượng": "10.4 kg"
+      }
+    }
   },
   {
     "id": "BK-020",
@@ -214,10 +718,36 @@
     "brand": "Fornix",
     "category": "Xe đạp điện",
     "frameSize": ["S", "M"],
+    "colors": ["Đen nhám", "Xám ghi", "Trắng sữa"],
     "image": "bike20.png",
+    "images": ["bike20.png", "bike14.png", "bike05.png"],
     "price": 18900000,
     "stock": 0,
-    "status": "Hết hàng"
+    "soldCount": 47,
+    "isNew": false,
+    "status": "Hết hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm/thép đô thị chắc chắn, dáng ngồi thoải mái.",
+        "Công nghệ khung": "Sơn tĩnh điện chống gỉ, phù hợp đi lại hằng ngày.",
+        "Phuộc trước": "Phuộc nhún giảm xóc đô thị nhẹ nhàng.",
+        "Ghi-đông (Tay lái)": "Tay lái hợp kim nhôm dễ điều khiển trong phố.",
+        "Pô-tăng (Cổ lái)": "Hợp kim nhôm điều chỉnh linh hoạt."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Bộ điều khiển trợ lực/tay ga kết hợp líp truyền động.",
+        "Tốc độ": "Nhiều mức hỗ trợ điện phù hợp nhu cầu di chuyển.",
+        "Gạt đĩa (Trước)": "Đĩa trước ổn định.",
+        "Củ đề / Gạt líp (Sau)": "Líp sau hỗ trợ đạp khi cần.",
+        "Đùi đĩa (Giò dĩa)": "Đùi đĩa chắc chắn dễ đạp."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa trước và sau an toàn khi phanh gấp.",
+        "Kích thước bánh": "24/26 inch ổn định trên phố.",
+        "Lốp xe": "Lốp đô thị bản rộng bám đường tốt.",
+        "Trọng lượng": "22.0 kg"
+      }
+    }
   },
   {
     "id": "BK-021",
@@ -225,12 +755,38 @@
     "brand": "Giant",
     "category": "Xe địa hình (MTB)",
     "frameSize": ["S", "M", "L"],
+    "colors": ["Đen đỏ", "Xám ghi", "Xanh dương"],
     "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
     "price": 8500000,
     "originalPrice": 10500000,
     "discount": "Giảm 19%",
     "stock": 15,
-    "status": "Còn hàng"
+    "soldCount": 40,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX nhẹ, bền bỉ, thiết kế thể thao địa hình.",
+        "Công nghệ khung": "Sơn tĩnh điện chống trầy xước, chịu tải tốt.",
+        "Phuộc trước": "Phuộc nhún lò xo hành trình 100mm hỗ trợ giảm xóc.",
+        "Ghi-đông (Tay lái)": "Giant hợp kim nhôm tay ngang dễ điều khiển.",
+        "Pô-tăng (Cổ lái)": "Giant hợp kim nhôm cứng cáp, ổn định lái."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ (3 đĩa trước x 7 líp sau).",
+        "Gạt đĩa (Trước)": "Shimano Tourney.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus sang số mượt mà.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim thép 24/34/42T phù hợp nhiều địa hình."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau, phản hồi ổn định.",
+        "Kích thước bánh": "26 inch linh hoạt trên đường mòn và phố.",
+        "Lốp xe": "Lốp gai địa hình 26x1.95\" bám đường tốt.",
+        "Trọng lượng": "14.2 kg"
+      }
+    }
   },
   {
     "id": "BK-022",
@@ -244,7 +800,9 @@
     "price": 15900000,
     "originalPrice": 17500000,
     "discount": "Giảm 9%",
-    "stock": 7,
+    "stock": 10,
+    "soldCount": 42,
+    "isNew": true,
     "status": "Còn hàng",
     "specs": {
       "Khung sườn và hệ thống lái": {
@@ -266,6 +824,45 @@
         "Kích thước bánh": "29 inch chuyên dụng vượt địa hình.",
         "Lốp xe": "Maxxis Ikon 29x2.2\" bám đường tốt.",
         "Trọng lượng": "13.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-023",
+    "name": "Giant ATX",
+    "brand": "Giant",
+    "category": "Xe địa hình (MTB)",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen đỏ", "Xám ghi", "Xanh dương"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 8500000,
+    "originalPrice": 10500000,
+    "discount": "Giảm 19%",
+    "stock": 15,
+    "soldCount": 39,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX nhẹ, bền bỉ, thiết kế thể thao địa hình.",
+        "Công nghệ khung": "Sơn tĩnh điện chống trầy xước, chịu tải tốt.",
+        "Phuộc trước": "Phuộc nhún lò xo hành trình 100mm hỗ trợ giảm xóc.",
+        "Ghi-đông (Tay lái)": "Giant hợp kim nhôm tay ngang dễ điều khiển.",
+        "Pô-tăng (Cổ lái)": "Giant hợp kim nhôm cứng cáp, ổn định lái."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ (3 đĩa trước x 7 líp sau).",
+        "Gạt đĩa (Trước)": "Shimano Tourney.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus sang số mượt mà.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim thép 24/34/42T phù hợp nhiều địa hình."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau, phản hồi ổn định.",
+        "Kích thước bánh": "26 inch linh hoạt trên đường mòn và phố.",
+        "Lốp xe": "Lốp gai địa hình 26x1.95\" bám đường tốt.",
+        "Trọng lượng": "14.2 kg"
       }
     }
   }
