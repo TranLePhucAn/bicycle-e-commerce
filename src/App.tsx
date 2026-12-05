@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import './App.css';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
@@ -19,10 +19,12 @@ import OrderSuccess from './components/checkout/OrderSuccess';
 import WishlistPage from './components/wishlist/WishlistPage';
 import AccountPage from './components/account/AccountPage';
 import AboutPage from './components/about/AboutPage';
-import type { CheckoutItem, OrderRecord } from './services/checkoutService';
-import { addNotification } from './services/customerService';
+import { createOrder, type CheckoutItem, type OrderRecord } from './services/checkoutService';
+import { addNotification } from './services/customerFakeService';
+import { waitForVnpayPaymentStatus, VNPAY_PENDING_CHECKOUT_KEY } from './services/vnpayClient';
 
 const OrderHistory = lazy(() => import('./components/history/OrderHistory'));
+let paymentReturnTask: Promise<void> | null = null;
 
 function MainLayout() {
     const [currentTab, setCurrentTab] = useState('home');
@@ -33,7 +35,88 @@ function MainLayout() {
     const [checkoutItems, setCheckoutItems] = useState<CheckoutItem[]>([]);
     const [checkoutCoupon, setCheckoutCoupon] = useState('');
     const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
+    const [paymentReturnMessage, setPaymentReturnMessage] = useState('Đang xác nhận kết quả thanh toán...');
+    const [paymentReturnPending, setPaymentReturnPending] = useState(false);
+    const [paymentTxnRef, setPaymentTxnRef] = useState('');
     const { addToCart, refreshCart } = useCart();
+
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const savedPayment = localStorage.getItem(VNPAY_PENDING_CHECKOUT_KEY);
+        let savedTxnRef = '';
+        if (savedPayment) {
+            try {
+                savedTxnRef = JSON.parse(savedPayment)?.txnRef || '';
+            } catch {
+                localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+            }
+        }
+        const result = params.get('payment_result') || (savedTxnRef ? 'vnpay' : null);
+        const txnRef = params.get('txnRef') || savedTxnRef;
+        if (!result) return;
+
+        setCurrentTab('payment-result');
+        window.history.replaceState({}, '', window.location.pathname);
+        if (!paymentReturnTask) {
+            paymentReturnTask = (async () => {
+                if (result !== 'vnpay') {
+                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                    setPaymentReturnMessage('Không thể xác minh phản hồi thanh toán từ VNPay. Đơn hàng chưa được tạo.');
+                    return;
+                }
+
+                if (!txnRef) {
+                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                    setPaymentReturnMessage('Thiếu mã giao dịch VNPay. Đơn hàng chưa được tạo.');
+                    return;
+                }
+                setPaymentTxnRef(txnRef);
+
+                try {
+                    const [status, pendingRaw] = await Promise.all([
+                        waitForVnpayPaymentStatus(txnRef),
+                        Promise.resolve(localStorage.getItem(VNPAY_PENDING_CHECKOUT_KEY)),
+                    ]);
+                    const pending = pendingRaw ? JSON.parse(pendingRaw) : null;
+                    if (status.status === 'pending') {
+                        setPaymentReturnPending(true);
+                        setPaymentReturnMessage('Đang chờ IPN từ VNPay xác nhận. Nếu trang chưa cập nhật, bạn có thể kiểm tra lại sau.');
+                        return;
+                    }
+                    if (status.status !== 'paid') {
+                        localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                        setPaymentReturnMessage('Giao dịch chưa thanh toán thành công. Giỏ hàng vẫn được giữ lại để bạn thử lại.');
+                        return;
+                    }
+                    if (!pending || pending.txnRef !== txnRef || pending.orderId !== status.orderId || pending.amount !== status.amount) {
+                        throw new Error('Không khớp thông tin đơn hàng với giao dịch VNPay.');
+                    }
+
+                    const order = await createOrder({
+                        items: pending.items as CheckoutItem[],
+                        recipient: pending.recipient,
+                        couponCode: pending.couponCode,
+                        deliveryMethod: pending.deliveryMethod,
+                        paymentMethod: 'vnpay',
+                        orderId: pending.orderId,
+                        expectedTotal: status.amount,
+                        paymentTxnRef: txnRef,
+                    });
+                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                    if (order.userId) addNotification(order.userId, 'Thanh toán VNPay thành công', `Đơn ${order.id} đã được thanh toán.`, 'order', order.id);
+                    refreshCart().catch((error) => console.error('Không thể tải lại giỏ hàng:', error));
+                    setCreatedOrder(order);
+                    setPaymentReturnMessage('Thanh toán thành công.');
+                    setCurrentTab('order-success');
+                } catch (error) {
+                    setPaymentReturnPending(true);
+                    setPaymentReturnMessage(error instanceof Error ? error.message : 'Không thể xác nhận giao dịch VNPay.');
+                }
+            })().finally(() => {
+                paymentReturnTask = null;
+            });
+        }
+    }, [refreshCart]);
 
     const handleSelectTab = (tabOrCategory: string | string[]) => {
         setSearchKeyword('');
@@ -119,6 +202,7 @@ function MainLayout() {
                     <ProtectedRoute
                         onRedirectHome={() => setCurrentTab('home')}
                         routeName="Sản phẩm yêu thích"
+                        requiredPermission="use-cart"
                     >
                         <WishlistPage
                             onContinueShopping={() => setCurrentTab('home')}
@@ -137,19 +221,26 @@ function MainLayout() {
                 )}
 
                 {currentTab === 'checkout' && (
-                    <Checkout
-                        items={checkoutItems}
-                        initialCoupon={checkoutCoupon}
-                        onCancel={() => setCurrentTab('cart')}
-                        onOrderCreated={(order) => {
-                            if (order.userId) {
-                                addNotification(order.userId, 'Đặt hàng thành công', `Đơn ${order.id} đã được ghi nhận.`, 'order');
-                            }
-                            refreshCart().catch((error) => console.error('Không thể tải lại giỏ hàng:', error));
-                            setCreatedOrder(order);
-                            setCurrentTab('order-success');
-                        }}
-                    />
+                    <ProtectedRoute
+                        onRedirectHome={() => setCurrentTab('home')}
+                        routeName="Thanh toán"
+                        requiredPermission="place-order"
+                        allowGuest
+                    >
+                        <Checkout
+                            items={checkoutItems}
+                            initialCoupon={checkoutCoupon}
+                            onCancel={() => setCurrentTab('cart')}
+                            onOrderCreated={(order) => {
+                                if (order.userId) {
+                                    addNotification(order.userId, 'Đặt hàng thành công', `Đơn ${order.id} đã được ghi nhận.`, 'order');
+                                }
+                                refreshCart().catch((error) => console.error('Không thể tải lại giỏ hàng:', error));
+                                setCreatedOrder(order);
+                                setCurrentTab('order-success');
+                            }}
+                        />
+                    </ProtectedRoute>
                 )}
 
                 {currentTab === 'order-success' && createdOrder && (
@@ -159,10 +250,30 @@ function MainLayout() {
                     />
                 )}
 
+                {currentTab === 'payment-result' && (
+                    <section className="container py-5">
+                        <div className="card border-0 shadow-sm mx-auto text-center p-4" style={{ maxWidth: 560 }}>
+                            <h3 className="fw-bold">Kết quả thanh toán</h3>
+                            <p className="mb-4" role="status">{paymentReturnMessage}</p>
+                            <div className="d-flex justify-content-center gap-2">
+                                {paymentReturnPending && (
+                                    <button type="button" className="btn btn-warning" onClick={() => {
+                                        const retry = new URLSearchParams({ payment_result: 'vnpay', txnRef: paymentTxnRef });
+                                        window.location.assign(`${window.location.pathname}?${retry.toString()}`);
+                                    }}>Kiểm tra lại</button>
+                                )}
+                                <button type="button" className="btn btn-primary" onClick={() => setCurrentTab('cart')}>Về giỏ hàng</button>
+                                <button type="button" className="btn btn-outline-secondary" onClick={() => setCurrentTab('home')}>Trang chủ</button>
+                            </div>
+                        </div>
+                    </section>
+                )}
+
                 {currentTab === 'account' && (
                     <ProtectedRoute
                         onRedirectHome={() => setCurrentTab('home')}
                         routeName="Quản lý tài khoản"
+                        requiredPermission="use-cart"
                     >
                         <AccountPage onGoHome={() => handleSelectTab('home')} />
                     </ProtectedRoute>
@@ -172,6 +283,7 @@ function MainLayout() {
                     <ProtectedRoute
                         onRedirectHome={() => setCurrentTab('home')}
                         routeName="Lịch sử đơn hàng"
+                        requiredPermission="place-order"
                     >
                         <Suspense fallback={<div className="container py-5 text-center" role="status">Đang tải lịch sử đơn hàng...</div>}>
                             <OrderHistory
@@ -193,7 +305,8 @@ function MainLayout() {
                     currentTab !== 'account' &&
                     currentTab !== 'checkout' &&
                     currentTab !== 'about' &&
-                    currentTab !== 'order-success' && (
+                    currentTab !== 'order-success' &&
+                    currentTab !== 'payment-result' && (
                         <NotFound
                             onGoHome={() => setCurrentTab('home')}
                             onGoCart={() => setCurrentTab('cart')}

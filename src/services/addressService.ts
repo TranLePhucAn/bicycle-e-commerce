@@ -1,4 +1,6 @@
-export interface AddressItem {
+import { callFakeApi, readCollection, writeCollection, type FakeRecord } from './fakeApi';
+
+export interface AddressItem extends FakeRecord {
     id: string;
     userId: string;
     fullName: string;
@@ -10,32 +12,28 @@ export interface AddressItem {
     isDefault: boolean;
 }
 
-const ADDRESSES_STORAGE_KEY = 'bikeshop_addresses';
-
-function readAddresses(): AddressItem[] {
-    try {
-        const raw = localStorage.getItem(ADDRESSES_STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-}
-
-function writeAddresses(addresses: AddressItem[]): void {
-    localStorage.setItem(ADDRESSES_STORAGE_KEY, JSON.stringify(addresses));
-}
-
-export function getUserAddresses(userId: string): AddressItem[] {
+export async function getUserAddresses(userId: string): Promise<AddressItem[]> {
     if (!userId) return [];
-    const all = readAddresses();
-    return all.filter((addr) => addr.userId === userId);
+    const saved = readCollection<AddressItem>('addresses');
+    const legacyRaw = localStorage.getItem('bikeshop_addresses');
+    if (saved.filter((address) => address.userId === userId).length === 0 && legacyRaw) {
+        try {
+            const legacy = JSON.parse(legacyRaw) as AddressItem[];
+            const forUser = Array.isArray(legacy) ? legacy.filter((address) => address.userId === userId) : [];
+            if (forUser.length > 0) {
+                writeCollection('addresses', [...saved, ...forUser]);
+                localStorage.setItem('bikeshop_addresses', JSON.stringify(legacy.filter((address) => address.userId !== userId)));
+            }
+        } catch (error) {
+            console.warn('Chưa thể chuyển sổ địa chỉ cũ sang Fake API:', error);
+        }
+    }
+    return callFakeApi(readCollection<AddressItem>('addresses').filter((address) => address.userId === userId), 100);
 }
 
-export function getDefaultAddress(userId?: string | null): AddressItem | null {
+export async function getDefaultAddress(userId?: string | null): Promise<AddressItem | null> {
     if (!userId) return null;
-    const userAddresses = getUserAddresses(userId);
+    const userAddresses = await getUserAddresses(userId);
     if (userAddresses.length === 0) return null;
     return userAddresses.find((addr) => addr.isDefault) || userAddresses[0];
 }
@@ -45,82 +43,71 @@ export function formatFullAddress(addr: AddressItem): string {
     return parts.join(', ');
 }
 
-export function saveAddress(
+export async function saveAddress(
     userId: string,
     data: Omit<AddressItem, 'id' | 'userId' | 'isDefault'> & { isDefault?: boolean },
     editId?: string
-): AddressItem {
+): Promise<AddressItem> {
     if (!userId) throw new Error('Vui lòng đăng nhập để lưu địa chỉ.');
     if (!data.fullName.trim()) throw new Error('Họ và tên không được để trống.');
     if (!data.phone.trim()) throw new Error('Số điện thoại không được để trống.');
     if (!data.streetAddress.trim()) throw new Error('Địa chỉ cụ thể không được để trống.');
 
-    const all = readAddresses();
-    const existingUserAddrs = all.filter((a) => a.userId === userId);
+    const existingUserAddrs = await getUserAddresses(userId);
     const shouldBeDefault = data.isDefault || existingUserAddrs.length === 0;
-
-    let updatedList = all;
-    let savedItem: AddressItem;
-
     if (shouldBeDefault) {
-        // Unset other defaults for this user
-        updatedList = updatedList.map((a) => a.userId === userId ? { ...a, isDefault: false } : a);
+        const addresses = readCollection<AddressItem>('addresses');
+        writeCollection('addresses', addresses.map((address) => address.userId === userId && address.id !== editId
+            ? { ...address, isDefault: false }
+            : address));
     }
 
+    const addressData = {
+        userId,
+        fullName: data.fullName.trim(),
+        phone: data.phone.trim(),
+        province: data.province.trim(),
+        district: data.district.trim(),
+        ward: data.ward.trim(),
+        streetAddress: data.streetAddress.trim(),
+        isDefault: shouldBeDefault,
+    };
     if (editId) {
-        const index = updatedList.findIndex((a) => a.id === editId && a.userId === userId);
-        if (index === -1) throw new Error('Không tìm thấy địa chỉ để cập nhật.');
-        savedItem = {
-            ...updatedList[index],
-            ...data,
-            isDefault: shouldBeDefault,
-        };
-        updatedList[index] = savedItem;
-    } else {
-        savedItem = {
-            id: `addr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            userId,
-            fullName: data.fullName.trim(),
-            phone: data.phone.trim(),
-            province: data.province.trim(),
-            district: data.district.trim(),
-            ward: data.ward.trim(),
-            streetAddress: data.streetAddress.trim(),
-            isDefault: shouldBeDefault,
-        };
-        updatedList.push(savedItem);
+        const existing = existingUserAddrs.find((address) => address.id === editId);
+        if (!existing) throw new Error('Không tìm thấy địa chỉ để cập nhật.');
+        const savedItem = { ...existing, ...addressData };
+        writeCollection('addresses', readCollection<AddressItem>('addresses').map((address) => address.id === editId ? savedItem : address));
+        return callFakeApi(savedItem, 100);
     }
-
-    writeAddresses(updatedList);
-    return savedItem;
+    const savedItem: AddressItem = { id: `addr-${crypto.randomUUID()}`, ...addressData };
+    writeCollection('addresses', [...readCollection<AddressItem>('addresses'), savedItem]);
+    return callFakeApi(savedItem, 100);
 }
 
-export function deleteAddress(userId: string, addressId: string): void {
-    const all = readAddresses();
-    const target = all.find((a) => a.id === addressId && a.userId === userId);
+export async function deleteAddress(userId: string, addressId: string): Promise<void> {
+    const all = await getUserAddresses(userId);
+    const target = all.find((address) => address.id === addressId);
     if (!target) return;
-
-    let updatedList = all.filter((a) => !(a.id === addressId && a.userId === userId));
-
-    // If we deleted the default, set another address as default
+    const allAddresses = readCollection<AddressItem>('addresses');
+    let updated = all.filter((address) => address.id !== addressId);
     if (target.isDefault) {
-        const remaining = updatedList.filter((a) => a.userId === userId);
-        if (remaining.length > 0) {
-            remaining[0].isDefault = true;
-        }
+        const replacement = updated.find((address) => address.userId === userId);
+        if (replacement) updated = updated.map((address) => address.id === replacement.id ? { ...address, isDefault: true } : address);
     }
-
-    writeAddresses(updatedList);
+    const remainingIds = new Set(updated.map((address) => address.id));
+    writeCollection('addresses', allAddresses
+        .filter((address) => address.userId !== userId || remainingIds.has(address.id))
+        .map((address) => address.userId === userId
+            ? updated.find((savedAddress) => savedAddress.id === address.id) ?? address
+            : address));
+    await callFakeApi(undefined, 100);
 }
 
-export function setDefaultAddress(userId: string, addressId: string): void {
-    const all = readAddresses();
-    const updated = all.map((a) => {
-        if (a.userId !== userId) return a;
-        return {
-            ...a,
-            isDefault: a.id === addressId,
-        };
-    });
-    writeAddresses(updated);
+export async function setDefaultAddress(userId: string, addressId: string): Promise<void> {
+    const all = await getUserAddresses(userId);
+    if (!all.some((address) => address.id === addressId)) throw new Error('Không tìm thấy địa chỉ.');
+    writeCollection('addresses', readCollection<AddressItem>('addresses').map((address) => address.userId === userId
+        ? { ...address, isDefault: address.id === addressId }
+        : address));
+    await callFakeApi(undefined, 100);
 }

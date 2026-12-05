@@ -76,14 +76,12 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
 
     return (
         <>
-            {/* Backdrop */}
             <div
                 className="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
                 style={{ zIndex: 1050, transition: 'opacity 0.3s ease' }}
                 onClick={onClose}
             ></div>
 
-            {/* Offcanvas Drawer panel */}
             <div
                 className="position-fixed top-0 end-0 h-100 bg-white shadow-lg d-flex flex-column"
                 style={{
@@ -93,7 +91,6 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
                     animation: 'slideInRight 0.3s ease-out forwards',
                 }}
             >
-                {/* Header */}
                 <div className="p-3 border-bottom d-flex align-items-center justify-content-between bg-light">
                     <div className="d-flex align-items-center gap-2">
                         <i className="fa-solid fa-bag-shopping fs-5 text-primary"></i>
@@ -107,7 +104,6 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
                     ></button>
                 </div>
 
-                {/* Items List */}
                 <div className="flex-grow-1 overflow-auto p-3">
                     {isCheckingStock && cartItems.length > 0 && (
                         <div className="alert alert-info py-2 small" role="status">Đang kiểm tra tồn kho mới nhất...</div>
@@ -222,7 +218,6 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
                     )}
                 </div>
 
-                {/* Footer */}
                 {cartItems.length > 0 && (
                     <div className="p-3 border-top bg-light">
                         <form onSubmit={handleApplyCoupon} className="mb-3">

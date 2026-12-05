@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth, type AuthModalMode } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
-import { apiRequest } from '../../services/apiClient';
+import { requestPasswordReset, resetStoredPassword } from '../../services/authFakeService';
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -17,12 +17,10 @@ export default function LoginModal() {
     } = useAuth();
     const { showToast } = useToast();
 
-    // State cho Đăng Nhập
     const [loginEmail, setLoginEmail] = useState('');
     const [loginPassword, setLoginPassword] = useState('');
     const [loginErrors, setLoginErrors] = useState<{ email?: string; password?: string }>({});
 
-    // State cho Đăng Ký
     const [regName, setRegName] = useState('');
     const [regEmail, setRegEmail] = useState('');
     const [regPassword, setRegPassword] = useState('');
@@ -34,7 +32,6 @@ export default function LoginModal() {
         confirmPassword?: string;
     }>({});
 
-    // Hiển thị/Ẩn mật khẩu
     const [showLoginPassword, setShowLoginPassword] = useState(false);
     const [showRegPassword, setShowRegPassword] = useState(false);
     const [showForgotPassword, setShowForgotPassword] = useState(false);
@@ -44,7 +41,6 @@ export default function LoginModal() {
     const [issuedResetCode, setIssuedResetCode] = useState('');
     const [resetStep, setResetStep] = useState<'email' | 'code'>('email');
 
-    // Reset lỗi khi chuyển tab hoặc mở modal
     useEffect(() => {
         setLoginErrors({});
         setRegErrors({});
@@ -52,7 +48,6 @@ export default function LoginModal() {
 
     if (!isLoginModalOpen) return null;
 
-    // Validate form Đăng Nhập
     const validateLoginForm = (): boolean => {
         const errors: { email?: string; password?: string } = {};
 
@@ -71,7 +66,6 @@ export default function LoginModal() {
         return Object.keys(errors).length === 0;
     };
 
-    // Validate form Đăng Ký
     const validateRegisterForm = (): boolean => {
         const errors: {
             name?: string;
@@ -110,7 +104,6 @@ export default function LoginModal() {
         return Object.keys(errors).length === 0;
     };
 
-    // Xử lý nộp form Đăng Nhập
     const handleLoginSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!validateLoginForm()) {
@@ -127,7 +120,6 @@ export default function LoginModal() {
         }
     };
 
-    // Xử lý nộp form Đăng Ký
     const handleRegisterSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!validateRegisterForm()) {
@@ -143,7 +135,6 @@ export default function LoginModal() {
 
         if (res.success) {
             showToast(res.message, 'success');
-            // Reset form đăng ký
             setRegName('');
             setRegEmail('');
             setRegPassword('');
@@ -154,7 +145,6 @@ export default function LoginModal() {
         }
     };
 
-    // Xử lý Đăng Nhập Nhanh (Demo)
     const handleQuickLogin = async () => {
         const res = await quickLogin();
         if (res.success) {
@@ -169,11 +159,8 @@ export default function LoginModal() {
             return;
         }
         try {
-            const result = await apiRequest<{ demoCode: string }>('/api/auth/forgot-password', {
-                method: 'POST',
-                body: JSON.stringify({ email: resetEmail.trim() }),
-            });
-            setIssuedResetCode(result.demoCode);
+            const demoCode = await requestPasswordReset(resetEmail.trim());
+            setIssuedResetCode(demoCode);
             setResetStep('code');
             showToast('Mã xác nhận mô phỏng đã được tạo.', 'success');
         } catch (error) {
@@ -188,11 +175,8 @@ export default function LoginModal() {
             return;
         }
         try {
-            const result = await apiRequest<{ message: string }>('/api/auth/reset-password', {
-                method: 'POST',
-                body: JSON.stringify({ email: resetEmail.trim(), code: resetCode, newPassword: resetPassword }),
-            });
-            showToast(result.message, 'success');
+            await resetStoredPassword(resetEmail.trim(), resetCode, resetPassword);
+            showToast('Đặt lại mật khẩu thành công.', 'success');
             setShowForgotPassword(false);
             setResetStep('email');
             setResetEmail('');
@@ -218,7 +202,6 @@ export default function LoginModal() {
         >
             <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: '440px' }}>
                 <div className="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
-                    {/* Header */}
                     <div className="modal-header text-white py-3 px-4 position-relative border-0" style={{ backgroundColor: '#1e293b' }}>
                         <div className="d-flex align-items-center gap-2">
                             <span className="fs-4">🚲</span>
@@ -239,7 +222,6 @@ export default function LoginModal() {
                         ></button>
                     </div>
 
-                    {/* Tabs chuyển đổi giữa Đăng Nhập & Đăng Ký */}
                     <div className="d-flex border-bottom bg-light">
                         <button
                             type="button"
@@ -297,7 +279,6 @@ export default function LoginModal() {
                                     onClick={() => { setShowForgotPassword(false); setResetStep('email'); }}>Quay lại đăng nhập</button>
                             </div>
                         ) : <>
-                        {/* ===================== FORM ĐĂNG NHẬP ===================== */}
                         {authModalMode === 'login' && (
                             <form onSubmit={handleLoginSubmit} noValidate>
                                 <div className="mb-3">
@@ -406,10 +387,8 @@ export default function LoginModal() {
                             </form>
                         )}
 
-                        {/* ===================== FORM ĐĂNG KÝ ===================== */}
                         {authModalMode === 'register' && (
                             <form onSubmit={handleRegisterSubmit} noValidate>
-                                {/* Họ và tên */}
                                 <div className="mb-3">
                                     <label className="form-label fw-semibold text-secondary small">
                                         Họ và tên <span className="text-danger">*</span>
@@ -438,7 +417,6 @@ export default function LoginModal() {
                                     </div>
                                 </div>
 
-                                {/* Email (Có chặn trùng) */}
                                 <div className="mb-3">
                                     <label className="form-label fw-semibold text-secondary small">
                                         Địa chỉ Email <span className="text-danger">*</span>
@@ -470,7 +448,6 @@ export default function LoginModal() {
                                     </small>
                                 </div>
 
-                                {/* Mật khẩu */}
                                 <div className="mb-3">
                                     <label className="form-label fw-semibold text-secondary small">
                                         Mật khẩu <span className="text-danger">*</span>
@@ -507,7 +484,6 @@ export default function LoginModal() {
                                     </div>
                                 </div>
 
-                                {/* Xác nhận mật khẩu */}
                                 <div className="mb-4">
                                     <label className="form-label fw-semibold text-secondary small">
                                         Xác nhận mật khẩu <span className="text-danger">*</span>

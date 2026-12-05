@@ -4,7 +4,7 @@ import {
     getNotifications,
     markNotificationsRead,
     type CustomerNotification,
-} from '../../services/customerService';
+} from '../../services/customerFakeService';
 
 export default function NotificationMenu() {
     const { user } = useAuth();
@@ -21,7 +21,7 @@ export default function NotificationMenu() {
         refresh();
         const intervalId = window.setInterval(refresh, 10000);
         const handleStorage = (event: StorageEvent) => {
-            if (event.key === 'bike_notifications') refresh();
+            if (event.key === 'bike_fake_notifications' || event.key === 'bike_notifications') refresh();
         };
         const handleNotificationChange = (event: Event) => {
             const changedUserId = (event as CustomEvent<{ userId: string }>).detail?.userId;

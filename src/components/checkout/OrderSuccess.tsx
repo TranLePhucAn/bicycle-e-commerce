@@ -17,6 +17,9 @@ export default function OrderSuccess({ order, onContinueShopping }: OrderSuccess
                         <h2 className="fw-bold">Đặt hàng thành công!</h2>
                         <p className="text-muted">Mã đơn: {order.id}</p>
                         <p>Trạng thái hiện tại: <strong>{order.status}</strong></p>
+                        {order.paymentMethod === 'vnpay' && order.paymentStatus === 'paid' && (
+                            <p className="text-success fw-semibold">Thanh toán VNPay đã được xác nhận.</p>
+                        )}
                         <p className="fw-bold text-danger">{order.total.toLocaleString('vi-VN')} đ</p>
                         <button type="button" className="btn btn-primary align-self-center" onClick={onContinueShopping}>
                             Tiếp tục mua sắm
