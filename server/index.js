@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { randomBytes, randomInt, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, randomInt, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -9,6 +9,7 @@ const scrypt = promisify(scryptCallback);
 const serverDirectory = dirname(fileURLToPath(import.meta.url));
 const storePath = join(serverDirectory, 'data', 'store.json');
 const bikesPath = join(serverDirectory, '..', 'src', 'data', 'bikes.json');
+const projectDirectory = join(serverDirectory, '..');
 const sessions = new Map();
 const passwordResetRequests = new Map();
 const sessionCookie = 'bikeshop_session';
@@ -23,6 +24,98 @@ class ApiError extends Error {
 
 let store;
 
+async function loadEnvironment() {
+    try {
+        const lines = (await readFile(join(projectDirectory, '.env'), 'utf8')).split(/\r?\n/);
+        for (const line of lines) {
+            const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+            if (match && process.env[match[1]] === undefined) process.env[match[1]] = match[2].replace(/^(['"])(.*)\1$/, '$2');
+        }
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+    }
+}
+
+function getVnPayConfig() {
+    const config = {
+        tmnCode: process.env.VNPAY_TMN_CODE,
+        hashSecret: process.env.VNPAY_HASH_SECRET,
+        returnUrl: process.env.VNPAY_RETURN_URL,
+        frontendUrl: process.env.VNPAY_FRONTEND_URL || 'http://localhost:5173/',
+        paymentUrl: process.env.VNPAY_PAYMENT_URL || 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
+    };
+    if (!config.tmnCode || !config.hashSecret || !config.returnUrl) {
+        throw new ApiError(503, 'Chưa cấu hình thông tin VNPay sandbox trên máy chủ.');
+    }
+    return config;
+}
+
+function getVnPayHashData(parameters) {
+    const values = Object.entries(parameters)
+        .filter(([key, value]) => key.startsWith('vnp_') && key !== 'vnp_SecureHash' && key !== 'vnp_SecureHashType' && value !== undefined && value !== null && value !== '')
+        .sort(([first], [second]) => first.localeCompare(second));
+    return new URLSearchParams(values.map(([key, value]) => [key, String(value)])).toString();
+}
+
+function signVnPayData(parameters, secret) {
+    return createHmac('sha512', secret).update(getVnPayHashData(parameters), 'utf8').digest('hex');
+}
+
+function isValidVnPaySignature(parameters, secret) {
+    const suppliedHash = String(parameters.vnp_SecureHash || '').toLowerCase();
+    const expectedHash = signVnPayData(parameters, secret);
+    const supplied = Buffer.from(suppliedHash, 'hex');
+    const expected = Buffer.from(expectedHash, 'hex');
+    return supplied.length === expected.length && timingSafeEqual(supplied, expected);
+}
+
+function getVnPayDate(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    return `${values.year}${values.month}${values.day}${values.hour}${values.minute}${values.second}`;
+}
+
+function getVnPayTransaction(parameters) {
+    const config = getVnPayConfig();
+    if (!isValidVnPaySignature(parameters, config.hashSecret) || parameters.vnp_TmnCode !== config.tmnCode) return null;
+    const transaction = store.transactions.find((item) => item.txnRef === parameters.vnp_TxnRef);
+    if (!transaction || Number(parameters.vnp_Amount) !== transaction.amount * 100) return null;
+    return { config, transaction };
+}
+
+async function updateVnPayTransaction(parameters) {
+    const result = getVnPayTransaction(parameters);
+    if (!result) return null;
+    const { transaction } = result;
+    const successful = parameters.vnp_ResponseCode === '00' && parameters.vnp_TransactionStatus === '00';
+    if (transaction.status !== 'paid') {
+        transaction.status = successful ? 'paid' : 'failed';
+        transaction.responseCode = String(parameters.vnp_ResponseCode || '');
+        transaction.transactionNo = String(parameters.vnp_TransactionNo || '');
+        transaction.bankCode = String(parameters.vnp_BankCode || '');
+        transaction.paidAt = successful ? new Date().toISOString() : null;
+        await saveStore();
+    }
+    return { ...result, successful: transaction.status === 'paid' };
+}
+
+async function recordVnPayReturn(parameters) {
+    const result = getVnPayTransaction(parameters);
+    if (!result) return null;
+    const { transaction } = result;
+    const failed = parameters.vnp_ResponseCode !== '00' || parameters.vnp_TransactionStatus !== '00';
+    if (failed && transaction.status === 'pending') {
+        transaction.status = 'failed';
+        transaction.responseCode = String(parameters.vnp_ResponseCode || '');
+        await saveStore();
+    }
+    return result;
+}
+
 async function hashPassword(password, salt = randomBytes(16).toString('hex')) {
     const hash = await scrypt(password, salt, 64);
     return { salt, hash: hash.toString('hex') };
@@ -35,6 +128,7 @@ async function initializeStore() {
             || !Array.isArray(store.orders) || !store.carts || typeof store.carts !== 'object' || Array.isArray(store.carts)) {
             throw new Error('Dữ liệu server/data/store.json không đúng cấu trúc.');
         }
+        if (!Array.isArray(store.transactions)) store.transactions = [];
         return;
     } catch (error) {
         if (error.code !== 'ENOENT') throw error;
@@ -58,7 +152,7 @@ async function initializeStore() {
         };
     }));
 
-    store = { bikes, users, carts: {}, orders: [] };
+    store = { bikes, users, carts: {}, orders: [], transactions: [] };
     await saveStore();
 }
 
@@ -189,6 +283,111 @@ async function handleRequest(request, response) {
 
     if (method === 'GET' && path === '/api/health') {
         send(response, 200, { ok: true });
+        return;
+    }
+
+    if (method === 'POST' && path === '/api/payments/vnpay/create') {
+        const config = getVnPayConfig();
+        const body = await readBody(request);
+        const orderId = typeof body.orderId === 'string' ? body.orderId.trim() : '';
+        const requestedItems = Array.isArray(body.items) ? body.items : [];
+        const couponCode = typeof body.couponCode === 'string' ? body.couponCode.trim().toUpperCase() : '';
+        const deliveryMethod = body.deliveryMethod;
+        if (!/^[a-zA-Z0-9_-]{1,100}$/.test(orderId) || requestedItems.length === 0
+            || !['standard', 'express'].includes(deliveryMethod)
+            || (couponCode && !['BIKE10', 'FREESHIP'].includes(couponCode))) {
+            send(response, 400, { error: 'Thông tin đơn hàng thanh toán chưa hợp lệ.' });
+            return;
+        }
+
+        let subtotal = 0;
+        const quantities = new Map();
+        for (const item of requestedItems) {
+            const bikeId = typeof item?.id === 'string' ? item.id : '';
+            const quantity = item?.quantity;
+            const bike = store.bikes.find((candidate) => candidate.id === bikeId);
+            const totalQuantity = (quantities.get(bikeId) || 0) + quantity;
+            if (!bike || !Number.isSafeInteger(quantity) || quantity < 1 || totalQuantity > bike.stock) {
+                send(response, 409, { error: `Sản phẩm ${bikeId || 'đã chọn'} không còn đủ tồn kho.` });
+                return;
+            }
+            quantities.set(bikeId, totalQuantity);
+            subtotal += bike.price * quantity;
+        }
+        const discount = couponCode === 'BIKE10' ? Math.round(subtotal * 0.1) : 0;
+        const shipping = couponCode === 'FREESHIP' ? 0 : (deliveryMethod === 'express' ? 300000 : 150000);
+        const amount = Math.max(0, subtotal - discount + shipping);
+        if (!Number.isSafeInteger(amount) || amount < 5000 || amount * 100 > 999999999999
+            || !Number.isSafeInteger(body.displayedTotal) || body.displayedTotal !== amount) {
+            send(response, 409, { error: 'Tổng tiền thanh toán không khớp với giá sản phẩm hiện tại.' });
+            return;
+        }
+
+        const txnRef = `${Date.now()}${randomInt(10000, 99999)}`;
+        const createdAt = new Date();
+        const expiresAt = new Date(createdAt.getTime() + 15 * 60 * 1000);
+        const transaction = { txnRef, orderId, amount, status: 'pending', createdAt: createdAt.toISOString() };
+        store.transactions.push(transaction);
+        await saveStore();
+
+        const parameters = {
+            vnp_Version: '2.1.0',
+            vnp_Command: 'pay',
+            vnp_TmnCode: config.tmnCode,
+            vnp_Amount: String(amount * 100),
+            vnp_CurrCode: 'VND',
+            vnp_TxnRef: txnRef,
+            vnp_OrderInfo: `Thanh toan don hang ${orderId}`,
+            vnp_OrderType: 'other',
+            vnp_Locale: 'vn',
+            vnp_ReturnUrl: config.returnUrl,
+            vnp_IpAddr: String(request.headers['x-forwarded-for'] || request.socket.remoteAddress || '127.0.0.1').split(',')[0].trim().replace(/^::ffff:/, ''),
+            vnp_CreateDate: getVnPayDate(createdAt),
+            vnp_ExpireDate: getVnPayDate(expiresAt),
+        };
+        const query = new URLSearchParams(Object.entries(parameters).sort(([first], [second]) => first.localeCompare(second)));
+        query.set('vnp_SecureHash', signVnPayData(parameters, config.hashSecret));
+        send(response, 200, { paymentUrl: `${config.paymentUrl}?${query.toString()}`, txnRef, amount });
+        return;
+    }
+
+    if (method === 'GET' && path === '/api/payments/vnpay/return') {
+        const parameters = Object.fromEntries(url.searchParams.entries());
+        const result = await recordVnPayReturn(parameters);
+        const config = result?.config || getVnPayConfig();
+        const returnUrl = new URL(config.frontendUrl);
+        returnUrl.searchParams.set('payment_result', result ? 'vnpay' : 'error');
+        if (result) returnUrl.searchParams.set('txnRef', result.transaction.txnRef);
+        response.writeHead(302, { Location: returnUrl.toString(), 'Cache-Control': 'no-store' });
+        response.end();
+        return;
+    }
+
+    if (method === 'GET' && path === '/api/payments/vnpay/ipn') {
+        const parameters = Object.fromEntries(url.searchParams.entries());
+        const result = await updateVnPayTransaction(parameters);
+        if (!result) {
+            send(response, 200, { RspCode: '97', Message: 'Invalid signature or transaction.' });
+            return;
+        }
+        send(response, 200, { RspCode: '00', Message: 'Confirm Success' });
+        return;
+    }
+
+    if (method === 'GET' && path === '/api/payments/vnpay/status') {
+        const txnRef = url.searchParams.get('txnRef');
+        const transaction = store.transactions.find((item) => item.txnRef === txnRef);
+        if (!transaction) {
+            send(response, 404, { error: 'Không tìm thấy giao dịch VNPay.' });
+            return;
+        }
+        send(response, 200, {
+            txnRef: transaction.txnRef,
+            orderId: transaction.orderId,
+            amount: transaction.amount,
+            status: transaction.status,
+            responseCode: transaction.responseCode || null,
+        });
         return;
     }
 
@@ -633,6 +832,7 @@ const server = createServer((request, response) => {
     });
 });
 
+await loadEnvironment();
 await initializeStore();
 const port = Number(process.env.API_PORT) || 3001;
 server.listen(port, '127.0.0.1', () => {

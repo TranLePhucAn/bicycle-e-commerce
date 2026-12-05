@@ -1,6 +1,6 @@
 # BikeShop
 
-Ứng dụng React dùng Vite, có API Node.js chạy cùng trong môi trường phát triển.
+Ứng dụng cửa hàng xe đạp dùng React và Vite. Các hàm trong `src/services/fakeApi.ts` mô phỏng request API và lưu dữ liệu trong `localStorage` của trình duyệt. Sản phẩm, tài khoản, giỏ hàng, địa chỉ, đơn hàng, yêu thích, đánh giá, đổi trả và thông báo đều dùng chung cách này.
 
 ## Chạy dự án
 
@@ -9,19 +9,21 @@ npm install
 npm run dev
 ```
 
-Trên Windows PowerShell, có thể chạy `npm.cmd run dev`. Lệnh này khởi động API ở cổng `3001` và giao diện Vite ở địa chỉ được in trong cửa sổ Run/Terminal. Nhấn `Ctrl+C` để dừng cả hai.
+Trên Windows PowerShell, có thể chạy `npm.cmd run dev`. Lệnh này chạy giao diện Vite cùng API Node.js. Dữ liệu cửa hàng vẫn dùng Fake API trong trình duyệt; API Node.js chỉ cần cho luồng ký và xác minh giao dịch VNPay sandbox.
 
 ## Dữ liệu
 
-API lưu xe, tài khoản, giỏ hàng, đơn hàng và tồn kho trong `server/data/store.json`. Tệp được tạo tự động khi chạy API lần đầu và không đưa vào Git. Danh mục xe ban đầu được nạp từ `src/data/bikes.json`.
+Các collection được lưu dưới các khóa `bike_fake_bikes`, `bike_fake_users`, `bike_fake_carts`, `bike_fake_orders`, `bike_fake_addresses`, `bike_fake_favorites`, `bike_fake_reviews`, `bike_fake_returnRequests` và `bike_fake_notifications`. Dữ liệu xe ban đầu được lấy từ `src/data/bikes.json` rồi lưu vào `localStorage` ở lần mở đầu tiên.
 
-Các route API chính:
+Tài khoản demo: `an.tran@example.com`, `demo@bikeshop.vn`, `viewer@bikeshop.vn` hoặc `content@bikeshop.vn`; mật khẩu là `password123`. Tài khoản `viewer` chỉ xem; tài khoản `content-manager` có quyền quản lý nội dung và sản phẩm.
 
-- `GET /api/bikes`
-- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
-- `GET /api/cart`, `POST /api/cart/items`, `PUT /api/cart/items/:id`, `DELETE /api/cart/items/:id`, `DELETE /api/cart`
-- `POST /api/orders`, `GET /api/orders/me`
+Fake API này mô phỏng CRUD cho bài tập, không cung cấp bảo mật hay đồng bộ dữ liệu giữa các trình duyệt. Mỗi trình duyệt có bộ `localStorage` riêng. Dữ liệu cũ từ một số khóa localStorage được chuyển sang cấu trúc mới khi người dùng mở các chức năng tương ứng.
 
-Tài khoản demo khi API khởi tạo lần đầu: `an.tran@example.com` / `password123` hoặc `demo@bikeshop.vn` / `password123`.
+## VNPay sandbox
 
-`npm run api` chạy riêng API; `npm run dev:web` chạy riêng Vite khi API đã được khởi động.
+1. Đăng ký thông tin kết nối thử nghiệm tại [cổng đăng ký sandbox VNPay](https://sandbox.vnpayment.vn/devreg/).
+2. Sao chép `.env.example` thành `.env`, rồi điền `VNPAY_TMN_CODE` và `VNPAY_HASH_SECRET` do VNPay cấp. Không đưa file `.env` hoặc khóa bí mật lên GitHub hay frontend.
+3. Chạy `npm run dev`, chọn **Cổng thanh toán VNPay (sandbox)** ở bước thanh toán. API tạo URL ký giao dịch, trình duyệt chuyển sang sandbox; đơn chỉ được ghi vào Fake API của trình duyệt sau khi máy chủ xác minh kết quả thành công.
+4. Để VNPay gọi IPN khi thử nghiệm, cấu hình URL công khai HTTPS trỏ đến `/api/payments/vnpay/ipn` trong trang quản lý sandbox. URL Return mặc định dùng Vite proxy ở `http://localhost:5173/api/payments/vnpay/return`; nếu đổi cổng hoặc dùng tunnel thì cập nhật `.env`.
+
+Mã ký chỉ được đọc ở Node.js từ `.env`. Giao dịch và đơn hàng của project vẫn là dữ liệu demo; đây chưa phải hệ thống bán hàng để nhận tiền thật. Tài liệu chính thức: [kết nối Cổng thanh toán VNPay](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html), [mô hình kết nối và IPN](https://sandbox.vnpayment.vn/apis/docs/mo-hinh-ket-noi/), [phân biệt Return URL và IPN](https://sandbox.vnpayment.vn/apis/docs/faqs/).
