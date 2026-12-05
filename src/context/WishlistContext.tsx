@@ -10,6 +10,11 @@ interface WishlistContextType {
     toggleWishlist: (bike: any) => boolean;
     removeFromWishlist: (bikeId: string | number) => void;
     clearWishlist: () => void;
+    moveToCart: (
+        bike: any,
+        onAddToCart: (bike: any, quantity: number) => Promise<boolean> | boolean,
+        removeAfterMove?: boolean
+    ) => Promise<void>;
 }
 
 interface FavoriteRecord extends FakeRecord {
@@ -26,6 +31,7 @@ const WishlistContext = createContext<WishlistContextType>({
     toggleWishlist: () => false,
     removeFromWishlist: () => {},
     clearWishlist: () => {},
+    moveToCart: async () => {},
 });
 
 export const useWishlist = () => useContext(WishlistContext);
@@ -47,7 +53,10 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         try {
             const userId = user?.id || user?.email || user?.username;
             const favorites = readCollection<FavoriteRecord>('favorites');
-            let savedItems = favorites.filter((favorite) => favorite.userId === userId).map((favorite) => favorite.product);
+            let savedItems = favorites
+                .filter((favorite) => favorite.userId === userId)
+                .map((favorite) => favorite.product);
+
             if (savedItems.length === 0) {
                 const legacy = localStorage.getItem(userKey);
                 const parsedLegacy = legacy ? JSON.parse(legacy) : [];
@@ -128,6 +137,21 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         showToast('Đã xóa toàn bộ danh sách yêu thích.', 'info');
     };
 
+    const moveToCart = async (
+        bike: any,
+        onAddToCart: (bike: any, quantity: number) => Promise<boolean> | boolean,
+        removeAfterMove = true
+    ) => {
+        const added = await onAddToCart({ ...bike, originalBikeId: bike.id }, 1);
+        if (added !== false) {
+            showToast(`Đã chuyển "${bike.name}" sang giỏ hàng!`, 'success');
+            if (removeAfterMove) {
+                const updated = wishlistItems.filter((item) => String(item.id) !== String(bike.id));
+                saveToStorage(updated);
+            }
+        }
+    };
+
     return (
         <WishlistContext.Provider
             value={{
@@ -137,6 +161,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
                 toggleWishlist,
                 removeFromWishlist,
                 clearWishlist,
+                moveToCart,
             }}
         >
             {children}

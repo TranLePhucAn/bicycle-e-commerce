@@ -211,8 +211,6 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
         return {};
     })();
 
-    // Phần return JSX bên dưới giữ nguyên, chỉ đổi `bike.` thành `currentBike.`
-
     return (
         <section className="container py-3">
             <style>{`

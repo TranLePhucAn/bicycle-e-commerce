@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
+import { submitContactMessage } from '../../services/interactionService';
 
 interface PageProps {
     onGoHome: () => void;
@@ -235,9 +236,13 @@ function ContactContent() {
         return Object.keys(newErrors).length === 0;
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (validateForm()) {
+            await submitContactMessage({
+                ...formData,
+                userId: (user as any)?.id,
+            });
             showToast('Gửi thông tin liên hệ thành công! Chúng tôi sẽ phản hồi sớm nhất.', 'success');
             setFormData({
                 fullName: user?.name || '',
