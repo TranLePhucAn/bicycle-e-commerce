@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState, useEffect, type FormEvent } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import {
-    getDefaultAddress,
     getUserAddresses,
     formatFullAddress,
     type AddressItem,
@@ -20,6 +19,7 @@ import {
     type PaymentMethod,
     type RecipientDetails,
 } from '../../services/checkoutService';
+import { createVnpayPayment, VNPAY_PENDING_CHECKOUT_KEY } from '../../services/vnpayClient';
 
 interface CheckoutProps {
     items: CheckoutItem[];
@@ -28,21 +28,19 @@ interface CheckoutProps {
     onOrderCreated: (order: OrderRecord) => void;
 }
 
-const emptyRecipient: RecipientDetails = { name: '', phone: '', email: '', address: '' };
 const formatPrice = (amount: number) => `${amount.toLocaleString('vi-VN')} đ`;
 
 export default function Checkout({ items, initialCoupon = '', onCancel, onOrderCreated }: CheckoutProps) {
     const { user } = useAuth();
-    const savedAddresses = useMemo(() => user ? getUserAddresses(user.id) : [], [user]);
-    const defaultAddress = useMemo(() => user ? getDefaultAddress(user.id) : null, [user]);
+    const [savedAddresses, setSavedAddresses] = useState<AddressItem[]>([]);
+    const defaultAddress = useMemo(() => savedAddresses.find((address) => address.isDefault) || savedAddresses[0] || null, [savedAddresses]);
 
     const [recipient, setRecipient] = useState<RecipientDetails>(() => {
-        const addr = user ? getDefaultAddress(user.id) : null;
         return {
-            name: addr?.fullName || user?.name || '',
-            phone: addr?.phone || user?.phone || '',
+            name: user?.name || '',
+            phone: user?.phone || '',
             email: user?.email || '',
-            address: addr ? formatFullAddress(addr) : '',
+            address: '',
         };
     });
 
@@ -80,6 +78,16 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
     const [error, setError] = useState('');
     const submittingRef = useRef(false);
 
+    useEffect(() => {
+        if (!user) {
+            setSavedAddresses([]);
+            return;
+        }
+        getUserAddresses(user.id).then(setSavedAddresses).catch((loadError) => {
+            setError(loadError instanceof Error ? loadError.message : 'Không thể tải địa chỉ đã lưu.');
+        });
+    }, [user]);
+
     const subtotal = useMemo(
         () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
         [items],
@@ -112,9 +120,19 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
             phone: recipient.phone.trim(),
             email: recipient.email.trim(),
             address: recipient.address.trim(),
+            note: recipient.note?.trim() || '',
         };
-        if (Object.values(normalizedRecipient).some((value) => !value)) {
+        if (!normalizedRecipient.name || !normalizedRecipient.phone || !normalizedRecipient.email || !normalizedRecipient.address) {
             setError('Vui lòng nhập đầy đủ thông tin người nhận.');
+            return;
+        }
+        const normalizedPhone = normalizedRecipient.phone.replace(/[\s()-]/g, '');
+        if (!/^(?:0\d{9}|\+84\d{9})$/.test(normalizedPhone)) {
+            setError('Số điện thoại cần có 10 chữ số và bắt đầu bằng 0 hoặc +84.');
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedRecipient.email)) {
+            setError('Vui lòng nhập địa chỉ email hợp lệ.');
             return;
         }
         setRecipient(normalizedRecipient);
@@ -128,6 +146,34 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
         setSubmitting(true);
 
         try {
+            if (paymentMethod === 'vnpay') {
+                const orderId = `DH-${Date.now()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+                const pendingCheckout = {
+                    orderId,
+                    amount: total,
+                    items,
+                    recipient,
+                    couponCode: appliedCoupon,
+                    deliveryMethod,
+                };
+                try {
+                    const payment = await createVnpayPayment({
+                        orderId,
+                        items: items.map(({ id, quantity }) => ({ id, quantity })),
+                        couponCode: appliedCoupon,
+                        deliveryMethod,
+                        displayedTotal: total,
+                    });
+                    if (payment.amount !== total) throw new Error('Tổng tiền từ máy chủ thanh toán không khớp với đơn hàng.');
+                    localStorage.setItem(VNPAY_PENDING_CHECKOUT_KEY, JSON.stringify({ ...pendingCheckout, txnRef: payment.txnRef }));
+                    window.location.assign(payment.paymentUrl);
+                    return;
+                } catch (paymentError) {
+                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                    throw paymentError;
+                }
+            }
+
             const order = await createOrder({
                 items,
                 recipient,
@@ -201,6 +247,10 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
                                     <label className="form-label" htmlFor="checkout-address">Địa chỉ nhận hàng</label>
                                     <textarea id="checkout-address" className="form-control" rows={2} required maxLength={300}
                                         value={recipient.address} onChange={(e) => setRecipient({ ...recipient, address: e.target.value })} />
+
+                                    <label className="form-label mt-3" htmlFor="checkout-note">Ghi chú</label>
+                                    <textarea id="checkout-note" className="form-control" rows={2} maxLength={300}
+                                        value={recipient.note || ''} onChange={(e) => setRecipient({ ...recipient, note: e.target.value })} />
                                 </div>
                             </div>
 
@@ -223,6 +273,7 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
                                         ['cod', 'Thanh toán khi nhận hàng (COD)'],
                                         ['qr', 'QR tĩnh (mô phỏng)'],
                                         ['card', 'Thẻ ngân hàng (mô phỏng)'],
+                                        ['vnpay', 'Cổng thanh toán VNPay (sandbox)'],
                                     ] as const).map(([method, label]) => (
                                         <div className="form-check" key={method}>
                                             <input className="form-check-input" type="radio" name="payment" id={`payment-${method}`}
@@ -230,9 +281,14 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
                                             <label className="form-check-label" htmlFor={`payment-${method}`}>{label}</label>
                                         </div>
                                     ))}
-                                    {paymentMethod !== 'cod' && (
+                                    {paymentMethod !== 'cod' && paymentMethod !== 'vnpay' && (
                                         <div className="alert alert-info mt-3 mb-0">
                                             Phương thức này chỉ mô phỏng, không phát sinh giao dịch thật.
+                                        </div>
+                                    )}
+                                    {paymentMethod === 'vnpay' && (
+                                        <div className="alert alert-info mt-3 mb-0">
+                                            Bạn sẽ được chuyển đến môi trường VNPay sandbox để thử thanh toán. Không dùng tiền thật.
                                         </div>
                                     )}
                                 </div>
@@ -277,13 +333,14 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
                         <p className="mb-1"><strong>Điện thoại:</strong> {recipient.phone}</p>
                         <p className="mb-1"><strong>Email:</strong> {recipient.email}</p>
                         <p><strong>Địa chỉ:</strong> {recipient.address}</p>
+                        {recipient.note && <p><strong>Ghi chú:</strong> {recipient.note}</p>}
                         <p><strong>Giao hàng:</strong> {deliveryMethod === 'standard' ? 'Tiêu chuẩn' : 'Nhanh'}</p>
                         <p><strong>Thanh toán:</strong> {paymentMethod.toUpperCase()}</p>
                         <p><strong>Tổng thanh toán:</strong> <span className="text-danger fw-bold">{formatPrice(total)}</span></p>
                         <div className="d-flex gap-2">
                             <button type="button" className="btn btn-outline-secondary" onClick={() => setConfirming(false)}>Chỉnh sửa</button>
                             <button type="button" className="btn btn-primary" onClick={confirmOrder} disabled={submitting}>
-                                {submitting ? 'Đang tạo đơn...' : 'Xác nhận đặt hàng'}
+                                {submitting ? 'Đang xử lý...' : paymentMethod === 'vnpay' ? 'Thanh toán qua VNPay sandbox' : 'Xác nhận đặt hàng'}
                             </button>
                         </div>
                     </div>

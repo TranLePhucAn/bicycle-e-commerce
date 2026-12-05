@@ -287,7 +287,6 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
                     </div>
 
                     <div className="col-12 col-lg-4">
-                        {/* Coupon card */}
                         <div className="card shadow-sm border-0 rounded-3 mb-4">
                             <div className="card-header bg-white fw-semibold py-3 border-bottom">
                                 <i className="fa-solid fa-ticket me-2 text-warning"></i> Mã Giảm Giá
@@ -316,7 +315,6 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
                             </div>
                         </div>
 
-                        {/* Order Summary Card */}
                         <div className="card shadow-sm border-0 rounded-3">
                             <div className="card-header bg-dark text-white fw-semibold py-3">
                                 Tóm tắt thanh toán

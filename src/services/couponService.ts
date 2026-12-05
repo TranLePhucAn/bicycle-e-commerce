@@ -1,6 +1,6 @@
 export type CouponCode = 'BIKE10' | 'FREESHIP';
 export type DeliveryMethod = 'standard' | 'express';
-export type PaymentMethod = 'cod' | 'qr' | 'card';
+export type PaymentMethod = 'cod' | 'qr' | 'card' | 'vnpay';
 
 const shippingFees: Record<DeliveryMethod, number> = {
     standard: 150000,

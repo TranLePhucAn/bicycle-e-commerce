@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { getRoleLabel } from '../../services/permissions';
 import { useToast } from '../../context/ToastContext';
 import { useCart } from '../../context/CartContext';
 import NotificationMenu from './NotificationMenu';
@@ -175,7 +176,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                                 {user?.name}
                                             </span>
                                             <span className="text-muted" style={{ fontSize: '10px' }}>
-                                                {user?.role || 'Thành viên'}
+                                                {getRoleLabel(user?.role)}
                                             </span>
                                         </div>
                                     </button>

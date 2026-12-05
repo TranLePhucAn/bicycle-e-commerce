@@ -1,35 +1,55 @@
 import React, { useEffect, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { hasPermission, type Permission } from '../../services/permissions';
 
 interface ProtectedRouteProps {
     children: React.ReactNode;
     onRedirectHome: () => void;
     routeName?: string;
+    requiredPermission?: Permission;
+    allowGuest?: boolean;
 }
 
 export default function ProtectedRoute({
     children,
     onRedirectHome,
     routeName = 'trang này',
+    requiredPermission,
+    allowGuest = false,
 }: ProtectedRouteProps) {
-    const { isLoggedIn, isAuthLoading, openLoginModal } = useAuth();
+    const { isLoggedIn, isAuthLoading, openLoginModal, user } = useAuth();
     const { showToast } = useToast();
     const hasShownLoginToast = useRef(false);
 
     useEffect(() => {
-        if (isLoggedIn) {
+        if (isLoggedIn || allowGuest) {
             hasShownLoginToast.current = false;
         } else if (!isAuthLoading && !hasShownLoginToast.current) {
             hasShownLoginToast.current = true;
             showToast(`Vui lòng đăng nhập để truy cập ${routeName}!`, 'warning');
         }
-    }, [isAuthLoading, isLoggedIn, routeName, showToast]);
+    }, [allowGuest, isAuthLoading, isLoggedIn, routeName, showToast]);
 
     if (isAuthLoading) return null;
 
-    if (isLoggedIn) {
+    if (isLoggedIn && (!requiredPermission || hasPermission(user?.role, requiredPermission))) {
         return <>{children}</>;
+    }
+
+    if (!isLoggedIn && allowGuest) return <>{children}</>;
+
+    if (isLoggedIn) {
+        return (
+            <section className="container py-5 my-4">
+                <div className="alert alert-warning text-center" role="alert">
+                    Tài khoản hiện tại chưa được cấp quyền truy cập {routeName}.
+                    <div className="mt-3">
+                        <button type="button" className="btn btn-outline-dark" onClick={onRedirectHome}>Về trang chủ</button>
+                    </div>
+                </div>
+            </section>
+        );
     }
 
     return (
