@@ -15,6 +15,7 @@ export interface BikeProduct extends FakeRecord {
     discount?: string;
     stock: number;
     status?: string;
+    description?: string;
     specs?: Record<string, Record<string, string>>;
 }
 

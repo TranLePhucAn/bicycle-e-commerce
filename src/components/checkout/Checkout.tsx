@@ -19,7 +19,8 @@ import {
     type PaymentMethod,
     type RecipientDetails,
 } from '../../services/checkoutService';
-import { createVnpayPayment, VNPAY_PENDING_CHECKOUT_KEY } from '../../services/vnpayClient';
+import { getProductsSnapshot } from '../../services/productService';
+import { createVnpayPayment, syncServerStock, VNPAY_PENDING_CHECKOUT_KEY } from '../../services/vnpayClient';
 
 interface CheckoutProps {
     items: CheckoutItem[];
@@ -157,9 +158,13 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
                     deliveryMethod,
                 };
                 try {
+                    await syncServerStock(
+                        getProductsSnapshot().map(({ id, stock }) => ({ id, stock })),
+                        false,
+                    );
                     const payment = await createVnpayPayment({
                         orderId,
-                        items: items.map(({ id, quantity }) => ({ id, quantity })),
+                        items: items.map(({ id, originalBikeId, quantity }) => ({ id: originalBikeId || id, quantity })),
                         couponCode: appliedCoupon,
                         deliveryMethod,
                         displayedTotal: total,
@@ -237,7 +242,8 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
 
                                     <label className="form-label" htmlFor="checkout-phone">Số điện thoại</label>
                                     <input id="checkout-phone" className="form-control mb-3" type="tel" required
-                                        pattern="\+?[0-9]{9,15}" title="Nhập số điện thoại hợp lệ."
+                                        maxLength={20} placeholder="0912 345 678 hoặc +84 912 345 678"
+                                        title="Nhập số điện thoại 10 chữ số bắt đầu bằng 0 hoặc +84 (có thể chứa khoảng trắng, dấu ngoặc hoặc gạch nối)."
                                         value={recipient.phone} onChange={(e) => setRecipient({ ...recipient, phone: e.target.value })} />
 
                                     <label className="form-label" htmlFor="checkout-email">Email</label>

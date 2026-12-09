@@ -8,15 +8,19 @@ import { createRecord, readCollection, writeCollection, type FakeRecord } from '
 import { getCartItems, getCartOwnerId, replaceCartItems } from './cartFakeService';
 import { readCurrentUser } from './authFakeService';
 import { getProductsSnapshot, saveProductsSnapshot, type BikeProduct } from './productService';
+import { syncServerStock } from './vnpayClient';
 import type { DeliveryMethod, PaymentMethod } from './couponService';
 export type { DeliveryMethod, PaymentMethod } from './couponService';
 
 export interface CheckoutItem {
     id: string;
+    originalBikeId?: string;
     name: string;
     price: number;
     quantity: number;
     image?: string;
+    selectedSize?: string;
+    selectedColor?: string;
 }
 
 export interface RecipientDetails {
@@ -156,6 +160,7 @@ export function cancelOrder(orderId: string, userId: string): OrderRecord {
         saveProductsSnapshot(previousProducts);
         throw error instanceof Error ? error : new Error('Không thể hủy đơn hàng.');
     }
+    void syncServerStock(products.map(({ id, stock }) => ({ id, stock })), true);
     return cancelledOrder;
 }
 
@@ -231,21 +236,29 @@ export async function createOrder({
     const previousProducts = getProductsSnapshot();
     const products = previousProducts.map((product) => ({ ...product }));
     const orderItems: CheckoutItem[] = [];
+    const purchasedCartQty = new Map<string, number>();
 
     for (const requested of items) {
-        const cartLine = cartItems.find((item) => item.id === requested.id);
-        const product = products.find((bike) => bike.id === requested.id);
-        if (!cartLine || !product || !Number.isSafeInteger(requested.quantity) || requested.quantity < 1 || requested.quantity > cartLine.quantity) {
+        const cartLine = cartItems.find((item) => item.id === requested.id)
+            || (requested.originalBikeId ? cartItems.find((item) => item.id === requested.originalBikeId) : undefined);
+        const productId = requested.originalBikeId || cartLine?.originalBikeId || requested.id;
+        const product = products.find((bike) => bike.id === productId);
+        const alreadyPurchased = cartLine ? (purchasedCartQty.get(cartLine.id) ?? 0) : 0;
+        if (!cartLine || !product || !Number.isSafeInteger(requested.quantity) || requested.quantity < 1 || alreadyPurchased + requested.quantity > cartLine.quantity) {
             throw new Error(`Sản phẩm "${requested.name || requested.id}" không còn trong giỏ hàng.`);
         }
         if (requested.quantity > product.stock) throw new Error(`Sản phẩm "${product.name}" không đủ tồn kho.`);
 
+        purchasedCartQty.set(cartLine.id, alreadyPurchased + requested.quantity);
         orderItems.push({
             id: product.id,
+            originalBikeId: product.id,
             name: product.name,
             price: product.price,
             quantity: requested.quantity,
             image: product.image,
+            selectedSize: requested.selectedSize ?? cartLine.selectedSize,
+            selectedColor: requested.selectedColor ?? cartLine.selectedColor,
         });
         product.stock -= requested.quantity;
     }
@@ -277,9 +290,9 @@ export async function createOrder({
         paymentTxnRef,
     };
     const nextCart = cartItems.flatMap((cartLine) => {
-        const purchased = orderItems.find((item) => item.id === cartLine.id);
-        if (!purchased) return [cartLine];
-        const remaining = cartLine.quantity - purchased.quantity;
+        const purchasedQty = purchasedCartQty.get(cartLine.id) ?? 0;
+        if (!purchasedQty) return [cartLine];
+        const remaining = cartLine.quantity - purchasedQty;
         return remaining > 0 ? [{ ...cartLine, quantity: remaining }] : [];
     });
     const previousCart = cartItems;
@@ -301,5 +314,6 @@ export async function createOrder({
         }
         throw error instanceof Error ? error : new Error('Không thể lưu đơn hàng.');
     }
+    void syncServerStock(products.map(({ id, stock }) => ({ id, stock })), true);
     return order;
 }

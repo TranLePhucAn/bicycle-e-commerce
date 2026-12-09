@@ -1,18 +1,13 @@
-import { useCart } from '../../context/CartContext';
-import { useToast } from '../../context/ToastContext';
+import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
+import { hasPermission } from '../../services/permissions';
 
 export default function BikeCard({ bike, onDetailClick }: { bike: any; onDetailClick?: (bike: any) => void }) {
-    const { addToCart } = useCart();
-    const { showToast } = useToast();
+    const { user } = useAuth();
     const { isInWishlist, toggleWishlist } = useWishlist();
 
+    const canUseCart = !user || hasPermission(user.role, 'use-cart');
     const liked = isInWishlist(bike.id);
-
-    const handleAddToCart = async () => {
-        const added = await addToCart(bike);
-        if (added) showToast(`Đã thêm "${bike.name}" vào giỏ hàng!`, 'success');
-    };
 
     const getStatusBadgeClass = (status: any) => {
         switch (status) {
@@ -72,14 +67,16 @@ export default function BikeCard({ bike, onDetailClick }: { bike: any; onDetailC
                 <div className="card-body d-flex flex-column">
                     <div className="d-flex justify-content-between align-items-center mb-1 gap-2">
                         <small className="text-muted text-truncate">{bike.category}</small>
-                        <button
-                            type="button"
-                            className="btn btn-sm p-0 border-0 bg-transparent flex-shrink-0"
-                            title={liked ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích'}
-                            onClick={() => toggleWishlist(bike)}
-                        >
-                            <i className={`${liked ? 'fa-solid text-danger' : 'fa-regular text-secondary'} fa-heart fs-6`}></i>
-                        </button>
+                        {canUseCart && (
+                            <button
+                                type="button"
+                                className="btn btn-sm p-0 border-0 bg-transparent flex-shrink-0"
+                                title={liked ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích'}
+                                onClick={() => toggleWishlist(bike)}
+                            >
+                                <i className={`${liked ? 'fa-solid text-danger' : 'fa-regular text-secondary'} fa-heart fs-6`}></i>
+                            </button>
+                        )}
                     </div>
 
                     <h5
@@ -108,15 +105,25 @@ export default function BikeCard({ bike, onDetailClick }: { bike: any; onDetailC
                             <span>Kho: {bike.stock}</span>
                         </div>
 
-                        <button
-                            type="button"
-                            className={`btn w-100 btn-sm py-2 fw-semibold ${bike.stock === 0 ? 'btn-secondary disabled' : 'btn-dark'}`}
-                            onClick={handleAddToCart}
-                            disabled={bike.stock === 0}
-                        >
-                            <i className="fa-solid fa-cart-plus me-2"></i>
-                            {bike.stock === 0 ? 'Tạm hết hàng' : 'Thêm vào giỏ'}
-                        </button>
+                        {bike.stock === 0 ? (
+                            <button
+                                type="button"
+                                className="btn w-100 btn-sm py-2 fw-semibold btn-secondary disabled"
+                                disabled
+                            >
+                                <i className="fa-solid fa-cart-plus me-2"></i>
+                                Tạm hết hàng
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                className="btn w-100 btn-dark btn-sm py-2 fw-semibold"
+                                onClick={() => onDetailClick?.(bike)}
+                            >
+                                <i className="fa-solid fa-bolt me-1"></i>
+                                Deal giới hạn
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>

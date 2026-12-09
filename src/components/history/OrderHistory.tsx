@@ -182,19 +182,36 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
         try {
             const bikes = await loadBikes();
             const unavailable: string[] = [];
-            const orderItems = new Map<string, { item: OrderRecord['items'][number]; quantity: number }>();
+            const orderItems = new Map<string, { item: OrderRecord['items'][number]; baseBikeId: string; quantity: number }>();
             for (const item of order.items) {
-                const current = orderItems.get(item.id);
-                orderItems.set(item.id, { item, quantity: (current?.quantity || 0) + item.quantity });
+                const baseBikeId = item.originalBikeId || item.id;
+                const variantSuffix = [item.selectedSize, item.selectedColor].filter(Boolean).join('-');
+                const cartLineId = variantSuffix ? `${baseBikeId}-${variantSuffix}` : baseBikeId;
+                const current = orderItems.get(cartLineId);
+                orderItems.set(cartLineId, { item, baseBikeId, quantity: (current?.quantity || 0) + item.quantity });
             }
-            const availableItems = Array.from(orderItems.values()).flatMap(({ item, quantity }) => {
-                const bike = bikes.find((candidate) => candidate.id === item.id);
-                const inCart = cartItems.find((cartItem) => cartItem.id === item.id)?.quantity || 0;
-                if (!bike || quantity + inCart > bike.stock) {
+            const plannedPerBike = new Map<string, number>();
+            const availableItems = Array.from(orderItems.entries()).flatMap(([cartLineId, { item, baseBikeId, quantity }]) => {
+                const bike = bikes.find((candidate) => candidate.id === baseBikeId);
+                const inCart = cartItems
+                    .filter((cartItem) => (cartItem.originalBikeId || cartItem.id) === baseBikeId)
+                    .reduce((sum, cartItem) => sum + cartItem.quantity, 0);
+                const planned = plannedPerBike.get(baseBikeId) || 0;
+                if (!bike || quantity + inCart + planned > bike.stock) {
                     unavailable.push(item.name);
                     return [];
                 }
-                return [{ bike, quantity }];
+                plannedPerBike.set(baseBikeId, planned + quantity);
+                return [{
+                    bike: {
+                        ...bike,
+                        id: cartLineId,
+                        originalBikeId: bike.id,
+                        selectedSize: item.selectedSize,
+                        selectedColor: item.selectedColor,
+                    },
+                    quantity,
+                }];
             });
 
             if (availableItems.length === 0) {

@@ -3,55 +3,88 @@ import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { getProductDetail } from '../../services/bikeService';
+import { hasPermission } from '../../services/permissions';
+import {
+    getProductRating,
+    getProductReviewsWithAuthors,
+    getUserReviewEligibility,
+    saveProductReview,
+} from '../../services/customerFakeService';
+import NotFound from '../common/NotFound';
 import '../../styles/bikedetail.css';
 
 interface ReviewItem {
     id: string;
     userName: string;
+    orderId: string;
     avatar?: string;
     rating: number;
     comment: string;
     date: string;
 }
 
-export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBike }: {
+export default function BikeDetail({ bike, onSelectTab, onAddToCart, onBuyNow, onSelectBike }: {
     bike: any;
     onSelectTab?: (category: string) => void;
     onAddToCart?: (bike: any, quantity: number) => Promise<boolean> | boolean;
+    onBuyNow?: (bike: any, quantity: number) => Promise<boolean> | boolean;
     onSelectBike?: (bike: any) => void;
 }) {
     const { showToast } = useToast();
     const { user, openLoginModal } = useAuth() as any;
     const { isInWishlist, toggleWishlist } = useWishlist();
+    const canUseCart = !user || hasPermission(user.role, 'use-cart');
+    const canPlaceOrder = !user || hasPermission(user.role, 'place-order');
 
     const [currentBike, setCurrentBike] = useState<any>(bike);
+    const [isDetailLoading, setIsDetailLoading] = useState<boolean>(Boolean(bike?.id && !bike?.name));
+    const [notFoundError, setNotFoundError] = useState<boolean>(false);
     const [quantity, setQuantity] = useState<number>(1);
     const [activeTab, setActiveTab] = useState<'description' | 'warranty' | 'reviews'>('description');
     const [relatedBikes, setRelatedBikes] = useState<any[]>([]);
     const relatedSliderRef = useRef<HTMLDivElement>(null);
 
-    const [reviews, setReviews] = useState<ReviewItem[]>([
-        {
-            id: 'rev-1',
-            userName: 'Minh Tuấn',
-            rating: 5,
-            comment: 'Xe chạy rất đầm, chuyển số mượt mà, đóng gói giao hàng cẩn thận.',
-            date: '10/11/2026',
-        },
-        {
-            id: 'rev-2',
-            userName: 'Hoàng Nam',
-            rating: 5,
-            comment: 'Khung nhôm nhẹ, nước sơn đẹp đúng như mô tả.',
-            date: '05/11/2026',
-        },
-    ]);
+    const [reviews, setReviews] = useState<ReviewItem[]>([]);
+    const [ratingSummary, setRatingSummary] = useState<{ average: number; count: number }>({ average: 0, count: 0 });
+    const [reviewEligibility, setReviewEligibility] = useState<{
+        eligibleOrderId: string | null;
+        hasPurchased: boolean;
+        hasReviewedAllDeliveredOrders: boolean;
+    }>({ eligibleOrderId: null, hasPurchased: false, hasReviewedAllDeliveredOrders: false });
     const [ratingInput, setRatingInput] = useState<number>(5);
     const [commentInput, setCommentInput] = useState<string>('');
+
+    const refreshReviews = (productId: string, userId?: string) => {
+        const stored = getProductReviewsWithAuthors(productId);
+        setReviews(stored.map((rev) => ({
+            id: rev.id,
+            userName: rev.userName,
+            orderId: rev.orderId,
+            rating: rev.rating,
+            comment: rev.comment,
+            date: new Date(rev.createdAt).toLocaleDateString('vi-VN'),
+        })));
+        setRatingSummary(getProductRating(productId));
+        if (userId) {
+            setReviewEligibility(getUserReviewEligibility(productId, userId));
+        } else {
+            setReviewEligibility({ eligibleOrderId: null, hasPurchased: false, hasReviewedAllDeliveredOrders: false });
+        }
+    };
 
     useEffect(() => {
         setCurrentBike(bike);
     }, [bike]);
+
+    useEffect(() => {
+        if (!currentBike?.id) {
+            setReviews([]);
+            setRatingSummary({ average: 0, count: 0 });
+            setReviewEligibility({ eligibleOrderId: null, hasPurchased: false, hasReviewedAllDeliveredOrders: false });
+            return;
+        }
+        refreshReviews(String(currentBike.id), user?.id);
+    }, [currentBike?.id, user?.id, activeTab]);
 
     const galleryImages: string[] =
         Array.isArray(currentBike?.images) && currentBike.images.length > 0
@@ -65,21 +98,23 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
             ? currentBike.frameSize
             : ['S', 'M', 'L'];
 
-    const availableColors: string[] =
+    const availableColors: Array<{ name: string; image?: string }> =
         Array.isArray(currentBike?.colors) && currentBike.colors.length > 0
-            ? currentBike.colors.map((c: any) => (typeof c === 'string' ? c : c.name)).filter(Boolean)
+            ? currentBike.colors
+                .map((c: any) => (typeof c === 'string' ? { name: c } : c))
+                .filter((c: any) => Boolean(c?.name))
             : [];
 
     const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
     const [selectedSize, setSelectedSize] = useState<string>(availableSizes[0] || '');
-    const [selectedColor, setSelectedColor] = useState<string>(availableColors[0] || '');
+    const [selectedColor, setSelectedColor] = useState<string>(availableColors[0]?.name || '');
 
     useEffect(() => {
         setQuantity(1);
         setActiveImageIndex(0);
         setActiveTab('description');
         setSelectedSize(availableSizes[0] || '');
-        setSelectedColor(availableColors[0] || '');
+        setSelectedColor(availableColors[0]?.name || '');
         if (relatedSliderRef.current) {
             relatedSliderRef.current.scrollTo({ left: 0 });
         }
@@ -89,15 +124,33 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
     useEffect(() => {
         if (!bike?.id) return;
         let isActive = true;
+        setNotFoundError(false);
+        if (!bike?.name) setIsDetailLoading(true);
 
         getProductDetail(bike.id)
             .then(({ product, related }) => {
                 if (!isActive) return;
                 setCurrentBike(product);
                 setRelatedBikes(related);
+                const productSizes: string[] = Array.isArray(product?.frameSize) && product.frameSize.length > 0
+                    ? product.frameSize
+                    : ['S', 'M', 'L'];
+                const productColors: string[] = Array.isArray(product?.colors) && product.colors.length > 0
+                    ? product.colors.map((c: any) => (typeof c === 'string' ? c : c?.name)).filter(Boolean)
+                    : [];
+                setSelectedSize((prev) => (prev && productSizes.includes(prev) ? prev : (productSizes[0] || '')));
+                setSelectedColor((prev) => (prev && productColors.includes(prev) ? prev : (productColors[0] || '')));
             })
             .catch(() => {
-                if (isActive) setRelatedBikes([]);
+                if (!isActive) return;
+                setRelatedBikes([]);
+                if (!bike?.name) {
+                    setCurrentBike(null);
+                    setNotFoundError(true);
+                }
+            })
+            .finally(() => {
+                if (isActive) setIsDetailLoading(false);
             });
 
         return () => {
@@ -105,10 +158,30 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
         };
     }, [bike?.id]);
 
-    if (!currentBike) return null;
+    if (isDetailLoading && !currentBike?.name) {
+        return <section className="container py-5 text-center text-muted">Đang tải thông tin sản phẩm...</section>;
+    }
+
+    if (notFoundError || !currentBike?.name) {
+        return <NotFound onGoHome={() => onSelectTab?.('Tất cả')} />;
+    }
 
     const maxStock = currentBike?.stock ?? 0;
     const currentImage = galleryImages[activeImageIndex] || currentBike.image;
+
+    const handleSelectColor = (color: { name: string; image?: string }, index: number) => {
+        setSelectedColor(color.name);
+        if (color.image) {
+            const matchedIndex = galleryImages.findIndex((img) => img === color.image);
+            if (matchedIndex >= 0) {
+                setActiveImageIndex(matchedIndex);
+                return;
+            }
+        }
+        if (index >= 0 && index < galleryImages.length) {
+            setActiveImageIndex(index);
+        }
+    };
 
     const handleIncrease = () => {
         if (quantity < maxStock) setQuantity((prev) => prev + 1);
@@ -125,9 +198,9 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
         return `/src/assets/images/${fileName}`;
     };
 
-    const handleAddToCart = async () => {
+    const buildCartVariantItem = () => {
         const variantSuffix = [selectedSize, selectedColor].filter(Boolean).join('-');
-        const itemToAdd = {
+        return {
             ...currentBike,
             id: variantSuffix ? `${currentBike.id}-${variantSuffix}` : currentBike.id,
             originalBikeId: currentBike.id,
@@ -135,7 +208,10 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
             selectedSize: selectedSize || undefined,
             selectedColor: selectedColor || undefined,
         };
+    };
 
+    const handleAddToCart = async () => {
+        const itemToAdd = buildCartVariantItem();
         const added = await onAddToCart?.(itemToAdd, quantity);
 
         if (added !== false) {
@@ -151,26 +227,37 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
         }
     };
 
+    const handleBuyNow = async () => {
+        const itemToAdd = buildCartVariantItem();
+        await onBuyNow?.(itemToAdd, quantity);
+    };
+
     const handleSubmitReview = (e: React.FormEvent) => {
         e.preventDefault();
+        if (!user?.id || !reviewEligibility.eligibleOrderId) {
+            showToast('Chỉ khách đã mua sản phẩm trong đơn đã giao mới được đánh giá.', 'warning');
+            return;
+        }
         if (!commentInput.trim()) {
             showToast('Vui lòng nhập nội dung đánh giá!', 'warning');
             return;
         }
 
-        const newReview: ReviewItem = {
-            id: `rev-${Date.now()}`,
-            userName: user?.name || user?.fullName || user?.username || user?.email || 'Khách hàng',
-            avatar: user?.avatar,
-            rating: ratingInput,
-            comment: commentInput.trim(),
-            date: new Date().toLocaleDateString('vi-VN'),
-        };
-
-        setReviews((prev) => [newReview, ...prev]);
-        setCommentInput('');
-        setRatingInput(5);
-        showToast('Cảm ơn bạn đã gửi đánh giá sản phẩm!', 'success');
+        try {
+            saveProductReview({
+                orderId: reviewEligibility.eligibleOrderId,
+                productId: String(currentBike.id),
+                userId: user.id,
+                rating: ratingInput,
+                comment: commentInput,
+            });
+            refreshReviews(String(currentBike.id), user.id);
+            setCommentInput('');
+            setRatingInput(5);
+            showToast('Cảm ơn bạn đã gửi đánh giá sản phẩm!', 'success');
+        } catch (error) {
+            showToast(error instanceof Error ? error.message : 'Không thể lưu đánh giá.', 'danger');
+        }
     };
 
     const handleSlideRelated = (direction: 'left' | 'right') => {
@@ -181,20 +268,6 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
             left: direction === 'left' ? -scrollStep : scrollStep,
             behavior: 'smooth',
         });
-    };
-
-    const handleRelatedQuickAdd = async (relBike: any) => {
-        const added = await onAddToCart?.(
-            {
-                ...relBike,
-                originalBikeId: relBike.id,
-                image: getImageSrc(relBike.image),
-            },
-            1
-        );
-        if (added !== false) {
-            showToast(`Đã thêm "${relBike.name}" vào giỏ hàng!`, 'success');
-        }
     };
 
     const categoryText = Array.isArray(currentBike.category)
@@ -352,18 +425,18 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
                                     Màu sắc:
                                 </label>
                                 <div className="d-flex flex-wrap gap-2">
-                                    {availableColors.map((colorName) => {
-                                        const isSelected = selectedColor === colorName;
+                                    {availableColors.map((color, index) => {
+                                        const isSelected = selectedColor === color.name;
                                         return (
                                             <button
-                                                key={colorName}
+                                                key={color.name}
                                                 type="button"
-                                                onClick={() => setSelectedColor(colorName)}
+                                                onClick={() => handleSelectColor(color, index)}
                                                 className={`btn btn-sm rounded-3 px-3 py-2 fw-bold ${
                                                     isSelected ? 'btn-dark text-white' : 'btn-outline-secondary'
                                                 }`}
                                             >
-                                                {colorName}
+                                                {color.name}
                                             </button>
                                         );
                                     })}
@@ -433,17 +506,47 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
                             </div>
                         </div>
 
-                        <div className="d-flex gap-3">
+                        {maxStock === 0 ? (
                             <button
                                 type="button"
-                                className="btn btn-dark px-4 rounded-3 fw-bold"
-                                onClick={handleAddToCart}
-                                disabled={maxStock === 0}
+                                className="btn btn-secondary px-4 py-2 rounded-3 fw-bold"
+                                disabled
                             >
                                 <i className="fa-solid fa-cart-plus me-2"></i>
-                                {maxStock > 0 ? 'Thêm vào giỏ hàng' : 'Tạm hết hàng'}
+                                Tạm hết hàng
                             </button>
-                        </div>
+                        ) : (
+                            <>
+                                <div className="d-flex flex-wrap gap-2">
+                                    <button
+                                        type="button"
+                                        className="btn btn-outline-dark px-3 py-2 rounded-3 fw-semibold"
+                                        onClick={handleAddToCart}
+                                        disabled={!canUseCart}
+                                        title={!canUseCart ? 'Tài khoản chỉ xem không thể thêm vào giỏ' : undefined}
+                                    >
+                                        <i className="fa-solid fa-cart-plus me-2"></i>
+                                        Thêm vào giỏ hàng
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="btn btn-dark px-4 py-2 rounded-3 fw-bold"
+                                        onClick={handleBuyNow}
+                                        disabled={!canPlaceOrder}
+                                        title={!canPlaceOrder ? 'Tài khoản chỉ xem không thể mua hàng' : undefined}
+                                    >
+                                        <i className="fa-solid fa-bolt me-2"></i>
+                                        Mua ngay
+                                    </button>
+                                </div>
+                                {(!canUseCart || !canPlaceOrder) && (
+                                    <small className="text-muted d-block mt-2">
+                                        <i className="fa-regular fa-eye me-1"></i>
+                                        Tài khoản chỉ xem chỉ hỗ trợ xem thông tin sản phẩm.
+                                    </small>
+                                )}
+                            </>
+                        )}
                     </div>
                 </div>
 
@@ -534,11 +637,25 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
 
                         {activeTab === 'reviews' && (
                             <div>
-                                {user ? (
+                                {ratingSummary.count > 0 && (
+                                    <div className="d-flex align-items-center gap-2 mb-3">
+                                        <span className="fw-bold fs-5 text-dark">{ratingSummary.average.toFixed(1)}/5</span>
+                                        <span className="text-warning">
+                                            {'★'.repeat(Math.round(ratingSummary.average))}
+                                            {'☆'.repeat(5 - Math.round(ratingSummary.average))}
+                                        </span>
+                                        <small className="text-muted">({ratingSummary.count} đánh giá đã xác thực mua hàng)</small>
+                                    </div>
+                                )}
+
+                                {user && canPlaceOrder && reviewEligibility.eligibleOrderId ? (
                                     <form onSubmit={handleSubmitReview} className="p-3 bg-light rounded-3 border mb-4">
-                                        <h6 className="fw-bold text-dark mb-2">
+                                        <h6 className="fw-bold text-dark mb-1">
                                             Viết đánh giá của bạn ({user.name || user.fullName || user.username || user.email})
                                         </h6>
+                                        <small className="text-muted d-block mb-2">
+                                            Đơn hàng đủ điều kiện: <strong>{reviewEligibility.eligibleOrderId}</strong>
+                                        </small>
                                         <div className="mb-2 d-flex align-items-center gap-2">
                                             <span className="small text-muted">Chọn số sao:</span>
                                             {[1, 2, 3, 4, 5].map((star) => (
@@ -569,11 +686,26 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
                                             Gửi đánh giá
                                         </button>
                                     </form>
+                                ) : user && !canPlaceOrder ? (
+                                    <div className="p-3 bg-light rounded-3 border mb-4 text-muted">
+                                        <i className="fa-regular fa-eye me-2"></i>
+                                        Tài khoản chỉ xem không hỗ trợ gửi đánh giá sản phẩm.
+                                    </div>
+                                ) : user && reviewEligibility.hasReviewedAllDeliveredOrders ? (
+                                    <div className="p-3 bg-light rounded-3 border mb-4 text-success">
+                                        <i className="fa-solid fa-circle-check me-2"></i>
+                                        Bạn đã gửi đánh giá cho tất cả đơn hàng đã giao của sản phẩm này.
+                                    </div>
+                                ) : user ? (
+                                    <div className="p-3 bg-light rounded-3 border mb-4 text-muted">
+                                        <i className="fa-solid fa-bag-shopping me-2"></i>
+                                        Chỉ khách đã mua và nhận hàng thành công sản phẩm này mới có thể viết đánh giá.
+                                    </div>
                                 ) : (
                                     <div className="p-3 bg-light rounded-3 border mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
                                         <span className="text-muted">
                                             <i className="fa-solid fa-lock me-2"></i>
-                                            Vui lòng <strong>đăng nhập</strong> để gửi đánh giá cho sản phẩm này.
+                                            Vui lòng <strong>đăng nhập</strong> để xem điều kiện và gửi đánh giá cho sản phẩm này.
                                         </span>
                                         {openLoginModal && (
                                             <button
@@ -587,44 +719,53 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
                                     </div>
                                 )}
 
-                                <div className="d-flex flex-column gap-3">
-                                    {reviews.map((rev) => (
-                                        <div key={rev.id} className="p-3 border rounded-3 bg-white">
-                                            <div className="d-flex justify-content-between align-items-center mb-1">
-                                                <div className="d-flex align-items-center gap-2">
-                                                    {rev.avatar ? (
-                                                        <img
-                                                            src={rev.avatar}
-                                                            alt={rev.userName}
-                                                            className="rounded-circle object-fit-cover border"
-                                                            style={{ width: '32px', height: '32px' }}
-                                                        />
-                                                    ) : (
-                                                        <div
-                                                            className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold small flex-shrink-0"
-                                                            style={{ width: '32px', height: '32px' }}
-                                                        >
-                                                            {rev.userName.charAt(0).toUpperCase()}
+                                {reviews.length === 0 ? (
+                                    <p className="text-muted mb-0">Chưa có đánh giá nào từ khách đã mua sản phẩm này.</p>
+                                ) : (
+                                    <div className="d-flex flex-column gap-3">
+                                        {reviews.map((rev) => (
+                                            <div key={rev.id} className="p-3 border rounded-3 bg-white">
+                                                <div className="d-flex justify-content-between align-items-center mb-1">
+                                                    <div className="d-flex align-items-center gap-2">
+                                                        {rev.avatar ? (
+                                                            <img
+                                                                src={rev.avatar}
+                                                                alt={rev.userName}
+                                                                className="rounded-circle object-fit-cover border"
+                                                                style={{ width: '32px', height: '32px' }}
+                                                            />
+                                                        ) : (
+                                                            <div
+                                                                className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold small flex-shrink-0"
+                                                                style={{ width: '32px', height: '32px' }}
+                                                            >
+                                                                {rev.userName.charAt(0).toUpperCase()}
+                                                            </div>
+                                                        )}
+                                                        <div>
+                                                            <strong className="text-dark">{rev.userName}</strong>
+                                                            <span className="badge bg-light text-success border ms-2" style={{ fontSize: '11px' }}>
+                                                                Đã mua hàng
+                                                            </span>
                                                         </div>
-                                                    )}
-                                                    <strong className="text-dark">{rev.userName}</strong>
+                                                    </div>
+                                                    <small className="text-muted">{rev.date}</small>
                                                 </div>
-                                                <small className="text-muted">{rev.date}</small>
+                                                <div className="mb-2">
+                                                    {[1, 2, 3, 4, 5].map((star) => (
+                                                        <i
+                                                            key={star}
+                                                            className={`fa-solid fa-star small me-1 ${
+                                                                star <= rev.rating ? 'text-warning' : 'text-secondary opacity-25'
+                                                            }`}
+                                                        ></i>
+                                                    ))}
+                                                </div>
+                                                <p className="text-secondary small mb-0">{rev.comment}</p>
                                             </div>
-                                            <div className="mb-2">
-                                                {[1, 2, 3, 4, 5].map((star) => (
-                                                    <i
-                                                        key={star}
-                                                        className={`fa-solid fa-star small me-1 ${
-                                                            star <= rev.rating ? 'text-warning' : 'text-secondary opacity-25'
-                                                        }`}
-                                                    ></i>
-                                                ))}
-                                            </div>
-                                            <p className="text-secondary small mb-0">{rev.comment}</p>
-                                        </div>
-                                    ))}
-                                </div>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>
@@ -687,14 +828,16 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
                                                     <small className="text-muted text-truncate" style={{ fontSize: '11px' }}>
                                                         {item.category}
                                                     </small>
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-sm p-0 border-0 bg-transparent flex-shrink-0"
-                                                        title={liked ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích'}
-                                                        onClick={() => toggleWishlist(item)}
-                                                    >
-                                                        <i className={`${liked ? 'fa-solid text-danger' : 'fa-regular text-secondary'} fa-heart`}></i>
-                                                    </button>
+                                                    {canUseCart && (
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-sm p-0 border-0 bg-transparent flex-shrink-0"
+                                                            title={liked ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích'}
+                                                            onClick={() => toggleWishlist(item)}
+                                                        >
+                                                            <i className={`${liked ? 'fa-solid text-danger' : 'fa-regular text-secondary'} fa-heart`}></i>
+                                                        </button>
+                                                    )}
                                                 </div>
 
                                                 <h6
@@ -723,15 +866,30 @@ export default function BikeDetail({ bike, onSelectTab, onAddToCart, onSelectBik
                                                         )}
                                                     </div>
 
-                                                    <button
-                                                        type="button"
-                                                        className={`btn w-100 btn-sm py-2 fw-semibold ${item.stock === 0 ? 'btn-secondary disabled' : 'btn-dark'}`}
-                                                        onClick={() => handleRelatedQuickAdd(item)}
-                                                        disabled={item.stock === 0}
-                                                    >
-                                                        <i className="fa-solid fa-cart-plus me-1"></i>
-                                                        {item.stock === 0 ? 'Tạm hết hàng' : 'Thêm vào giỏ'}
-                                                    </button>
+                                                    {item.stock === 0 ? (
+                                                        <button
+                                                            type="button"
+                                                            className="btn w-100 btn-sm py-2 fw-semibold btn-secondary disabled"
+                                                            disabled
+                                                        >
+                                                            <i className="fa-solid fa-cart-plus me-1"></i>
+                                                            Tạm hết hàng
+                                                        </button>
+                                                    ) : (
+                                                        <button
+                                                            type="button"
+                                                            className="btn w-100 btn-dark btn-sm py-2 fw-semibold"
+                                                            onClick={() => {
+                                                                if (onSelectBike) {
+                                                                    onSelectBike(item);
+                                                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                                                }
+                                                            }}
+                                                        >
+                                                            <i className="fa-solid fa-bolt me-1"></i>
+                                                            Deal giới hạn
+                                                        </button>
+                                                    )}
                                                 </div>
                                             </div>
                                         </div>

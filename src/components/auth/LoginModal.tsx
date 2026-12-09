@@ -255,6 +255,9 @@ export default function LoginModal() {
                         {showForgotPassword ? (
                             <div>
                                 <h6 className="fw-bold mb-2">Quên mật khẩu</h6>
+                                <div className="alert alert-warning py-2 px-3 small mb-3" role="note">
+                                    <strong>Lưu ý demo:</strong> Chức năng này chỉ mô phỏng cấp mã ngay trên trình duyệt, <strong>đây không phải cơ chế bảo mật thật</strong>.
+                                </div>
                                 <p className="small text-muted">Nhập email tài khoản để nhận mã xác nhận mô phỏng.</p>
                                 {resetStep === 'email' ? (
                                     <form onSubmit={handleRequestReset}>

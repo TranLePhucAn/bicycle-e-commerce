@@ -50,3 +50,23 @@ export async function waitForVnpayPaymentStatus(txnRef: string, attempts = 20): 
     }
     return status;
 }
+
+export async function syncServerStock(
+    stocks: Array<{ id: string; stock: number }>,
+    bestEffort = true,
+): Promise<void> {
+    try {
+        const response = await fetch('/api/bikes/stock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ stocks }),
+        });
+        if (!bestEffort) {
+            await readApiResponse(response);
+        }
+    } catch (error) {
+        if (!bestEffort) {
+            throw error instanceof Error ? error : new Error('Không thể đồng bộ tồn kho với máy chủ thanh toán.');
+        }
+    }
+}
