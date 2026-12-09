@@ -104,16 +104,19 @@ async function updateVnPayTransaction(parameters) {
 }
 
 async function recordVnPayReturn(parameters) {
-    const result = getVnPayTransaction(parameters);
-    if (!result) return null;
-    const { transaction } = result;
-    const failed = parameters.vnp_ResponseCode !== '00' || parameters.vnp_TransactionStatus !== '00';
-    if (failed && transaction.status === 'pending') {
-        transaction.status = 'failed';
-        transaction.responseCode = String(parameters.vnp_ResponseCode || '');
-        await saveStore();
+    if (process.env.VNPAY_REQUIRE_IPN === 'true') {
+        const result = getVnPayTransaction(parameters);
+        if (!result) return null;
+        const { transaction } = result;
+        const failed = parameters.vnp_ResponseCode !== '00' || parameters.vnp_TransactionStatus !== '00';
+        if (failed && transaction.status === 'pending') {
+            transaction.status = 'failed';
+            transaction.responseCode = String(parameters.vnp_ResponseCode || '');
+            await saveStore();
+        }
+        return result;
     }
-    return result;
+    return updateVnPayTransaction(parameters);
 }
 
 async function hashPassword(password, salt = randomBytes(16).toString('hex')) {
@@ -129,6 +132,15 @@ async function initializeStore() {
             throw new Error('Dữ liệu server/data/store.json không đúng cấu trúc.');
         }
         if (!Array.isArray(store.transactions)) store.transactions = [];
+        const seedBikes = JSON.parse(await readFile(bikesPath, 'utf8'));
+        let addedBike = false;
+        for (const seedBike of seedBikes) {
+            if (!store.bikes.some((item) => item.id === seedBike.id)) {
+                store.bikes.push(seedBike);
+                addedBike = true;
+            }
+        }
+        if (addedBike) await saveStore();
         return;
     } catch (error) {
         if (error.code !== 'ENOENT') throw error;
@@ -393,6 +405,32 @@ async function handleRequest(request, response) {
 
     if (method === 'GET' && path === '/api/bikes') {
         send(response, 200, { bikes: store.bikes });
+        return;
+    }
+
+    if (method === 'POST' && path === '/api/bikes/stock') {
+        const body = await readBody(request);
+        const stocks = Array.isArray(body.stocks) ? body.stocks : null;
+        if (!stocks) {
+            send(response, 400, { error: 'Danh sách tồn kho không hợp lệ.' });
+            return;
+        }
+        let changed = false;
+        for (const entry of stocks) {
+            const bikeId = typeof entry?.id === 'string' ? entry.id : '';
+            const stock = entry?.stock;
+            if (!bikeId || !Number.isSafeInteger(stock) || stock < 0) continue;
+            const bike = store.bikes.find((item) => item.id === bikeId);
+            if (!bike) continue;
+            const status = stock <= 0 ? 'Hết hàng' : stock <= 5 ? 'Sắp hết' : 'Còn hàng';
+            if (bike.stock !== stock || bike.status !== status) {
+                bike.stock = stock;
+                bike.status = status;
+                changed = true;
+            }
+        }
+        if (changed) await saveStore();
+        send(response, 200, { ok: true, bikes: store.bikes });
         return;
     }
 

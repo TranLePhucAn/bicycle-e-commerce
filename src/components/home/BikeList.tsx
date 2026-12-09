@@ -223,7 +223,9 @@ export default function BikeList({ selectedCategory = 'Tất cả', searchKeywor
 
     const getTitle = () => {
         if (Array.isArray(selectedCategory)) return 'XE ĐIỆN & GẤP CHÍNH HÃNG';
-        return isHomePage ? 'DANH SÁCH XE ĐẠP NỔI BẬT' : `XE ĐẠP ${selectedCategory.toUpperCase()}`;
+        if (isHomePage) return 'DANH SÁCH XE ĐẠP NỔI BẬT';
+        const upper = selectedCategory.toUpperCase();
+        return upper.startsWith('XE ') ? upper : `XE ĐẠP ${upper}`;
     };
 
     const categoryName = Array.isArray(selectedCategory) ? 'Xe điện & Gấp' : selectedCategory;

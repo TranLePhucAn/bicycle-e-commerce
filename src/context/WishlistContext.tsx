@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
 import { readCollection, writeCollection, type FakeRecord } from '../services/fakeApi';
+import { hasPermission } from '../services/permissions';
 
 interface WishlistContextType {
     wishlistItems: any[];
@@ -40,13 +41,14 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     const { user, isLoggedIn, openLoginModal } = useAuth() as any;
     const { showToast } = useToast();
     const [wishlistItems, setWishlistItems] = useState<any[]>([]);
+    const canUseWishlist = !user || hasPermission(user.role, 'use-cart');
 
     const userKey = isLoggedIn && user
         ? `bikeshop_wishlist_${user.id || user.email || user.username}`
         : null;
 
     useEffect(() => {
-        if (!userKey) {
+        if (!userKey || !canUseWishlist) {
             setWishlistItems([]);
             return;
         }
@@ -78,7 +80,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         } catch {
             setWishlistItems([]);
         }
-    }, [userKey]);
+    }, [userKey, canUseWishlist]);
 
     const saveToStorage = (items: any[]) => {
         setWishlistItems(items);
@@ -111,6 +113,10 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
             openLoginModal?.('login');
             return false;
         }
+        if (!canUseWishlist) {
+            showToast('Tài khoản chỉ xem không thể lưu sản phẩm yêu thích.', 'warning');
+            return false;
+        }
 
         const exists = isInWishlist(bike.id);
         if (exists) {
@@ -127,12 +133,20 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     };
 
     const removeFromWishlist = (bikeId: string | number) => {
+        if (!canUseWishlist) {
+            showToast('Tài khoản chỉ xem không thể chỉnh sửa danh sách yêu thích.', 'warning');
+            return;
+        }
         const updated = wishlistItems.filter((item) => String(item.id) !== String(bikeId));
         saveToStorage(updated);
         showToast('Đã xóa sản phẩm khỏi danh sách yêu thích.', 'info');
     };
 
     const clearWishlist = () => {
+        if (!canUseWishlist) {
+            showToast('Tài khoản chỉ xem không thể chỉnh sửa danh sách yêu thích.', 'warning');
+            return;
+        }
         saveToStorage([]);
         showToast('Đã xóa toàn bộ danh sách yêu thích.', 'info');
     };
@@ -142,6 +156,10 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         onAddToCart: (bike: any, quantity: number) => Promise<boolean> | boolean,
         removeAfterMove = true
     ) => {
+        if (!canUseWishlist) {
+            showToast('Tài khoản chỉ xem không thể chuyển sản phẩm sang giỏ hàng.', 'warning');
+            return;
+        }
         const added = await onAddToCart({ ...bike, originalBikeId: bike.id }, 1);
         if (added !== false) {
             showToast(`Đã chuyển "${bike.name}" sang giỏ hàng!`, 'success');

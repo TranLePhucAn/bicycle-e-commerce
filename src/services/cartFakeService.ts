@@ -64,13 +64,17 @@ export async function mergeCartItems(ownerId: string, incomingItems: CartItem[])
 async function combineCartItems(currentItems: CartItem[], incomingItems: CartItem[]): Promise<CartItem[]> {
     const mergedItems = currentItems.map((item) => ({ ...item }));
     for (const incomingItem of incomingItems) {
-        const bike = await getProductById(incomingItem.originalBikeId || incomingItem.id);
+        const baseBikeId = incomingItem.originalBikeId || incomingItem.id;
+        const bike = await getProductById(baseBikeId);
         const existing = mergedItems.find((item) => item.id === incomingItem.id);
-        const quantity = (existing?.quantity ?? 0) + incomingItem.quantity;
-        if (!bike || !Number.isSafeInteger(incomingItem.quantity) || incomingItem.quantity < 1 || quantity > bike.stock) {
+        const nextLineQty = (existing?.quantity ?? 0) + incomingItem.quantity;
+        const otherVariantsQty = mergedItems
+            .filter((item) => (item.originalBikeId || item.id) === baseBikeId && item.id !== incomingItem.id)
+            .reduce((sum, item) => sum + item.quantity, 0);
+        if (!bike || !Number.isSafeInteger(incomingItem.quantity) || incomingItem.quantity < 1 || nextLineQty + otherVariantsQty > bike.stock) {
             throw new Error(`Không thể gộp "${incomingItem.name}" vì tồn kho hiện tại không đủ.`);
         }
-        const mergedItem = { ...incomingItem, quantity, stock: bike.stock };
+        const mergedItem = { ...incomingItem, originalBikeId: bike.id, quantity: nextLineQty, stock: bike.stock };
         if (existing) Object.assign(existing, mergedItem);
         else mergedItems.push(mergedItem);
     }
@@ -82,18 +86,27 @@ export async function getCartItems(ownerId: string): Promise<CartItem[]> {
     return callFakeApi(items, 100);
 }
 
-export async function addCartItem(ownerId: string, bikeId: string, quantity: number, options?: { selectedSize?: string; selectedColor?: string }): Promise<CartItem[]> {
+export async function addCartItem(
+    ownerId: string,
+    bikeId: string,
+    quantity: number,
+    options?: { cartItemId?: string; selectedSize?: string; selectedColor?: string }
+): Promise<CartItem[]> {
     const bike = await getProductById(bikeId);
     if (!bike) throw new Error('Không tìm thấy sản phẩm.');
+    const itemId = options?.cartItemId || bike.id;
     const items = getCarts().find((cart) => cart.ownerId === ownerId)?.items ?? [];
-    const existing = items.find((item) => item.id === bike.id);
+    const existing = items.find((item) => item.id === itemId);
     const nextQuantity = (existing?.quantity ?? 0) + quantity;
-    if (!Number.isSafeInteger(quantity) || quantity < 1 || nextQuantity > bike.stock) {
+    const otherVariantsQty = items
+        .filter((item) => (item.originalBikeId || item.id) === bike.id && item.id !== itemId)
+        .reduce((sum, item) => sum + item.quantity, 0);
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || nextQuantity + otherVariantsQty > bike.stock) {
         throw new Error(`Sản phẩm "${bike.name}" không đủ tồn kho.`);
     }
 
     const item: CartItem = {
-        id: bike.id,
+        id: itemId,
         originalBikeId: bike.id,
         name: bike.name,
         price: bike.price,
@@ -105,7 +118,7 @@ export async function addCartItem(ownerId: string, bikeId: string, quantity: num
         selectedColor: options?.selectedColor,
     };
     const updatedItems = existing
-        ? items.map((saved) => saved.id === bike.id ? item : saved)
+        ? items.map((saved) => saved.id === itemId ? item : saved)
         : [...items, item];
     saveCart(ownerId, updatedItems);
     return callFakeApi(updatedItems, 100);
@@ -115,8 +128,12 @@ export async function setCartItemQuantity(ownerId: string, itemId: string, quant
     const items = getCarts().find((cart) => cart.ownerId === ownerId)?.items ?? [];
     const item = items.find((saved) => saved.id === itemId);
     if (!item) throw new Error('Không tìm thấy sản phẩm trong giỏ.');
-    const bike = await getProductById(item.originalBikeId || item.id);
-    if (!bike || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > bike.stock) {
+    const baseBikeId = item.originalBikeId || item.id;
+    const bike = await getProductById(baseBikeId);
+    const otherVariantsQty = items
+        .filter((saved) => (saved.originalBikeId || saved.id) === baseBikeId && saved.id !== itemId)
+        .reduce((sum, saved) => sum + saved.quantity, 0);
+    if (!bike || !Number.isSafeInteger(quantity) || quantity < 1 || quantity + otherVariantsQty > bike.stock) {
         throw new Error(`Sản phẩm "${item.name}" không đủ tồn kho.`);
     }
     const updatedItems = items.map((saved) => saved.id === itemId ? { ...saved, quantity, stock: bike.stock } : saved);

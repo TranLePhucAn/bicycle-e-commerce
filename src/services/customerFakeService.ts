@@ -71,7 +71,7 @@ export function canReviewProduct(orderId: string, productId: string, userId: str
     return Boolean(order
         && order.userId === userId
         && getOrderStatus(order) === 'Giao hàng thành công'
-        && order.items.some((item) => item.id === productId));
+        && order.items.some((item) => (item.originalBikeId || item.id) === productId));
 }
 
 export function getProductReview(orderId: string, productId: string, userId: string): ProductReview | null {
@@ -84,6 +84,35 @@ export function getProductReviews(productId: string): ProductReview[] {
     return readArray<ProductReview>('reviews')
         .filter((review) => review.productId === productId)
         .sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt));
+}
+
+export function getProductReviewsWithAuthors(productId: string): Array<ProductReview & { userName: string }> {
+    const users = readCollection<{ id: string; name?: string }>('users');
+    const nameById = new Map(users.map((u) => [u.id, u.name || 'Khách hàng']));
+    return getProductReviews(productId).map((review) => ({
+        ...review,
+        userName: nameById.get(review.userId) || 'Khách hàng',
+    }));
+}
+
+export function getUserReviewEligibility(
+    productId: string,
+    userId: string,
+): { eligibleOrderId: string | null; hasPurchased: boolean; hasReviewedAllDeliveredOrders: boolean } {
+    const deliveredOrders = readCollection<OrderRecord & FakeRecord>('orders')
+        .filter((order) =>
+            order.userId === userId
+            && getOrderStatus(order) === 'Giao hàng thành công'
+            && order.items.some((item) => (item.originalBikeId || item.id) === productId)
+        )
+        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+
+    const eligible = deliveredOrders.find((order) => !getProductReview(order.id, productId, userId));
+    return {
+        eligibleOrderId: eligible?.id ?? null,
+        hasPurchased: deliveredOrders.length > 0,
+        hasReviewedAllDeliveredOrders: deliveredOrders.length > 0 && !eligible,
+    };
 }
 
 export function getProductRating(productId: string): { average: number; count: number } {

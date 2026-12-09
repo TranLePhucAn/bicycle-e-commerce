@@ -11,7 +11,7 @@ import { checkCartStock } from '../../services/inventoryApi';
 
 interface CartProps {
     onContinueShopping: () => void;
-    onCheckout: (items: CheckoutItem[]) => void;
+    onCheckout: (items: CheckoutItem[], couponCode: string) => void;
 }
 
 export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
@@ -67,6 +67,13 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
         return (targetId ? liveStock[targetId] : undefined) ?? lastKnownStock ?? 0;
     };
 
+    const getTotalQtyForProduct = (items: typeof cartItems, originalBikeId?: string, id?: string) => {
+        const targetId = originalBikeId || id;
+        return items
+            .filter((item) => (item.originalBikeId || item.id) === targetId)
+            .reduce((sum, item) => sum + item.quantity, 0);
+    };
+
     const selectedItems = cartItems.filter((item) => selectedIds.includes(item.id));
     const selectedCount = selectedItems.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = selectedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -77,7 +84,7 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
 
     const overStockItems = selectedItems.filter((item) => {
         const stock = getStock(item.originalBikeId, item.id, item.stock);
-        return item.quantity > stock;
+        return getTotalQtyForProduct(selectedItems, item.originalBikeId, item.id) > stock;
     });
     const hasStockError = overStockItems.length > 0;
 
@@ -187,7 +194,11 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
                                     <tbody>
                                     {cartItems.map((item: any) => {
                                         const stock = getStock(item.originalBikeId, item.id, item.stock);
-                                        const isOver = item.quantity > stock;
+                                        const totalInCart = getTotalQtyForProduct(cartItems, item.originalBikeId, item.id);
+                                        const totalSelected = getTotalQtyForProduct(selectedItems, item.originalBikeId, item.id);
+                                        const isOver = selectedIds.includes(item.id)
+                                            ? totalSelected > stock
+                                            : item.quantity > stock;
 
                                         return (
                                             <tr key={item.id} className={isOver ? 'table-danger' : ''}>
@@ -229,7 +240,7 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
                                                             {isOver ? (
                                                                 <small className="text-danger fw-bold d-block mt-1">
                                                                     <i className="fa-solid fa-triangle-exclamation me-1"></i>
-                                                                    Vượt tồn kho! Chỉ còn {stock} chiếc (bạn chọn {item.quantity})
+                                                                    Vượt tồn kho! Chỉ còn {stock} chiếc (bạn chọn {totalSelected !== item.quantity ? `${item.quantity}, tổng cùng mẫu ${totalSelected}` : item.quantity})
                                                                 </small>
                                                             ) : (
                                                                 <small className="text-success d-block mt-1">
@@ -259,7 +270,7 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
                                                             className="btn btn-outline-secondary"
                                                             type="button"
                                                             onClick={() => updateQuantity(item.id, 1)}
-                                                            disabled={item.quantity >= stock}
+                                                            disabled={totalInCart >= stock}
                                                         >
                                                             +
                                                         </button>
@@ -357,7 +368,7 @@ export default function Cart({ onContinueShopping, onCheckout }: CartProps) {
                                 <button
                                     type="button"
                                     className="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm mb-2"
-                                    onClick={() => onCheckout(selectedItems)}
+                                    onClick={() => onCheckout(selectedItems, appliedCoupon)}
                                     disabled={selectedItems.length === 0 || hasStockError || isCheckingStock || stockCheckError}
                                 >
                                     Tiến Hành Thanh Toán

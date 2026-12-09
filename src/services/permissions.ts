@@ -14,6 +14,6 @@ export function hasPermission(role: string | null | undefined, permission: Permi
 
 export function getRoleLabel(role: string | null | undefined): string {
     if (role === 'content-manager') return 'Nhân viên nội dung';
-    if (role === 'viewer') return 'Người xem';
+    if (role === 'viewer') return 'Khách chỉ xem';
     return 'Khách hàng';
 }
