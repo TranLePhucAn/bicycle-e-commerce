@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { getRoleLabel } from '../../services/permissions';
+import { getRoleLabel, hasPermission } from '../../services/permissions';
 import { useToast } from '../../context/ToastContext';
 import { useCart } from '../../context/CartContext';
 import NotificationMenu from './NotificationMenu';
@@ -17,9 +18,22 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
     const { user, isLoggedIn, logout, openLoginModal } = useAuth();
     const { showToast } = useToast();
     const { totalCount } = useCart();
+    const canUseCart = !user || hasPermission(user.role, 'use-cart');
+    const canPlaceOrder = !user || hasPermission(user.role, 'place-order');
+    const canManageCatalog = Boolean(user && hasPermission(user.role, 'manage-catalog'));
+    const location = useLocation();
     const [searchTerm, setSearchTerm] = useState('');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (location.pathname === '/search') {
+            const q = new URLSearchParams(location.search).get('q') || '';
+            setSearchTerm(q);
+        } else {
+            setSearchTerm('');
+        }
+    }, [location.pathname, location.search]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -48,7 +62,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
         try {
             await logout();
             showToast('Đã đăng xuất thành công.', 'info');
-            if ((currentTab === 'history' || currentTab === 'wishlist' || currentTab === 'account') && onSelectTab) {
+            if ((currentTab === 'history' || currentTab === 'wishlist' || currentTab === 'account' || currentTab === 'manage') && onSelectTab) {
                 onSelectTab('home');
             }
         } catch (error) {
@@ -123,39 +137,43 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                         </div>
 
                         <div className="col-12 col-md-6 d-flex justify-content-center justify-content-md-end align-items-center gap-2 flex-wrap">
-                            <NotificationMenu />
-                            <button
-                                type="button"
-                                onClick={(e) => handleTabClick(e, 'history')}
-                                className={`btn rounded-3 d-flex align-items-center gap-2 px-2 px-xxl-3 py-2 text-nowrap ${
-                                    currentTab === 'history' ? 'btn-primary text-white' : 'btn-outline-secondary'
-                                }`}
-                                title="Xem lịch sử đơn hàng"
-                            >
-                                <i className="fa-solid fa-clock-rotate-left"></i>
-                                <span className="fw-semibold small">Lịch sử đơn</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    if (onOpenCartDrawer) onOpenCartDrawer();
-                                    else handleTabClick(e, 'cart');
-                                }}
-                                className={`btn rounded-3 d-flex align-items-center gap-2 px-2 px-xxl-3 py-2 text-nowrap ${
-                                    currentTab === 'cart' ? 'btn-primary text-white' : 'btn-outline-secondary'
-                                }`}
-                                title="Mở giỏ hàng"
-                            >
-                                <i className="fa-solid fa-bag-shopping"></i>
-                                <span className="fw-semibold small">Giỏ hàng</span>
-                                <span
-                                    className="badge fw-bold px-2 py-1 rounded-pill bg-danger text-white"
+                            {canPlaceOrder && <NotificationMenu />}
+                            {canPlaceOrder && (
+                                <button
+                                    type="button"
+                                    onClick={(e) => handleTabClick(e, 'history')}
+                                    className={`btn rounded-3 d-flex align-items-center gap-2 px-2 px-xxl-3 py-2 text-nowrap ${
+                                        currentTab === 'history' ? 'btn-primary text-white' : 'btn-outline-secondary'
+                                    }`}
+                                    title="Xem lịch sử đơn hàng"
                                 >
-                                    {totalCount}
-                                </span>
-                            </button>
+                                    <i className="fa-solid fa-clock-rotate-left"></i>
+                                    <span className="fw-semibold small">Lịch sử đơn</span>
+                                </button>
+                            )}
+
+                            {canUseCart && (
+                                <button
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        if (onOpenCartDrawer) onOpenCartDrawer();
+                                        else handleTabClick(e, 'cart');
+                                    }}
+                                    className={`btn rounded-3 d-flex align-items-center gap-2 px-2 px-xxl-3 py-2 text-nowrap ${
+                                        currentTab === 'cart' ? 'btn-primary text-white' : 'btn-outline-secondary'
+                                    }`}
+                                    title="Mở giỏ hàng"
+                                >
+                                    <i className="fa-solid fa-bag-shopping"></i>
+                                    <span className="fw-semibold small">Giỏ hàng</span>
+                                    <span
+                                        className="badge fw-bold px-2 py-1 rounded-pill bg-danger text-white"
+                                    >
+                                        {totalCount}
+                                    </span>
+                                </button>
+                            )}
 
                             {isLoggedIn ? (
                                 <div className="dropdown position-relative" ref={dropdownRef}>
@@ -184,36 +202,59 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                         className={`dropdown-menu dropdown-menu-end shadow border-0 mt-2 py-2 ${isDropdownOpen ? 'show' : ''}`}
                                         style={{ zIndex: 1055, right: 0, left: 'auto' }}
                                     >
-                                        <li>
-                                            <a
-                                                className={`dropdown-item py-2 d-flex align-items-center gap-2 ${currentTab === 'account' ? 'active bg-primary text-white' : ''}`}
-                                                href="#"
-                                                onClick={(e) => handleTabClick(e, 'account')}
-                                            >
-                                                <i className={`fa-solid fa-user ${currentTab === 'account' ? 'text-white' : 'text-primary'}`}></i>
-                                                <span>Hồ sơ & Sổ địa chỉ</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a
-                                                className={`dropdown-item py-2 d-flex align-items-center gap-2 ${currentTab === 'wishlist' ? 'active bg-primary text-white' : ''}`}
-                                                href="#"
-                                                onClick={(e) => handleTabClick(e, 'wishlist')}
-                                            >
-                                                <i className={`fa-solid fa-heart ${currentTab === 'wishlist' ? 'text-white' : 'text-danger'}`}></i>
-                                                <span>Sản phẩm yêu thích</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a
-                                                className={`dropdown-item py-2 d-flex align-items-center gap-2 ${currentTab === 'history' ? 'active bg-primary text-white' : ''}`}
-                                                href="#"
-                                                onClick={(e) => handleTabClick(e, 'history')}
-                                            >
-                                                <i className={`fa-solid fa-clock-rotate-left ${currentTab === 'history' ? 'text-white' : 'text-secondary'}`}></i>
-                                                <span>Lịch sử đơn hàng</span>
-                                            </a>
-                                        </li>
+                                        {canUseCart && (
+                                            <>
+                                                <li>
+                                                    <a
+                                                        className={`dropdown-item py-2 d-flex align-items-center gap-2 ${currentTab === 'account' ? 'active bg-primary text-white' : ''}`}
+                                                        href="#"
+                                                        onClick={(e) => handleTabClick(e, 'account')}
+                                                    >
+                                                        <i className={`fa-solid fa-user ${currentTab === 'account' ? 'text-white' : 'text-primary'}`}></i>
+                                                        <span>Hồ sơ & Sổ địa chỉ</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a
+                                                        className={`dropdown-item py-2 d-flex align-items-center gap-2 ${currentTab === 'wishlist' ? 'active bg-primary text-white' : ''}`}
+                                                        href="#"
+                                                        onClick={(e) => handleTabClick(e, 'wishlist')}
+                                                    >
+                                                        <i className={`fa-solid fa-heart ${currentTab === 'wishlist' ? 'text-white' : 'text-danger'}`}></i>
+                                                        <span>Sản phẩm yêu thích</span>
+                                                    </a>
+                                                </li>
+                                            </>
+                                        )}
+                                        {canPlaceOrder && (
+                                            <li>
+                                                <a
+                                                    className={`dropdown-item py-2 d-flex align-items-center gap-2 ${currentTab === 'history' ? 'active bg-primary text-white' : ''}`}
+                                                    href="#"
+                                                    onClick={(e) => handleTabClick(e, 'history')}
+                                                >
+                                                    <i className={`fa-solid fa-clock-rotate-left ${currentTab === 'history' ? 'text-white' : 'text-secondary'}`}></i>
+                                                    <span>Lịch sử đơn hàng</span>
+                                                </a>
+                                            </li>
+                                        )}
+                                        {canManageCatalog && (
+                                            <li>
+                                                <a
+                                                    className={`dropdown-item py-2 d-flex align-items-center gap-2 ${currentTab === 'manage' ? 'active bg-primary text-white' : ''}`}
+                                                    href="#"
+                                                    onClick={(e) => handleTabClick(e, 'manage')}
+                                                >
+                                                    <i className={`fa-solid fa-boxes-stacked ${currentTab === 'manage' ? 'text-white' : 'text-success'}`}></i>
+                                                    <span>Quản lý sản phẩm</span>
+                                                </a>
+                                            </li>
+                                        )}
+                                        {!canUseCart && (
+                                            <li className="px-3 py-2 text-muted small">
+                                                <i className="fa-regular fa-eye me-2"></i>Tài khoản chỉ xem
+                                            </li>
+                                        )}
                                         <li><hr className="dropdown-divider my-1" /></li>
                                         <li>
                                             <button

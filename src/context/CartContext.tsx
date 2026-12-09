@@ -69,6 +69,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const canUseCart = !user || hasPermission(user.role, 'use-cart');
 
     const refreshCart = useCallback(async () => {
+        if (!canUseCart) {
+            setCartItems([]);
+            setSelectedIds([]);
+            return;
+        }
         const savedItems = await getCartItems(getCartOwnerId(user?.id));
         const items = savedItems.map((item) => ({ ...item, image: getImageUrl(item.image) }));
         setCartItems(items);
@@ -78,12 +83,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
             const newIds = items.map((item) => item.id).filter((id) => !currentIds.includes(id));
             return [...keptIds, ...newIds];
         });
-    }, [user?.id]);
+    }, [canUseCart, user?.id]);
 
     // Merge guest cart into user account cart on login
     useEffect(() => {
         if (isAuthLoading) return;
-        if (!previousUserIdRef.current && user?.id) {
+        if (!previousUserIdRef.current && user?.id && canUseCart) {
             const mergeGuestCart = async () => {
                 const guestOwnerId = getCartOwnerId();
                 const guestItems = await getCartItems(guestOwnerId);
@@ -121,10 +126,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
             });
         }
         previousUserIdRef.current = user?.id || null;
-    }, [user?.id, isAuthLoading, refreshCart, showToast]);
+    }, [user?.id, canUseCart, isAuthLoading, refreshCart, showToast]);
 
     useEffect(() => {
         if (isAuthLoading) return;
+        if (!canUseCart) {
+            setCartItems([]);
+            setSelectedIds([]);
+            return;
+        }
         if (hasLoadedCart.current) {
             refreshCart().catch((error: Error) => {
                 showToast(error.message || 'Không thể tải giỏ hàng từ máy chủ.', 'danger');
@@ -157,16 +167,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
             return false;
         }
         if (!bike?.id || !Number.isInteger(quantity) || quantity < 1) return false;
+        const productId = String(bike.originalBikeId || bike.id);
+        const cartItemId = String(bike.id);
         try {
-            const result = await addCartItem(getCartOwnerId(user?.id), bike.originalBikeId || bike.id, quantity, {
+            const result = await addCartItem(getCartOwnerId(user?.id), productId, quantity, {
+                cartItemId,
                 selectedSize: bike.selectedSize,
                 selectedColor: bike.selectedColor,
             });
             const items = result.map((item) => ({ ...item, image: getImageUrl(item.image) }));
             setCartItems(items);
-            setSelectedIds((currentIds) => currentIds.includes(String(bike.id))
+            setSelectedIds((currentIds) => currentIds.includes(cartItemId)
                 ? currentIds
-                : [...currentIds, String(bike.id)]
+                : [...currentIds, cartItemId]
             );
             return true;
         } catch (error) {

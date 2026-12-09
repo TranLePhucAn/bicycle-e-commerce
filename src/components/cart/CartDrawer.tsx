@@ -72,6 +72,13 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
         return (targetId ? liveStock[targetId] : undefined) ?? lastKnownStock ?? 0;
     };
 
+    const getTotalQtyForProduct = (originalBikeId?: string, id?: string) => {
+        const targetId = originalBikeId || id;
+        return cartItems
+            .filter((item) => (item.originalBikeId || item.id) === targetId)
+            .reduce((sum, item) => sum + item.quantity, 0);
+    };
+
     if (!isOpen) return null;
 
     return (
@@ -127,7 +134,8 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
                         <div className="d-flex flex-column gap-3">
                             {cartItems.map((item) => {
                                 const stock = getStock(item.originalBikeId, item.id, item.stock);
-                                const isOverStock = item.quantity > stock;
+                                const totalProductQty = getTotalQtyForProduct(item.originalBikeId, item.id);
+                                const isOverStock = totalProductQty > stock;
 
                                 return (
                                     <div
@@ -200,7 +208,7 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
                                                         className="btn btn-outline-secondary px-2 py-0"
                                                         type="button"
                                                         onClick={() => updateQuantity(item.id, 1)}
-                                                        disabled={isCheckingStock || stockCheckError || item.quantity >= stock}
+                                                        disabled={isCheckingStock || stockCheckError || totalProductQty >= stock}
                                                     >
                                                         +
                                                     </button>
@@ -254,14 +262,17 @@ export default function CartDrawer({ isOpen, onClose, onViewCart, onCheckout }: 
                                 onClick={() => {
                                     onClose();
                                     onCheckout(cartItems.map((item) => ({
-                                        id: item.originalBikeId || item.id,
+                                        id: item.id,
+                                        originalBikeId: item.originalBikeId,
                                         name: item.name,
                                         price: item.price,
                                         quantity: item.quantity,
                                         image: item.image,
+                                        selectedSize: item.selectedSize,
+                                        selectedColor: item.selectedColor,
                                     })), appliedCoupon);
                                 }}
-                                disabled={isCheckingStock || stockCheckError || cartItems.some((item) => item.quantity > getStock(item.originalBikeId, item.id, item.stock))}
+                                disabled={isCheckingStock || stockCheckError || cartItems.some((item) => getTotalQtyForProduct(item.originalBikeId, item.id) > getStock(item.originalBikeId, item.id, item.stock))}
                             >
                                 <i className="fa-solid fa-credit-card me-2"></i>Tiến Hành Thanh Toán
                             </button>
