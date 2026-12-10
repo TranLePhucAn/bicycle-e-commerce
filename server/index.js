@@ -1,8 +1,8 @@
 import { createServer } from 'node:http';
 import { createHmac, randomBytes, randomInt, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
+import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const scrypt = promisify(scryptCallback);
@@ -10,6 +10,24 @@ const serverDirectory = dirname(fileURLToPath(import.meta.url));
 const storePath = join(serverDirectory, 'data', 'store.json');
 const bikesPath = join(serverDirectory, '..', 'src', 'data', 'bikes.json');
 const projectDirectory = join(serverDirectory, '..');
+const distDirectory = resolve(projectDirectory, 'dist');
+const MIME_TYPES = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.mjs': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon',
+    '.webp': 'image/webp',
+    '.woff': 'font/woff',
+    '.woff2': 'font/woff2',
+    '.txt': 'text/plain; charset=utf-8',
+};
 const sessions = new Map();
 const passwordResetRequests = new Map();
 const sessionCookie = 'bikeshop_session';
@@ -48,6 +66,20 @@ function getVnPayConfig() {
         throw new ApiError(503, 'Chưa cấu hình thông tin VNPay sandbox trên máy chủ.');
     }
     return config;
+}
+
+function getRequestFrontendOrigin(request) {
+    const candidate = request.headers.origin || request.headers.referer;
+    if (typeof candidate !== 'string') return null;
+    try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            return parsed.origin;
+        }
+    } catch {
+        return null;
+    }
+    return null;
 }
 
 function getVnPayHashData(parameters) {
@@ -287,10 +319,81 @@ function sessionCookieHeader(token, clear = false) {
     return `${sessionCookie}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${sessionDuration / 1000}${secure}`;
 }
 
+async function serveFrontend(request, response, requestPath) {
+    let decodedPath;
+    try {
+        decodedPath = decodeURIComponent(requestPath);
+    } catch {
+        response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        response.end('Đường dẫn không hợp lệ.');
+        return;
+    }
+
+    const relativePath = decodedPath.replace(/^\/+/, '');
+    const candidatePath = resolve(distDirectory, relativePath || 'index.html');
+    const isInsideDist = candidatePath === distDirectory || candidatePath.startsWith(`${distDirectory}${sep}`);
+    if (!isInsideDist) {
+        response.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        response.end('Forbidden');
+        return;
+    }
+
+    const sendFile = async (filePath, cacheControl) => {
+        const content = await readFile(filePath);
+        const contentType = MIME_TYPES[extname(filePath).toLowerCase()] || 'application/octet-stream';
+        response.writeHead(200, {
+            'Content-Type': contentType,
+            'Cache-Control': cacheControl,
+        });
+        if (request.method === 'HEAD') response.end();
+        else response.end(content);
+    };
+
+    try {
+        const info = await stat(candidatePath);
+        if (info.isFile()) {
+            const cacheControl = candidatePath.endsWith(`${sep}index.html`)
+                ? 'no-cache'
+                : 'public, max-age=31536000, immutable';
+            await sendFile(candidatePath, cacheControl);
+            return;
+        }
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+    }
+
+    if (decodedPath.startsWith('/assets/') || extname(decodedPath)) {
+        response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        response.end('Not Found');
+        return;
+    }
+
+    const fallbackIndex = join(distDirectory, 'index.html');
+    try {
+        await sendFile(fallbackIndex, 'no-cache');
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        response.writeHead(503, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        response.end(
+            '<!doctype html><html lang="vi"><meta charset="utf-8"><title>BikeShop</title>'
+            + '<body style="font-family:sans-serif;max-width:560px;margin:48px auto;padding:0 16px;">'
+            + '<h2>Chưa có bản build giao diện (<code>dist/</code>)</h2>'
+            + '<p>Nếu bạn đang chạy dev, hãy mở <a href="http://localhost:5173/">http://localhost:5173/</a>.</p>'
+            + '<p>Hoặc chạy <code>npm run build</code> rồi tải lại trang này.</p></body></html>'
+        );
+    }
+}
+
 async function handleRequest(request, response) {
     const url = new URL(request.url, 'http://localhost');
     const path = url.pathname;
     const method = request.method || 'GET';
+
+    if ((method === 'GET' || method === 'HEAD') && path !== '/api' && !path.startsWith('/api/')) {
+        await serveFrontend(request, response, path);
+        return;
+    }
+
     const user = getSessionUser(request);
 
     if (method === 'GET' && path === '/api/health') {
@@ -338,7 +441,14 @@ async function handleRequest(request, response) {
         const txnRef = `${Date.now()}${randomInt(10000, 99999)}`;
         const createdAt = new Date();
         const expiresAt = new Date(createdAt.getTime() + 15 * 60 * 1000);
-        const transaction = { txnRef, orderId, amount, status: 'pending', createdAt: createdAt.toISOString() };
+        const clientOrigin = getRequestFrontendOrigin(request);
+        const frontendUrl = clientOrigin ? `${clientOrigin}/` : config.frontendUrl;
+        const isLocalReturn = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(config.returnUrl);
+        const isLocalOrigin = Boolean(clientOrigin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(clientOrigin));
+        const effectiveReturnUrl = isLocalReturn && isLocalOrigin
+            ? `${clientOrigin}/api/payments/vnpay/return`
+            : config.returnUrl;
+        const transaction = { txnRef, orderId, amount, status: 'pending', frontendUrl, createdAt: createdAt.toISOString() };
         store.transactions.push(transaction);
         await saveStore();
 
@@ -352,7 +462,7 @@ async function handleRequest(request, response) {
             vnp_OrderInfo: `Thanh toan don hang ${orderId}`,
             vnp_OrderType: 'other',
             vnp_Locale: 'vn',
-            vnp_ReturnUrl: config.returnUrl,
+            vnp_ReturnUrl: effectiveReturnUrl,
             vnp_IpAddr: String(request.headers['x-forwarded-for'] || request.socket.remoteAddress || '127.0.0.1').split(',')[0].trim().replace(/^::ffff:/, ''),
             vnp_CreateDate: getVnPayDate(createdAt),
             vnp_ExpireDate: getVnPayDate(expiresAt),
@@ -367,7 +477,7 @@ async function handleRequest(request, response) {
         const parameters = Object.fromEntries(url.searchParams.entries());
         const result = await recordVnPayReturn(parameters);
         const config = result?.config || getVnPayConfig();
-        const returnUrl = new URL(config.frontendUrl);
+        const returnUrl = new URL(result?.transaction?.frontendUrl || config.frontendUrl);
         returnUrl.searchParams.set('payment_result', result ? 'vnpay' : 'error');
         if (result) returnUrl.searchParams.set('txnRef', result.transaction.txnRef);
         response.writeHead(302, { Location: returnUrl.toString(), 'Cache-Control': 'no-store' });
@@ -426,6 +536,60 @@ async function handleRequest(request, response) {
             if (bike.stock !== stock || bike.status !== status) {
                 bike.stock = stock;
                 bike.status = status;
+                changed = true;
+            }
+        }
+        if (changed) await saveStore();
+        send(response, 200, { ok: true, bikes: store.bikes });
+        return;
+    }
+
+    if (method === 'POST' && path === '/api/bikes/sync') {
+        const body = await readBody(request);
+        const bikes = Array.isArray(body.bikes) ? body.bikes : null;
+        if (!bikes) {
+            send(response, 400, { error: 'Danh sách sản phẩm đồng bộ không hợp lệ.' });
+            return;
+        }
+        let changed = false;
+        for (const entry of bikes) {
+            const id = typeof entry?.id === 'string' ? entry.id.trim() : '';
+            const name = typeof entry?.name === 'string' ? entry.name.trim() : '';
+            const price = entry?.price;
+            const stock = entry?.stock;
+            if (!id || !name || !Number.isSafeInteger(price) || price < 0 || !Number.isSafeInteger(stock) || stock < 0) {
+                continue;
+            }
+            const status = stock <= 0 ? 'Hết hàng' : stock <= 5 ? 'Sắp hết' : 'Còn hàng';
+            const existing = store.bikes.find((item) => item.id === id);
+            if (existing) {
+                if (
+                    existing.name !== name
+                    || existing.price !== price
+                    || existing.stock !== stock
+                    || existing.status !== status
+                    || (typeof entry.brand === 'string' && existing.brand !== entry.brand)
+                    || (typeof entry.category === 'string' && existing.category !== entry.category)
+                ) {
+                    existing.name = name;
+                    existing.price = price;
+                    existing.stock = stock;
+                    existing.status = status;
+                    if (typeof entry.brand === 'string') existing.brand = entry.brand;
+                    if (typeof entry.category === 'string') existing.category = entry.category;
+                    changed = true;
+                }
+            } else {
+                store.bikes.push({
+                    id,
+                    name,
+                    brand: typeof entry.brand === 'string' ? entry.brand : '',
+                    category: typeof entry.category === 'string' ? entry.category : '',
+                    image: typeof entry.image === 'string' ? entry.image : 'bike01.png',
+                    price,
+                    stock,
+                    status,
+                });
                 changed = true;
             }
         }
@@ -872,7 +1036,8 @@ const server = createServer((request, response) => {
 
 await loadEnvironment();
 await initializeStore();
-const port = Number(process.env.API_PORT) || 3001;
-server.listen(port, '127.0.0.1', () => {
-    console.log(`BikeShop API đang chạy tại http://127.0.0.1:${port}`);
+const port = Number(process.env.PORT) || Number(process.env.API_PORT) || 3001;
+const host = process.env.HOST || '0.0.0.0';
+server.listen(port, host, () => {
+    console.log(`BikeShop đang chạy tại http://127.0.0.1:${port}`);
 });

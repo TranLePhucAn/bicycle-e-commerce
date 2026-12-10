@@ -29,7 +29,90 @@ import { waitForVnpayPaymentStatus, VNPAY_PENDING_CHECKOUT_KEY } from './service
 const OrderHistory = lazy(() => import('./components/history/OrderHistory'));
 const CHECKOUT_DRAFT_KEY = 'bikeshop_checkout_draft';
 const LAST_ORDER_KEY = 'bikeshop_last_order';
-let paymentReturnTask: Promise<void> | null = null;
+
+type PaymentReturnOutcome =
+    | { kind: 'success'; order: OrderRecord }
+    | { kind: 'pending'; message: string; txnRef: string }
+    | { kind: 'error'; message: string; txnRef: string; allowRetry: boolean };
+
+const paymentReturnTasks = new Map<string, Promise<PaymentReturnOutcome>>();
+
+async function resolveVnPayReturn(result: string, txnRef: string): Promise<PaymentReturnOutcome> {
+    if (result !== 'vnpay') {
+        localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+        return {
+            kind: 'error',
+            message: 'Không thể xác minh phản hồi thanh toán từ VNPay. Đơn hàng chưa được tạo.',
+            txnRef,
+            allowRetry: false,
+        };
+    }
+
+    if (!txnRef) {
+        localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+        return {
+            kind: 'error',
+            message: 'Thiếu mã giao dịch VNPay. Đơn hàng chưa được tạo.',
+            txnRef: '',
+            allowRetry: false,
+        };
+    }
+
+    try {
+        const [status, pendingRaw] = await Promise.all([
+            waitForVnpayPaymentStatus(txnRef, 5),
+            Promise.resolve(localStorage.getItem(VNPAY_PENDING_CHECKOUT_KEY)),
+        ]);
+        const pending = pendingRaw ? JSON.parse(pendingRaw) : null;
+        if (status.status === 'pending') {
+            return {
+                kind: 'pending',
+                message: 'Đang chờ VNPay xác nhận giao dịch. Bạn có thể bấm "Kiểm tra lại" sau vài giây.',
+                txnRef,
+            };
+        }
+        if (status.status !== 'paid') {
+            localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+            return {
+                kind: 'error',
+                message: 'Giao dịch chưa thanh toán thành công. Giỏ hàng vẫn được giữ lại để bạn thử lại.',
+                txnRef,
+                allowRetry: false,
+            };
+        }
+        if (!pending || pending.txnRef !== txnRef || pending.orderId !== status.orderId || pending.amount !== status.amount) {
+            return {
+                kind: 'error',
+                message: 'Không khớp thông tin đơn hàng với giao dịch VNPay trên trình duyệt hiện tại.',
+                txnRef,
+                allowRetry: true,
+            };
+        }
+
+        const order = await createOrder({
+            items: pending.items as CheckoutItem[],
+            recipient: pending.recipient,
+            couponCode: pending.couponCode,
+            deliveryMethod: pending.deliveryMethod,
+            paymentMethod: 'vnpay',
+            orderId: pending.orderId,
+            expectedTotal: status.amount,
+            paymentTxnRef: txnRef,
+        });
+        localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+        if (order.userId) {
+            addNotification(order.userId, 'Thanh toán VNPay thành công', `Đơn ${order.id} đã được thanh toán.`, 'order', order.id);
+        }
+        return { kind: 'success', order };
+    } catch (error) {
+        return {
+            kind: 'error',
+            message: error instanceof Error ? error.message : 'Không thể xác nhận giao dịch VNPay.',
+            txnRef,
+            allowRetry: true,
+        };
+    }
+}
 
 const CATEGORY_SLUG_MAP: Record<string, string> = {
     mtb: 'Xe địa hình - MTB',
@@ -152,6 +235,7 @@ function MainLayout() {
     const [paymentReturnMessage, setPaymentReturnMessage] = useState('Đang xác nhận kết quả thanh toán...');
     const [paymentReturnPending, setPaymentReturnPending] = useState(false);
     const [paymentTxnRef, setPaymentTxnRef] = useState('');
+    const [paymentCheckNonce, setPaymentCheckNonce] = useState(0);
     const { addToCart, refreshCart } = useCart();
     const { user } = useAuth();
     const { showToast } = useToast();
@@ -198,7 +282,7 @@ function MainLayout() {
     }, [location.pathname]);
 
     useEffect(() => {
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams(location.search);
         const savedPayment = localStorage.getItem(VNPAY_PENDING_CHECKOUT_KEY);
         let savedTxnRef = '';
         if (savedPayment) {
@@ -208,72 +292,59 @@ function MainLayout() {
                 localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
             }
         }
-        const result = params.get('payment_result') || (savedTxnRef ? 'vnpay' : null);
+        const queryResult = params.get('payment_result');
+        const isPaymentRoute = location.pathname === '/payment-result';
+        const result = queryResult || (isPaymentRoute && savedTxnRef ? 'vnpay' : null);
         const txnRef = params.get('txnRef') || savedTxnRef;
-        if (!result) return;
 
-        navigate('/payment-result', { replace: true });
-        if (!paymentReturnTask) {
-            paymentReturnTask = (async () => {
-                if (result !== 'vnpay') {
-                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
-                    setPaymentReturnMessage('Không thể xác minh phản hồi thanh toán từ VNPay. Đơn hàng chưa được tạo.');
-                    return;
-                }
-
-                if (!txnRef) {
-                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
-                    setPaymentReturnMessage('Thiếu mã giao dịch VNPay. Đơn hàng chưa được tạo.');
-                    return;
-                }
-                setPaymentTxnRef(txnRef);
-
-                try {
-                    const [status, pendingRaw] = await Promise.all([
-                        waitForVnpayPaymentStatus(txnRef),
-                        Promise.resolve(localStorage.getItem(VNPAY_PENDING_CHECKOUT_KEY)),
-                    ]);
-                    const pending = pendingRaw ? JSON.parse(pendingRaw) : null;
-                    if (status.status === 'pending') {
-                        setPaymentReturnPending(true);
-                        setPaymentReturnMessage('Đang chờ IPN từ VNPay xác nhận. Nếu trang chưa cập nhật, bạn có thể kiểm tra lại sau.');
-                        return;
-                    }
-                    if (status.status !== 'paid') {
-                        localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
-                        setPaymentReturnMessage('Giao dịch chưa thanh toán thành công. Giỏ hàng vẫn được giữ lại để bạn thử lại.');
-                        return;
-                    }
-                    if (!pending || pending.txnRef !== txnRef || pending.orderId !== status.orderId || pending.amount !== status.amount) {
-                        throw new Error('Không khớp thông tin đơn hàng với giao dịch VNPay.');
-                    }
-
-                    const order = await createOrder({
-                        items: pending.items as CheckoutItem[],
-                        recipient: pending.recipient,
-                        couponCode: pending.couponCode,
-                        deliveryMethod: pending.deliveryMethod,
-                        paymentMethod: 'vnpay',
-                        orderId: pending.orderId,
-                        expectedTotal: status.amount,
-                        paymentTxnRef: txnRef,
-                    });
-                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
-                    if (order.userId) addNotification(order.userId, 'Thanh toán VNPay thành công', `Đơn ${order.id} đã được thanh toán.`, 'order', order.id);
-                    refreshCart().catch((error) => console.error('Không thể tải lại giỏ hàng:', error));
-                    updateCheckoutDraft([], '');
-                    saveLastOrder(order);
-                    setPaymentReturnMessage('Thanh toán thành công.');
-                    navigate('/order-success', { replace: true });
-                } catch (error) {
-                    setPaymentReturnPending(true);
-                    setPaymentReturnMessage(error instanceof Error ? error.message : 'Không thể xác nhận giao dịch VNPay.');
-                }
-            })().finally(() => {
-                paymentReturnTask = null;
-            });
+        if (!result) {
+            if (isPaymentRoute) {
+                setPaymentReturnPending(false);
+                setPaymentReturnMessage('Không tìm thấy thông tin giao dịch VNPay đang chờ xác nhận. Nếu bạn vừa đặt hàng thành công, hãy kiểm tra Lịch sử đơn.');
+            }
+            return;
         }
-    }, [navigate, refreshCart]);
+
+        if (!isPaymentRoute) {
+            const nextParams = new URLSearchParams();
+            nextParams.set('payment_result', result);
+            if (txnRef) nextParams.set('txnRef', txnRef);
+            navigate(`/payment-result?${nextParams.toString()}`, { replace: true });
+        }
+
+        let cancelled = false;
+        setPaymentReturnPending(false);
+        setPaymentReturnMessage('Đang xác nhận kết quả thanh toán...');
+        if (txnRef) setPaymentTxnRef(txnRef);
+
+        const taskKey = `${result}:${txnRef}`;
+        let task = paymentReturnTasks.get(taskKey);
+        if (!task) {
+            task = resolveVnPayReturn(result, txnRef);
+            paymentReturnTasks.set(taskKey, task);
+        }
+
+        task.then((outcome) => {
+            if (cancelled) return;
+            if (outcome.kind === 'success') {
+                refreshCart().catch((error) => console.error('Không thể tải lại giỏ hàng:', error));
+                updateCheckoutDraft([], '');
+                saveLastOrder(outcome.order);
+                setPaymentReturnPending(false);
+                setPaymentReturnMessage('Thanh toán thành công.');
+                navigate('/order-success', { replace: true });
+                return;
+            }
+            paymentReturnTasks.delete(taskKey);
+            setPaymentTxnRef(outcome.txnRef);
+            setPaymentReturnPending(outcome.kind === 'pending' || outcome.allowRetry);
+            setPaymentReturnMessage(outcome.message);
+        });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [location.pathname, location.search, paymentCheckNonce, navigate, refreshCart]);
 
     const handleSelectTab = (tabOrCategory: string | string[]) => {
         setIsCartDrawerOpen(false);
@@ -482,15 +553,28 @@ function MainLayout() {
                                 <div className="card border-0 shadow-sm mx-auto text-center p-4" style={{ maxWidth: 560 }}>
                                     <h3 className="fw-bold">Kết quả thanh toán</h3>
                                     <p className="mb-4" role="status">{paymentReturnMessage}</p>
-                                    <div className="d-flex justify-content-center gap-2">
+                                    <div className="d-flex flex-wrap justify-content-center gap-2">
                                         {paymentReturnPending && (
-                                            <button type="button" className="btn btn-warning" onClick={() => {
-                                                const retry = new URLSearchParams({ payment_result: 'vnpay', txnRef: paymentTxnRef });
-                                                window.location.assign(`/payment-result?${retry.toString()}`);
-                                            }}>Kiểm tra lại</button>
+                                            <>
+                                                <button type="button" className="btn btn-warning" onClick={() => {
+                                                    if (paymentTxnRef) paymentReturnTasks.delete(`vnpay:${paymentTxnRef}`);
+                                                    setPaymentCheckNonce((value) => value + 1);
+                                                }}>Kiểm tra lại</button>
+                                                <button type="button" className="btn btn-outline-danger" onClick={() => {
+                                                    localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                                                    setPaymentReturnPending(false);
+                                                    setPaymentReturnMessage('Đã hủy theo dõi giao dịch đang chờ. Giỏ hàng vẫn được giữ lại.');
+                                                }}>Hủy giao dịch chờ</button>
+                                            </>
                                         )}
-                                        <button type="button" className="btn btn-primary" onClick={() => navigate('/cart')}>Về giỏ hàng</button>
-                                        <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/')}>Trang chủ</button>
+                                        <button type="button" className="btn btn-primary" onClick={() => {
+                                            localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                                            navigate('/cart');
+                                        }}>Về giỏ hàng</button>
+                                        <button type="button" className="btn btn-outline-secondary" onClick={() => {
+                                            localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
+                                            navigate('/');
+                                        }}>Trang chủ</button>
                                     </div>
                                 </div>
                             </section>

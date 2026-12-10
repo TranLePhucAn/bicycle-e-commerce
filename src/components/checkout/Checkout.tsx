@@ -20,7 +20,7 @@ import {
     type RecipientDetails,
 } from '../../services/checkoutService';
 import { getProductsSnapshot } from '../../services/productService';
-import { createVnpayPayment, syncServerStock, VNPAY_PENDING_CHECKOUT_KEY } from '../../services/vnpayClient';
+import { createVnpayPayment, syncServerCatalog, VNPAY_PENDING_CHECKOUT_KEY } from '../../services/vnpayClient';
 
 interface CheckoutProps {
     items: CheckoutItem[];
@@ -158,10 +158,7 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
                     deliveryMethod,
                 };
                 try {
-                    await syncServerStock(
-                        getProductsSnapshot().map(({ id, stock }) => ({ id, stock })),
-                        false,
-                    );
+                    await syncServerCatalog(getProductsSnapshot(), false);
                     const payment = await createVnpayPayment({
                         orderId,
                         items: items.map(({ id, originalBikeId, quantity }) => ({ id: originalBikeId || id, quantity })),
@@ -186,6 +183,7 @@ export default function Checkout({ items, initialCoupon = '', onCancel, onOrderC
                 deliveryMethod,
                 paymentMethod,
             });
+            localStorage.removeItem(VNPAY_PENDING_CHECKOUT_KEY);
             onOrderCreated(order);
         } catch (caught) {
             setError(caught instanceof Error ? caught.message : 'Không thể tạo đơn hàng.');
