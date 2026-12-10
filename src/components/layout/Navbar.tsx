@@ -320,52 +320,52 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                     <i className="fa-solid fa-house me-1"></i> TRANG CHỦ
                                 </a>
                             </li>
-                            <li className="nav-item" style={isCategoryActive('Xe địa hình (MTB)') ? { backgroundColor: '#3b82f6' } : {}}>
+                            <li className="nav-item" style={isCategoryActive('Xe địa hình - MTB') ? { backgroundColor: '#3b82f6' } : {}}>
                                 <a
                                     className="nav-link px-3 py-3 text-white"
                                     href="#"
                                     onClick={(e) => {
                                         e.preventDefault();
-                                        if (onSelectTab) onSelectTab('Xe địa hình (MTB)');
+                                        if (onSelectTab) onSelectTab('Xe địa hình - MTB');
                                     }}
                                 >
-                                    XE ĐỊA HÌNH (MTB)
+                                    XE ĐỊA HÌNH - MTB
                                 </a>
                             </li>
-                            <li className="nav-item" style={isCategoryActive('Xe đạp đua') ? { backgroundColor: '#3b82f6' } : {}}>
+                            <li className="nav-item" style={isCategoryActive('Xe đạp đua - Road') ? { backgroundColor: '#3b82f6' } : {}}>
                                 <a
                                     className="nav-link px-3 py-3 text-white"
                                     href="#"
                                     onClick={(e) => {
                                         e.preventDefault();
-                                        if (onSelectTab) onSelectTab('Xe đạp đua');
+                                        if (onSelectTab) onSelectTab('Xe đạp đua - Road');
                                     }}
                                 >
-                                    XE ĐẠP ĐUA (ROAD)
+                                    XE ĐẠP ĐUA - ROAD
                                 </a>
                             </li>
-                            <li className="nav-item" style={isCategoryActive('Xe đường phố (Touring)') ? { backgroundColor: '#3b82f6' } : {}}>
+                            <li className="nav-item" style={isCategoryActive('Xe đường phố - Touring') ? { backgroundColor: '#3b82f6' } : {}}>
                                 <a
                                     className="nav-link px-3 py-3 text-white"
                                     href="#"
                                     onClick={(e) => {
                                         e.preventDefault();
-                                        if (onSelectTab) onSelectTab('Xe đường phố (Touring)');
+                                        if (onSelectTab) onSelectTab('Xe đường phố - Touring');
                                     }}
                                 >
-                                    XE ĐƯỜNG PHỐ (TOURING)
+                                    XE ĐƯỜNG PHỐ - TOURING
                                 </a>
                             </li>
-                            <li className="nav-item" style={(currentTab === 'home' && Array.isArray(selectedCategory) && selectedCategory.includes('Xe đạp điện')) ? { backgroundColor: '#3b82f6' } : {}}>
+                            <li className="nav-item" style={isCategoryActive('Xe đạp gấp - Folding') ? { backgroundColor: '#3b82f6' } : {}}>
                                 <a
                                     className="nav-link px-3 py-3 text-white"
                                     href="#"
                                     onClick={(e) => {
                                         e.preventDefault();
-                                        if (onSelectTab) onSelectTab(['Xe đạp điện', 'Xe đạp gấp']);
+                                        if (onSelectTab) onSelectTab('Xe đạp gấp - Folding');
                                     }}
                                 >
-                                    XE ĐIỆN & GẤP
+                                    XE ĐẠP GẤP - FOLDING
                                 </a>
                             </li>
                             <li className="nav-item" style={currentTab === 'about' ? { backgroundColor: '#3b82f6' } : {}}>
