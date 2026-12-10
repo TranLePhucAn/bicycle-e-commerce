@@ -65,7 +65,7 @@ function getStatusClass(status: OrderStatus): string {
 }
 
 function canCancelOrder(order: OrderRecord): boolean {
-    return getOrderStatus(order) === 'Chờ xác nhận' && order.paymentStatus !== 'paid';
+    return getOrderStatus(order) === 'Chờ xác nhận';
 }
 
 export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHistoryProps) {
@@ -154,8 +154,22 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
         try {
             const cancelled = cancelOrder(order.id, user.id);
             setOrders((current) => current.map((item) => item.id === cancelled.id ? cancelled : item));
-            addNotification(user.id, 'Đơn hàng đã hủy', `Đơn ${cancelled.id} đã được hủy và sản phẩm đã hoàn lại.`, 'order', cancelled.id);
-            showToast('Đã hủy đơn hàng và hoàn tồn kho.', 'success');
+            const refundedText = cancelled.paymentStatus === 'refunded'
+                ? ' và ghi nhận hoàn tiền VNPay (mô phỏng).'
+                : '.';
+            addNotification(
+                user.id,
+                'Đơn hàng đã hủy',
+                `Đơn ${cancelled.id} đã được hủy, sản phẩm đã hoàn lại kho${refundedText}`,
+                'order',
+                cancelled.id,
+            );
+            showToast(
+                cancelled.paymentStatus === 'refunded'
+                    ? 'Đã hủy đơn hàng, hoàn tồn kho và ghi nhận hoàn tiền VNPay (mô phỏng).'
+                    : 'Đã hủy đơn hàng và hoàn tồn kho.',
+                'success',
+            );
             setPendingCancelOrder(null);
         } catch (error) {
             showToast(error instanceof Error ? error.message : 'Không thể hủy đơn hàng.', 'danger');
@@ -371,6 +385,11 @@ export default function OrderHistory({ onContinueShopping, onViewCart }: OrderHi
                                 <p className="small text-muted mb-0">
                                     Các sản phẩm trong đơn sẽ được hoàn lại vào tồn kho.
                                 </p>
+                                {pendingCancelOrder.paymentStatus === 'paid' && (
+                                    <p className="small text-info fw-semibold mt-2 mb-0">
+                                        Đơn đã thanh toán VNPay sẽ được ghi nhận trạng thái hoàn tiền (mô phỏng).
+                                    </p>
+                                )}
                             </div>
                             <div className="modal-footer justify-content-center border-0 pt-0 pb-4 px-4 gap-2">
                                 <button
@@ -513,7 +532,11 @@ function OrderDetails({
                         <p className="mb-1">{order.recipient.email}</p>
                         <p className="text-break">{order.recipient.address}</p>
                         <p className="mb-1"><strong>Vận chuyển:</strong> {order.deliveryMethod === 'express' ? 'Nhanh' : 'Tiêu chuẩn'}</p>
-                        <p><strong>Thanh toán:</strong> {order.paymentMethod.toUpperCase()}</p>
+                        <p>
+                            <strong>Thanh toán:</strong> {order.paymentMethod.toUpperCase()}
+                            {order.paymentStatus === 'paid' && <span className="badge bg-success ms-2">Đã thanh toán</span>}
+                            {order.paymentStatus === 'refunded' && <span className="badge bg-info text-dark ms-2">Đã hoàn tiền (mô phỏng)</span>}
+                        </p>
 
                         <h5 className="fw-bold mt-4">Tiến trình đơn hàng</h5>
                         {status === 'Đã hủy' ? (

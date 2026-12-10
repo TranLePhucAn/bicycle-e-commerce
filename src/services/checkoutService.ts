@@ -54,7 +54,7 @@ export interface OrderRecord extends FakeRecord {
     paymentMethod: PaymentMethod;
     status: OrderStatus;
     demoStatus?: OrderStatus;
-    paymentStatus?: 'paid' | 'pending';
+    paymentStatus?: 'paid' | 'pending' | 'refunded';
     paymentTxnRef?: string;
 }
 
@@ -128,7 +128,6 @@ export function cancelOrder(orderId: string, userId: string): OrderRecord {
     const order = orders[orderIndex];
     const status = getOrderStatus(order);
     if (status !== 'Chờ xác nhận') throw new Error('Chỉ có thể hủy đơn hàng đang chờ xác nhận.');
-    if (order.paymentStatus === 'paid') throw new Error('Đơn đã thanh toán VNPay; cần xử lý hoàn tiền trước khi hủy.');
 
     const previousProducts = getProductsSnapshot();
     const products = previousProducts.map((product) => ({ ...product }));
@@ -151,7 +150,11 @@ export function cancelOrder(orderId: string, userId: string): OrderRecord {
         bike.stock = restored;
     }
 
-    const cancelledOrder: OrderRecord = { ...order, status: 'Đã hủy' };
+    const cancelledOrder: OrderRecord = {
+        ...order,
+        status: 'Đã hủy',
+        paymentStatus: order.paymentStatus === 'paid' ? 'refunded' : order.paymentStatus,
+    };
     const updatedOrders = orders.map((savedOrder, index) => index === orderIndex ? cancelledOrder : savedOrder);
     try {
         saveProductsSnapshot(products);
