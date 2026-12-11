@@ -123,6 +123,8 @@ export default function InvoiceModal({ order, customerName, onClose }: InvoiceMo
                                     </div>
                                     <div className="small text-secondary">
                                         Thanh toán: <strong className="text-dark">{paymentLabel}</strong>
+                                        {order.paymentStatus === 'paid' && <span className="text-success fw-semibold ms-1">(Đã thanh toán)</span>}
+                                        {order.paymentStatus === 'refunded' && <span className="text-info fw-semibold ms-1">(Đã hoàn tiền mô phỏng)</span>}
                                     </div>
                                     {order.couponCode && (
                                         <div className="small text-secondary">

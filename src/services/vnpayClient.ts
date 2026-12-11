@@ -70,3 +70,33 @@ export async function syncServerStock(
         }
     }
 }
+
+export async function syncServerCatalog(
+    bikes: Array<{ id: string; name: string; brand?: string; category?: string; image?: string; price: number; stock: number }>,
+    bestEffort = true,
+): Promise<void> {
+    try {
+        const response = await fetch('/api/bikes/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                bikes: bikes.map((item) => ({
+                    id: item.id,
+                    name: item.name,
+                    brand: item.brand,
+                    category: item.category,
+                    image: item.image,
+                    price: item.price,
+                    stock: item.stock,
+                })),
+            }),
+        });
+        if (!bestEffort) {
+            await readApiResponse(response);
+        }
+    } catch (error) {
+        if (!bestEffort) {
+            throw error instanceof Error ? error : new Error('Không thể đồng bộ sản phẩm với máy chủ thanh toán.');
+        }
+    }
+}

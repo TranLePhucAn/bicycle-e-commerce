@@ -3,9 +3,11 @@ import {
     addProduct,
     editProduct,
     getAllProducts,
+    getProductsSnapshot,
     removeProduct,
     type BikeProduct,
 } from '../../services/productService';
+import { syncServerCatalog } from '../../services/vnpayClient';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { hasPermission } from '../../services/permissions';
@@ -193,6 +195,7 @@ export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps
                 setProducts((prev) => [created, ...prev]);
                 showToast(`Đã thêm sản phẩm "${created.name}".`, 'success');
             }
+            void syncServerCatalog(getProductsSnapshot(), true);
             setShowModal(false);
         } catch (error) {
             showToast(error instanceof Error ? error.message : 'Không thể lưu sản phẩm.', 'danger');
@@ -206,6 +209,7 @@ export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps
         try {
             await removeProduct(deletingProduct.id);
             setProducts((prev) => prev.filter((item) => item.id !== deletingProduct.id));
+            void syncServerCatalog(getProductsSnapshot(), true);
             showToast(`Đã xóa "${deletingProduct.name}".`, 'info');
         } catch (error) {
             showToast(error instanceof Error ? error.message : 'Không thể xóa sản phẩm.', 'danger');
