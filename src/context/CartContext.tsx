@@ -1,30 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useToast } from './ToastContext';
 import { useAuth } from './AuthContext';
 import { hasPermission } from '../services/permissions';
+import { getCartItems, getCartOwnerId, mergeCart, mergeCartItems } from '../services/cartFakeService';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
-    addCartItem,
-    clearOwnerCart,
-    getCartItems,
-    getCartOwnerId,
-    mergeCart,
-    mergeCartItems,
-    removeCartItem,
-    setCartItemQuantity,
-} from '../services/cartFakeService';
+    addCartItemThunk,
+    clearCartState,
+    clearCartThunk,
+    fetchCartItems,
+    removeCartItemThunk,
+    toggleAllCartItems,
+    toggleCartItem,
+    updateCartItemQuantityThunk,
+    type CartItem,
+} from '../store/cartSlice';
 
-export interface CartItem {
-    id: string;
-    originalBikeId?: string;
-    name: string;
-    price: number;
-    quantity: number;
-    image: string;
-    category?: string;
-    stock?: number;
-    selectedSize?: string;
-    selectedColor?: string;
-}
+export type { CartItem };
 
 interface CartContextValue {
     cartItems: CartItem[];
@@ -42,26 +34,19 @@ interface CartContextValue {
     toggleAll: () => void;
 }
 
-const bikeImages = import.meta.glob('../assets/images/*.png', {
-    eager: true,
-    import: 'default',
-    query: '?url',
-});
-
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 const LEGACY_CART_KEY = 'bikeshop_cart';
 
-function getImageUrl(image: string | undefined) {
-    if (!image) return '';
-    if (/^(https?:|data:|blob:|\/assets\/)/i.test(image)) return image;
-
-    const fileName = image.split('/').pop();
-    return (bikeImages[`../assets/images/${fileName}`] as string | undefined) ?? image;
+function getErrorMessage(error: unknown, fallback: string): string {
+    if (typeof error === 'string' && error) return error;
+    if (error instanceof Error && error.message) return error.message;
+    return fallback;
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-    const [cartItems, setCartItems] = useState<CartItem[]>([]);
-    const [selectedIds, setSelectedIds] = useState<string[]>([]);
+    const dispatch = useAppDispatch();
+    const cartItems = useAppSelector((state) => state.cart.items);
+    const selectedIds = useAppSelector((state) => state.cart.selectedIds);
     const hasLoadedCart = useRef(false);
     const previousUserIdRef = useRef<string | null>(null);
     const { showToast } = useToast();
@@ -70,20 +55,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     const refreshCart = useCallback(async () => {
         if (!canUseCart) {
-            setCartItems([]);
-            setSelectedIds([]);
+            dispatch(clearCartState());
             return;
         }
-        const savedItems = await getCartItems(getCartOwnerId(user?.id));
-        const items = savedItems.map((item) => ({ ...item, image: getImageUrl(item.image) }));
-        setCartItems(items);
-        setSelectedIds((currentIds) => {
-            const existingIds = new Set(items.map((item) => item.id));
-            const keptIds = currentIds.filter((id) => existingIds.has(id));
-            const newIds = items.map((item) => item.id).filter((id) => !currentIds.includes(id));
-            return [...keptIds, ...newIds];
-        });
-    }, [canUseCart, user?.id]);
+        await dispatch(fetchCartItems(user?.id)).unwrap();
+    }, [canUseCart, dispatch, user?.id]);
 
     // Merge guest cart into user account cart on login
     useEffect(() => {
@@ -131,8 +107,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         if (isAuthLoading) return;
         if (!canUseCart) {
-            setCartItems([]);
-            setSelectedIds([]);
+            dispatch(clearCartState());
             return;
         }
         if (hasLoadedCart.current) {
@@ -159,7 +134,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         };
 
         loadCart().catch((error) => showToast(error instanceof Error ? error.message : 'Không thể tải giỏ hàng từ Fake API.', 'danger'));
-    }, [refreshCart, showToast, user?.id, isAuthLoading]);
+    }, [canUseCart, dispatch, refreshCart, showToast, user?.id, isAuthLoading]);
 
     const addToCart = async (bike: any, quantity = 1) => {
         if (!canUseCart) {
@@ -170,20 +145,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
         const productId = String(bike.originalBikeId || bike.id);
         const cartItemId = String(bike.id);
         try {
-            const result = await addCartItem(getCartOwnerId(user?.id), productId, quantity, {
+            await dispatch(addCartItemThunk({
+                userId: user?.id,
+                productId,
                 cartItemId,
+                quantity,
                 selectedSize: bike.selectedSize,
                 selectedColor: bike.selectedColor,
-            });
-            const items = result.map((item) => ({ ...item, image: getImageUrl(item.image) }));
-            setCartItems(items);
-            setSelectedIds((currentIds) => currentIds.includes(cartItemId)
-                ? currentIds
-                : [...currentIds, cartItemId]
-            );
+            })).unwrap();
             return true;
         } catch (error) {
-            showToast(error instanceof Error ? error.message : 'Không thể thêm sản phẩm vào giỏ.', 'danger');
+            showToast(getErrorMessage(error, 'Không thể thêm sản phẩm vào giỏ.'), 'danger');
             return false;
         }
     };
@@ -194,48 +166,36 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (!item) return;
         const quantity = Math.max(1, item.quantity + delta);
         try {
-            const result = await setCartItemQuantity(getCartOwnerId(user?.id), id, quantity);
-            const items = result.map((cartItem) => ({ ...cartItem, image: getImageUrl(cartItem.image) }));
-            setCartItems(items);
+            await dispatch(updateCartItemQuantityThunk({ userId: user?.id, id, quantity })).unwrap();
         } catch (error) {
-            showToast(error instanceof Error ? error.message : 'Không thể cập nhật số lượng.', 'danger');
+            showToast(getErrorMessage(error, 'Không thể cập nhật số lượng.'), 'danger');
         }
     };
 
     const removeFromCart = async (id: string) => {
         if (!canUseCart) return;
         try {
-            const result = await removeCartItem(getCartOwnerId(user?.id), id);
-            const items = result.map((item) => ({ ...item, image: getImageUrl(item.image) }));
-            setCartItems(items);
-            setSelectedIds((currentIds) => currentIds.filter((itemId) => itemId !== id));
+            await dispatch(removeCartItemThunk({ userId: user?.id, id })).unwrap();
         } catch (error) {
-            showToast(error instanceof Error ? error.message : 'Không thể xóa sản phẩm.', 'danger');
+            showToast(getErrorMessage(error, 'Không thể xóa sản phẩm.'), 'danger');
         }
     };
 
     const clearCart = async () => {
         if (!canUseCart) return;
         try {
-            await clearOwnerCart(getCartOwnerId(user?.id));
+            await dispatch(clearCartThunk(user?.id)).unwrap();
         } catch (error) {
-            showToast(error instanceof Error ? error.message : 'Không thể xóa giỏ hàng.', 'danger');
-            return;
+            showToast(getErrorMessage(error, 'Không thể xóa giỏ hàng.'), 'danger');
         }
-        setCartItems([]);
-        setSelectedIds([]);
     };
 
     const toggleItem = (id: string) => {
-        setSelectedIds((currentIds) => currentIds.includes(id)
-            ? currentIds.filter((itemId) => itemId !== id)
-            : [...currentIds, id]
-        );
+        dispatch(toggleCartItem(id));
     };
 
     const toggleAll = () => {
-        const allSelected = cartItems.length > 0 && cartItems.every((item) => selectedIds.includes(item.id));
-        setSelectedIds(allSelected ? [] : cartItems.map((item) => item.id));
+        dispatch(toggleAllCartItems());
     };
 
     const totals = useMemo(() => {

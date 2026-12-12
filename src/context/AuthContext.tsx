@@ -1,29 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
-    authenticateUser,
-    createUser,
-    findUserById,
-    importLegacyUsers,
-    readCurrentUser,
-    saveCurrentUser,
-    updateStoredUser,
-} from '../services/authFakeService';
+    changeUserPassword,
+    closeLoginModal as closeLoginModalAction,
+    initializeAuthSession,
+    loginUser,
+    logoutUser,
+    openLoginModal as openLoginModalAction,
+    quickLoginUser,
+    registerUser,
+    setAuthModalMode as setAuthModalModeAction,
+    updateUserProfile,
+    type AuthModalMode,
+    type AuthResult,
+    type User,
+} from '../store/authSlice';
 
-export interface User {
-    id: string;
-    name: string;
-    email: string;
-    phone?: string;
-    role: string;
-    createdAt?: string;
-}
-
-export type AuthModalMode = 'login' | 'register';
-
-export interface AuthResult {
-    success: boolean;
-    message: string;
-}
+export type { AuthModalMode, AuthResult, User };
 
 interface AuthContextValue {
     user: User | null;
@@ -44,121 +37,77 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-    const [user, setUser] = useState<User | null>(null);
-    const [isAuthLoading, setIsAuthLoading] = useState(true);
-    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-    const [authModalMode, setAuthModalMode] = useState<AuthModalMode>('login');
-    const hasLoadedSession = useRef(false);
+function getErrorMessage(error: unknown, fallback: string): string {
+    if (typeof error === 'string' && error) return error;
+    if (error instanceof Error && error.message) return error.message;
+    return fallback;
+}
 
-    const loadCurrentUser = useCallback(async () => {
-        try {
-            await importLegacyUsers();
-            const savedUser = readCurrentUser();
-            if (!savedUser) return;
-            const account = await findUserById(savedUser.id);
-            if (!account) {
-                saveCurrentUser(null);
-                return;
-            }
-            const currentUser = { ...savedUser, name: account.name, email: account.email, phone: account.phone, role: account.role };
-            setUser(currentUser);
-            saveCurrentUser(currentUser);
-        } catch (error) {
-            console.error('Không thể kiểm tra phiên đăng nhập:', error);
-            saveCurrentUser(null);
-        } finally {
-            setIsAuthLoading(false);
-        }
-    }, []);
+export function AuthProvider({ children }: { children: ReactNode }) {
+    const dispatch = useAppDispatch();
+    const { user, isAuthLoading, isLoginModalOpen, authModalMode } = useAppSelector((state) => state.auth);
+    const hasLoadedSession = useRef(false);
 
     useEffect(() => {
         if (hasLoadedSession.current) return;
         hasLoadedSession.current = true;
-        loadCurrentUser();
-    }, [loadCurrentUser]);
+        void dispatch(initializeAuthSession());
+    }, [dispatch]);
 
     const login = async (email: string, password: string): Promise<AuthResult> => {
         try {
-            const signedIn = await authenticateUser(email, password);
-            setUser(signedIn);
-            saveCurrentUser(signedIn);
-            setIsLoginModalOpen(false);
+            const signedIn = await dispatch(loginUser({ email, password })).unwrap();
             return { success: true, message: `Chào mừng trở lại, ${signedIn.name}!` };
         } catch (error) {
-            return {
-                success: false,
-                message: error instanceof Error ? error.message : 'Không thể đăng nhập.',
-            };
+            return { success: false, message: getErrorMessage(error, 'Không thể đăng nhập.') };
         }
     };
 
     const register = async (userData: { name: string; email: string; password: string }): Promise<AuthResult> => {
         try {
-            const created = await createUser(userData);
-            setUser(created);
-            saveCurrentUser(created);
-            setIsLoginModalOpen(false);
+            const created = await dispatch(registerUser(userData)).unwrap();
             return { success: true, message: `Chúc mừng ${created.name}! Bạn đã đăng ký thành công.` };
         } catch (error) {
-            return {
-                success: false,
-                message: error instanceof Error ? error.message : 'Không thể đăng ký tài khoản.',
-            };
+            return { success: false, message: getErrorMessage(error, 'Không thể đăng ký tài khoản.') };
         }
     };
 
     const quickLogin = async (): Promise<AuthResult> => {
         try {
-            const demoUser = await authenticateUser('an.tran@example.com', 'password123');
-            setUser(demoUser);
-            saveCurrentUser(demoUser);
-            setIsLoginModalOpen(false);
+            const demoUser = await dispatch(quickLoginUser()).unwrap();
             return { success: true, message: `Chào mừng trở lại, ${demoUser.name}!` };
         } catch (error) {
-            return {
-                success: false,
-                message: error instanceof Error ? error.message : 'Không thể đăng nhập tài khoản demo.',
-            };
+            return { success: false, message: getErrorMessage(error, 'Không thể đăng nhập tài khoản demo.') };
         }
     };
 
     const updateProfile = async (data: { name: string; phone?: string }): Promise<AuthResult> => {
         try {
             if (!user) throw new Error('Vui lòng đăng nhập lại.');
-            const updated = await updateStoredUser(user.id, data);
-            setUser(updated);
-            saveCurrentUser(updated);
+            await dispatch(updateUserProfile({ userId: user.id, data })).unwrap();
             return { success: true, message: 'Cập nhật hồ sơ thành công!' };
         } catch (error) {
-            return { success: false, message: error instanceof Error ? error.message : 'Không thể cập nhật hồ sơ.' };
+            return { success: false, message: getErrorMessage(error, 'Không thể cập nhật hồ sơ.') };
         }
     };
 
     const changePassword = async (oldPassword: string, newPassword: string): Promise<AuthResult> => {
         try {
             if (!user) throw new Error('Vui lòng đăng nhập lại.');
-            const account = await findUserById(user.id);
-            if (!account) throw new Error('Không tìm thấy tài khoản.');
-            if (account.password !== oldPassword) throw new Error('Mật khẩu hiện tại không đúng.');
-            await updateStoredUser(user.id, { password: newPassword });
+            await dispatch(changeUserPassword({ userId: user.id, oldPassword, newPassword })).unwrap();
             return { success: true, message: 'Đổi mật khẩu thành công!' };
         } catch (error) {
-            return { success: false, message: error instanceof Error ? error.message : 'Không thể đổi mật khẩu.' };
+            return { success: false, message: getErrorMessage(error, 'Không thể đổi mật khẩu.') };
         }
     };
 
     const logout = async () => {
-        setUser(null);
-        saveCurrentUser(null);
+        dispatch(logoutUser());
     };
 
-    const openLoginModal = (mode?: AuthModalMode) => {
-        setAuthModalMode(mode === 'register' ? 'register' : 'login');
-        setIsLoginModalOpen(true);
-    };
-
-    const closeLoginModal = () => setIsLoginModalOpen(false);
+    const openLoginModal = (mode?: AuthModalMode) => dispatch(openLoginModalAction(mode));
+    const closeLoginModal = () => dispatch(closeLoginModalAction());
+    const setAuthModalMode = (mode: AuthModalMode) => dispatch(setAuthModalModeAction(mode));
 
     return (
         <AuthContext.Provider value={{
