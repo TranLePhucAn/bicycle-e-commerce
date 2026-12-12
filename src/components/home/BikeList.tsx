@@ -383,7 +383,7 @@ export default function BikeList({ selectedCategory = 'Tất cả', searchKeywor
 
     if (isHomePage) {
         return (
-            <section className="container py-4">
+            <section id="products" className="container py-4" style={{ scrollMarginTop: '72px' }}>
                 <div className="d-flex justify-content-between align-items-center mb-4">
                     <h3 className="fw-bold text-dark m-0 border-start border-4 border-dark ps-3">
                         {getTitle()}

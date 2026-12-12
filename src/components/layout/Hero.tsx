@@ -1,6 +1,13 @@
+import type { MouseEvent } from 'react';
+import { Link } from 'react-router-dom';
 import '../../styles/layout.css';
 
 export default function Hero() {
+    const handleExploreClick = (e: MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+    };
+
     return (
         <section className="hero-section">
             <div className="hero-container">
@@ -14,12 +21,12 @@ export default function Hero() {
                         Thiết kế tối ưu, độ bền vượt trội mang lại trải nghiệm tuyệt vời cho mọi hành trình của bạn.
                     </p>
                     <div className="hero-actions">
-                        <a href="#products" className="btn-primary">
+                        <a href="#products" onClick={handleExploreClick} className="btn-primary">
                             Khám Phá Ngay
                         </a>
-                        <a href="#about" className="btn-outline">
+                        <Link to="/about" className="btn-outline">
                             Tìm Hiểu Thêm
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
