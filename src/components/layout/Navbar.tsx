@@ -4,6 +4,8 @@ import { useAuth } from '../../context/AuthContext';
 import { getRoleLabel, hasPermission } from '../../services/permissions';
 import { useToast } from '../../context/ToastContext';
 import { useCart } from '../../context/CartContext';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { toggleTheme } from '../../store/themeSlice';
 import NotificationMenu from './NotificationMenu';
 
 interface NavbarProps {
@@ -15,6 +17,8 @@ interface NavbarProps {
 }
 
 export default function Navbar({currentTab = 'home', selectedCategory = 'Tất cả', onSelectTab, onSearch, onOpenCartDrawer,}: NavbarProps) {
+    const dispatch = useAppDispatch();
+    const themeMode = useAppSelector((state) => state.theme.mode);
     const { user, isLoggedIn, logout, openLoginModal } = useAuth();
     const { showToast } = useToast();
     const { totalCount } = useCart();
@@ -107,7 +111,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                         🚲
                                     </span>
                                     <div className="lh-1 text-start">
-                                        <div className="fw-bold fs-4 tracking-wider" style={{ color: '#1e293b' }}>
+                                        <div className="fw-bold fs-4 tracking-wider bikeshop-brand-title">
                                             BIKESHOP
                                         </div>
                                         <small className="text-muted text-nowrap" style={{ fontSize: '10px' }}>
@@ -120,7 +124,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
 
                         <div className="flex-grow-1" style={{ minWidth: '220px' }}>
                             <form className="d-flex" onSubmit={handleSearchSubmit}>
-                                <div className="input-group rounded-3 overflow-hidden" style={{ border: '1px solid #1e293b' }}>
+                                <div className="input-group rounded-3 overflow-hidden bikeshop-search-group">
                                     <input
                                         type="text"
                                         className="form-control border-0 shadow-none px-3"
@@ -290,6 +294,17 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                     </button>
                                 </div>
                             )}
+                            <button
+                                type="button"
+                                onClick={() => dispatch(toggleTheme())}
+                                className="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0 theme-toggle-btn"
+                                style={{ width: '38px', height: '38px' }}
+                                title={themeMode === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                                aria-label={themeMode === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                                aria-pressed={themeMode === 'dark'}
+                            >
+                                <i className={`fa-solid ${themeMode === 'dark' ? 'fa-sun text-warning' : 'fa-moon'}`}></i>
+                            </button>
                         </div>
                     </div>
                 </div>
