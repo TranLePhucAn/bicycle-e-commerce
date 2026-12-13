@@ -4,6 +4,8 @@ import { useAuth } from '../../context/AuthContext';
 import { getRoleLabel, hasPermission } from '../../services/permissions';
 import { useToast } from '../../context/ToastContext';
 import { useCart } from '../../context/CartContext';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { toggleTheme } from '../../store/themeSlice';
 import NotificationMenu from './NotificationMenu';
 
 interface NavbarProps {
@@ -15,6 +17,8 @@ interface NavbarProps {
 }
 
 export default function Navbar({currentTab = 'home', selectedCategory = 'Tất cả', onSelectTab, onSearch, onOpenCartDrawer,}: NavbarProps) {
+    const dispatch = useAppDispatch();
+    const themeMode = useAppSelector((state) => state.theme.mode);
     const { user, isLoggedIn, logout, openLoginModal } = useAuth();
     const { showToast } = useToast();
     const { totalCount } = useCart();
@@ -107,7 +111,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                         🚲
                                     </span>
                                     <div className="lh-1 text-start">
-                                        <div className="fw-bold fs-4 tracking-wider" style={{ color: '#1e293b' }}>
+                                        <div className="fw-bold fs-4 tracking-wider bikeshop-brand-title">
                                             BIKESHOP
                                         </div>
                                         <small className="text-muted text-nowrap" style={{ fontSize: '10px' }}>
@@ -120,7 +124,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
 
                         <div className="flex-grow-1" style={{ minWidth: '220px' }}>
                             <form className="d-flex" onSubmit={handleSearchSubmit}>
-                                <div className="input-group rounded-3 overflow-hidden" style={{ border: '1px solid #1e293b' }}>
+                                <div className="input-group rounded-3 overflow-hidden bikeshop-search-group">
                                     <input
                                         type="text"
                                         className="form-control border-0 shadow-none px-3"
@@ -310,7 +314,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                     </button>
 
                     <div className="collapse navbar-collapse" id="mainMenu">
-                        <ul className="navbar-nav w-100 justify-content-center text-uppercase fw-bold" style={{ fontSize: '14px' }}>
+                        <ul className="navbar-nav w-100 justify-content-center align-items-lg-center text-uppercase fw-bold" style={{ fontSize: '14px' }}>
                             <li className="nav-item" style={(currentTab === 'home' && selectedCategory === 'Tất cả') ? { backgroundColor: '#3b82f6' } : {}}>
                                 <a
                                     className={`nav-link px-3 py-3 text-white ${(currentTab === 'home' && selectedCategory === 'Tất cả') ? 'active' : ''}`}
@@ -386,6 +390,19 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                 >
                                     BẢO HÀNH (404)
                                 </a>
+                            </li>
+                            <li className="nav-item d-flex align-items-center px-3 py-2 py-lg-0">
+                                <button
+                                    type="button"
+                                    onClick={() => dispatch(toggleTheme())}
+                                    className="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0 theme-toggle-btn"
+                                    style={{ width: '34px', height: '34px', borderColor: 'rgba(255, 255, 255, 0.35)' }}
+                                    title={themeMode === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                                    aria-label={themeMode === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                                    aria-pressed={themeMode === 'dark'}
+                                >
+                                    <i className={`fa-solid ${themeMode === 'dark' ? 'fa-sun text-warning' : 'fa-moon text-white'}`}></i>
+                                </button>
                             </li>
                         </ul>
                     </div>
