@@ -394,25 +394,6 @@ export default function LoginModal() {
                                     Đăng Nhập
                                 </button>
 
-                                <div className="rounded-3 border bg-light p-2 px-3 mb-3 small text-secondary">
-                                    <div className="fw-semibold text-dark mb-1">
-                                        <i className="fa-solid fa-circle-info text-primary me-1"></i>
-                                        Tài khoản dùng thử (mật khẩu: <code>password123</code>)
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-2">
-                                        <span>Khách hàng:</span>
-                                        <code>an.tran@example.com</code>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-2">
-                                        <span>Nhân viên nội dung:</span>
-                                        <code>content@bikeshop.vn</code>
-                                    </div>
-                                    <div className="d-flex justify-content-between gap-2">
-                                        <span>Khách chỉ xem:</span>
-                                        <code>viewer@bikeshop.vn</code>
-                                    </div>
-                                </div>
-
                                 <div className="text-center pt-2 border-top">
                                     <small className="text-muted">
                                         Chưa có tài khoản BikeShop?{' '}
