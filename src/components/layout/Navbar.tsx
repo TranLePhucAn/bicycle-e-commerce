@@ -100,7 +100,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                         <div className="text-center text-md-start flex-shrink-0">
                             <a
                                 href="#"
-                                onClick={(e) => handleTabClick(e, 'home')}
+                                onClick={(e) => handleTabClick(e, canManageCatalog ? 'manage' : 'home')}
                                 className="text-decoration-none d-inline-block"
                             >
                                 <div className="d-flex align-items-center">
@@ -115,32 +115,47 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                             BIKESHOP
                                         </div>
                                         <small className="text-muted text-nowrap" style={{ fontSize: '10px' }}>
-                                            PHÂN PHỐI XE ĐẠP CHÍNH HÃNG
+                                            {canManageCatalog ? 'QUẢN TRỊ NỘI DUNG & SẢN PHẨM' : 'PHÂN PHỐI XE ĐẠP CHÍNH HÃNG'}
                                         </small>
                                     </div>
                                 </div>
                             </a>
                         </div>
 
-                        <div className="flex-grow-1" style={{ minWidth: '220px' }}>
-                            <form className="d-flex" onSubmit={handleSearchSubmit}>
-                                <div className="input-group rounded-3 overflow-hidden bikeshop-search-group">
-                                    <input
-                                        type="text"
-                                        className="form-control border-0 shadow-none px-3"
-                                        placeholder="Tìm kiếm dòng xe, thương hiệu..."
-                                        aria-label="Search"
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
-                                    />
-                                    <button className="btn text-white px-3" type="submit" style={{ backgroundColor: '#1e293b' }}>
-                                        <i className="fa-solid fa-magnifying-glass"></i>
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                        {!canManageCatalog && (
+                            <div className="flex-grow-1" style={{ minWidth: '220px' }}>
+                                <form className="d-flex" onSubmit={handleSearchSubmit}>
+                                    <div className="input-group rounded-3 overflow-hidden bikeshop-search-group">
+                                        <input
+                                            type="text"
+                                            className="form-control border-0 shadow-none px-3"
+                                            placeholder="Tìm kiếm dòng xe, thương hiệu..."
+                                            aria-label="Search"
+                                            value={searchTerm}
+                                            onChange={(e) => setSearchTerm(e.target.value)}
+                                        />
+                                        <button className="btn text-white px-3" type="submit" style={{ backgroundColor: '#1e293b' }}>
+                                            <i className="fa-solid fa-magnifying-glass"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        )}
 
                         <div className="col-12 col-md-6 d-flex justify-content-center justify-content-md-end align-items-center gap-2 flex-wrap">
+                            {canManageCatalog && (
+                                <button
+                                    type="button"
+                                    onClick={(e) => handleTabClick(e, 'manage')}
+                                    className={`btn rounded-3 d-flex align-items-center gap-2 px-2 px-xxl-3 py-2 text-nowrap ${
+                                        currentTab === 'manage' ? 'btn-success text-white' : 'btn-outline-success'
+                                    }`}
+                                    title="Mở trang quản lý sản phẩm"
+                                >
+                                    <i className="fa-solid fa-boxes-stacked"></i>
+                                    <span className="fw-semibold small">Quản lý SP</span>
+                                </button>
+                            )}
                             {canPlaceOrder && <NotificationMenu />}
                             {canPlaceOrder && (
                                 <button
@@ -254,7 +269,7 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                                 </a>
                                             </li>
                                         )}
-                                        {!canUseCart && (
+                                        {!canUseCart && !canManageCatalog && (
                                             <li className="px-3 py-2 text-muted small">
                                                 <i className="fa-regular fa-eye me-2"></i>Tài khoản chỉ xem
                                             </li>
@@ -294,12 +309,26 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                                     </button>
                                 </div>
                             )}
+                            {canManageCatalog && (
+                                <button
+                                    type="button"
+                                    onClick={() => dispatch(toggleTheme())}
+                                    className="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0 theme-toggle-btn"
+                                    style={{ width: '38px', height: '38px' }}
+                                    title={themeMode === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                                    aria-label={themeMode === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                                    aria-pressed={themeMode === 'dark'}
+                                >
+                                    <i className={`fa-solid ${themeMode === 'dark' ? 'fa-sun text-warning' : 'fa-moon'}`}></i>
+                                </button>
+                            )}
                         </div>
                     </div>
                 </div>
             </header>
 
-            <nav className="navbar navbar-expand-lg sticky-top navbar-dark p-0 m-0 border-0" style={{ backgroundColor: '#1e293b' }}>
+            {!canManageCatalog && (
+                <nav className="navbar navbar-expand-lg sticky-top navbar-dark p-0 m-0 border-0" style={{ backgroundColor: '#1e293b' }}>
                 <div className="container">
                     <button
                         className="navbar-toggler my-2 ms-auto"
@@ -407,7 +436,8 @@ export default function Navbar({currentTab = 'home', selectedCategory = 'Tất c
                         </ul>
                     </div>
                 </div>
-            </nav>
+                </nav>
+            )}
         </>
     );
 }

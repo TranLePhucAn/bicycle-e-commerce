@@ -22,7 +22,7 @@ interface AuthContextValue {
     user: User | null;
     isLoggedIn: boolean;
     isAuthLoading: boolean;
-    login: (email: string, password: string) => Promise<AuthResult>;
+    login: (email: string, password: string, remember?: boolean) => Promise<AuthResult>;
     quickLogin: () => Promise<AuthResult>;
     register: (userData: { name: string; email: string; password: string }) => Promise<AuthResult>;
     logout: () => Promise<void>;
@@ -54,10 +54,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         void dispatch(initializeAuthSession());
     }, [dispatch]);
 
-    const login = async (email: string, password: string): Promise<AuthResult> => {
+    const login = async (email: string, password: string, remember = true): Promise<AuthResult> => {
         try {
-            const signedIn = await dispatch(loginUser({ email, password })).unwrap();
-            return { success: true, message: `Chào mừng trở lại, ${signedIn.name}!` };
+            const signedIn = await dispatch(loginUser({ email, password, remember })).unwrap();
+            return { success: true, message: `Chào mừng trở lại, ${signedIn.name}!`, role: signedIn.role };
         } catch (error) {
             return { success: false, message: getErrorMessage(error, 'Không thể đăng nhập.') };
         }

@@ -13,6 +13,7 @@ export interface StoredUser extends FakeRecord {
 export type PublicUser = Omit<StoredUser, 'password'>;
 
 const CURRENT_USER_KEY = 'current_user';
+const REMEMBER_LOGIN_KEY = 'bikeshop_remember_login';
 const RESET_CODE_KEY = 'bikeshop_password_reset';
 const initialUsers: StoredUser[] = [
     { id: 'usr-default-01', name: 'Trần Lê Phúc An', email: 'an.tran@example.com', password: 'password123', role: 'customer', createdAt: '2026-01-01T00:00:00.000Z' },
@@ -70,7 +71,7 @@ export async function updateStoredUser(id: string, changes: Partial<StoredUser>)
 
 export function readCurrentUser(): PublicUser | null {
     try {
-        const raw = localStorage.getItem(CURRENT_USER_KEY);
+        const raw = localStorage.getItem(CURRENT_USER_KEY) || sessionStorage.getItem(CURRENT_USER_KEY);
         if (!raw) return null;
         const user = JSON.parse(raw) as Partial<StoredUser> | null;
         if (!user || typeof user !== 'object' || !user.id || !user.email) return null;
@@ -81,12 +82,49 @@ export function readCurrentUser(): PublicUser | null {
     }
 }
 
-export function saveCurrentUser(user: PublicUser | null): void {
+export function saveCurrentUser(user: PublicUser | null, remember = true): void {
     try {
-        if (user) localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
-        else localStorage.removeItem(CURRENT_USER_KEY);
+        if (!user) {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            sessionStorage.removeItem(CURRENT_USER_KEY);
+            return;
+        }
+        const serialized = JSON.stringify(user);
+        if (remember) {
+            localStorage.setItem(CURRENT_USER_KEY, serialized);
+            sessionStorage.removeItem(CURRENT_USER_KEY);
+        } else {
+            sessionStorage.setItem(CURRENT_USER_KEY, serialized);
+            localStorage.removeItem(CURRENT_USER_KEY);
+        }
     } catch (error) {
         console.warn('Không thể lưu phiên tài khoản hiện tại:', error);
+    }
+}
+
+export function readRememberedLogin(): { email: string; remember: boolean } {
+    try {
+        const raw = localStorage.getItem(REMEMBER_LOGIN_KEY);
+        if (!raw) return { email: '', remember: true };
+        const parsed = JSON.parse(raw) as { email?: unknown; remember?: unknown } | null;
+        return {
+            email: typeof parsed?.email === 'string' ? parsed.email : '',
+            remember: parsed?.remember !== false,
+        };
+    } catch {
+        return { email: '', remember: true };
+    }
+}
+
+export function saveRememberedLogin(email: string, remember: boolean): void {
+    try {
+        if (remember && email.trim()) {
+            localStorage.setItem(REMEMBER_LOGIN_KEY, JSON.stringify({ email: email.trim(), remember: true }));
+        } else {
+            localStorage.setItem(REMEMBER_LOGIN_KEY, JSON.stringify({ email: '', remember: false }));
+        }
+    } catch {
+        // Ignore storage errors when saving login preference.
     }
 }
 

@@ -239,6 +239,7 @@ function MainLayout() {
     const { addToCart, refreshCart } = useCart();
     const { user } = useAuth();
     const { showToast } = useToast();
+    const isContentManager = Boolean(user && hasPermission(user.role, 'manage-catalog'));
 
     const updateCheckoutDraft = (items: CheckoutItem[], coupon = '') => {
         const next = { items, coupon };
@@ -418,23 +419,40 @@ function MainLayout() {
             />
 
             <main className="flex-grow-1">
-                <Routes>
-                    <Route
-                        path="/"
-                        element={
-                            <>
-                                <div className="app-container">
-                                    <Hero />
-                                </div>
-                                <BikeList
-                                    selectedCategory="Tất cả"
-                                    searchKeyword=""
-                                    onSelectTab={handleSelectTab}
-                                    onSelectBike={handleSelectBike}
-                                />
-                            </>
-                        }
-                    />
+                {isContentManager ? (
+                    <Routes>
+                        <Route
+                            path="/manage"
+                            element={
+                                <ProtectedRoute
+                                    onRedirectHome={() => navigate('/')}
+                                    routeName="Quản lý sản phẩm"
+                                    requiredPermission="manage-catalog"
+                                >
+                                    <CatalogManagerPage onGoHome={() => navigate('/')} />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route path="*" element={<Navigate to="/manage" replace />} />
+                    </Routes>
+                ) : (
+                    <Routes>
+                        <Route
+                            path="/"
+                            element={
+                                <>
+                                    <div className="app-container">
+                                        <Hero />
+                                    </div>
+                                    <BikeList
+                                        selectedCategory="Tất cả"
+                                        searchKeyword=""
+                                        onSelectTab={handleSelectTab}
+                                        onSelectBike={handleSelectBike}
+                                    />
+                                </>
+                            }
+                        />
                     <Route
                         path="/category/:slug"
                         element={
@@ -621,27 +639,36 @@ function MainLayout() {
                             </ProtectedRoute>
                         }
                     />
-                    <Route path="/about" element={<AboutPage onGoHome={() => navigate('/')} />} />
-                    <Route path="/not-found" element={<NotFound onGoHome={() => navigate('/')} onGoCart={() => navigate('/cart')} />} />
-                    <Route path="*" element={<NotFound onGoHome={() => navigate('/')} onGoCart={() => navigate('/cart')} />} />
-                </Routes>
+                        <Route path="/about" element={<AboutPage onGoHome={() => navigate('/')} />} />
+                        <Route path="/not-found" element={<NotFound onGoHome={() => navigate('/')} onGoCart={() => navigate('/cart')} />} />
+                        <Route path="*" element={<NotFound onGoHome={() => navigate('/')} onGoCart={() => navigate('/cart')} />} />
+                    </Routes>
+                )}
             </main>
 
-            <CartDrawer
-                isOpen={isCartDrawerOpen}
-                onClose={() => setIsCartDrawerOpen(false)}
-                onViewCart={() => {
-                    setIsCartDrawerOpen(false);
-                    navigate('/cart');
-                }}
-                onCheckout={(items, couponCode) => {
-                    updateCheckoutDraft(items, couponCode);
-                    setIsCartDrawerOpen(false);
-                    navigate('/checkout');
-                }}
-            />
+            {!isContentManager && (
+                <CartDrawer
+                    isOpen={isCartDrawerOpen}
+                    onClose={() => setIsCartDrawerOpen(false)}
+                    onViewCart={() => {
+                        setIsCartDrawerOpen(false);
+                        navigate('/cart');
+                    }}
+                    onCheckout={(items, couponCode) => {
+                        updateCheckoutDraft(items, couponCode);
+                        setIsCartDrawerOpen(false);
+                        navigate('/checkout');
+                    }}
+                />
+            )}
             <LoginModal />
-            <Footer />
+            {isContentManager ? (
+                <footer className="border-top bg-white py-3 text-center text-muted small">
+                    BikeShop Admin — Khu vực quản lý sản phẩm &amp; nội dung
+                </footer>
+            ) : (
+                <Footer />
+            )}
         </div>
     );
 }
