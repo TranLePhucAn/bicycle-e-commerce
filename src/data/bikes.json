@@ -3,7 +3,7 @@
     "id": "BK-001",
     "name": "Giant ATX",
     "brand": "Giant",
-    "category": "Xe địa hình (MTB)",
+    "category": "Xe địa hình - MTB",
     "frameSize": ["S", "M", "L"],
     "colors": ["Đen đỏ", "Xám ghi", "Xanh dương"],
     "image": "bike01.png",
@@ -42,7 +42,7 @@
     "id": "BK-002",
     "name": "Twitter R10",
     "brand": "Twitter",
-    "category": "Xe đạp đua",
+    "category": "Xe đạp đua - Road",
     "frameSize": ["M", "L", "XL"],
     "colors": ["Đen bạc", "Đỏ đen", "Xanh ngọc"],
     "image": "bike02.png",
@@ -79,7 +79,7 @@
     "id": "BK-003",
     "name": "Trinx Free",
     "brand": "Trinx",
-    "category": "Xe đường phố (Touring)",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["S", "M"],
     "colors": ["Xanh rêu", "Đen nhám", "Xám bạc"],
     "image": "bike03.png",
@@ -118,7 +118,7 @@
     "id": "BK-004",
     "name": "Fornix Prava",
     "brand": "Fornix",
-    "category": "Xe đạp gấp",
+    "category": "Xe đạp gấp - Folding",
     "frameSize": ["S"],
     "colors": ["Cam đen", "Trắng đen", "Đen tuyền"],
     "image": "bike04.png",
@@ -155,7 +155,7 @@
     "id": "BK-005",
     "name": "City Classic 26",
     "brand": "Giant",
-    "category": "Cổ điển",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["S", "M"],
     "colors": ["Kem sữa", "Xanh pastel", "Nâu đồng"],
     "image": "bike05.png",
@@ -192,7 +192,7 @@
     "id": "BK-006",
     "name": "Giant XTC SLR 29",
     "brand": "Giant",
-    "category": "Xe địa hình (MTB)",
+    "category": "Xe địa hình - MTB",
     "frameSize": ["L", "XL"],
     "colors": ["Xanh titan", "Đen carbon", "Đỏ cam"],
     "image": "bike06.png",
@@ -231,7 +231,7 @@
     "id": "BK-007",
     "name": "Trek Marlin 5",
     "brand": "Trek",
-    "category": "Xe địa hình (MTB)",
+    "category": "Xe địa hình - MTB",
     "frameSize": ["S", "M", "L", "XL"],
     "colors": ["Đen nhám", "Xanh navy", "Vàng chanh"],
     "image": "bike07.png",
@@ -268,7 +268,7 @@
     "id": "BK-008",
     "name": "Giant Escape 2 Disc",
     "brand": "Giant",
-    "category": "Xe đạp Hybrid",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["S", "M", "L"],
     "colors": ["Xanh rêu", "Đen mờ", "Bạc ánh kim"],
     "image": "bike08.png",
@@ -305,7 +305,7 @@
     "id": "BK-009",
     "name": "Specialized Allez",
     "brand": "Specialized",
-    "category": "Xe đạp đua",
+    "category": "Xe đạp đua - Road",
     "frameSize": ["M", "L"],
     "colors": ["Đỏ đô", "Đen bóng", "Xanh dương"],
     "image": "bike09.png",
@@ -342,7 +342,7 @@
     "id": "BK-010",
     "name": "Cannondale CAAD Optimo 4",
     "brand": "Cannondale",
-    "category": "Xe đạp đua",
+    "category": "Xe đạp đua - Road",
     "frameSize": ["S", "M", "L"],
     "colors": ["Xanh ngọc", "Đen nhám", "Bạc mờ"],
     "image": "bike10.png",
@@ -379,7 +379,7 @@
     "id": "BK-011",
     "name": "Giant Explore E+ 2",
     "brand": "Giant",
-    "category": "Xe đạp điện trợ lực",
+    "category": "Xe đạp gấp - Folding",
     "frameSize": ["M", "L"],
     "colors": ["Xám titan", "Đen nhám", "Xanh rêu"],
     "image": "bike11.png",
@@ -418,7 +418,7 @@
     "id": "BK-012",
     "name": "Giant Escape 3",
     "brand": "Giant",
-    "category": "Xe đường phố (Touring)",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["S", "M"],
     "colors": ["Xanh dương", "Đen nhám", "Trắng ngọc"],
     "image": "bike12.png",
@@ -455,7 +455,7 @@
     "id": "BK-013",
     "name": "Trek FX 1 Disc",
     "brand": "Trek",
-    "category": "Xe đường phố (Touring)",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["S", "M", "L"],
     "colors": ["Đen tuyền", "Xanh rêu", "Đỏ mận"],
     "image": "bike13.png",
@@ -492,7 +492,7 @@
     "id": "BK-014",
     "name": "E-Bike Gấp 20",
     "brand": "Fornix",
-    "category": "Xe đạp điện",
+    "category": "Xe đạp gấp - Folding",
     "frameSize": ["S"],
     "colors": ["Trắng đen", "Xám bạc", "Xanh dương"],
     "image": "bike14.png",
@@ -529,7 +529,7 @@
     "id": "BK-015",
     "name": "Dahon SUV D6",
     "brand": "Dahon",
-    "category": "Xe đạp gấp",
+    "category": "Xe đạp gấp - Folding",
     "frameSize": ["S"],
     "colors": ["Đen nhám", "Cam đất", "Xanh rêu"],
     "image": "bike15.png",
@@ -568,7 +568,7 @@
     "id": "BK-016",
     "name": "Classic Lady 26",
     "brand": "Trinx",
-    "category": "Cổ điển",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["S", "M"],
     "colors": ["Hồng phấn", "Kem ngà", "Xanh mint"],
     "image": "bike16.png",
@@ -605,7 +605,7 @@
     "id": "BK-017",
     "name": "Giant Explore E+ 1",
     "brand": "Giant",
-    "category": "Xe đạp điện trợ lực",
+    "category": "Xe đạp gấp - Folding",
     "frameSize": ["L", "XL"],
     "colors": ["Đen titan", "Xám bạc", "Xanh đậm"],
     "image": "bike17.png",
@@ -642,7 +642,7 @@
     "id": "BK-018",
     "name": "Twitter Gravel GR02",
     "brand": "Twitter",
-    "category": "Xe đạp Hybrid",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["S", "M", "L"],
     "colors": ["Xanh rêu", "Đen nhám", "Bạc titan"],
     "image": "bike18.png",
@@ -679,7 +679,7 @@
     "id": "BK-019",
     "name": "Merida Silex 200",
     "brand": "Merida",
-    "category": "Xe đạp Hybrid",
+    "category": "Xe đường phố - Touring",
     "frameSize": ["M", "L"],
     "colors": ["Xanh rêu", "Đen nhám", "Bạc titan"],
     "image": "bike19.png",
@@ -716,7 +716,7 @@
     "id": "BK-020",
     "name": "City E-Bike 350",
     "brand": "Fornix",
-    "category": "Xe đạp điện",
+    "category": "Xe đạp gấp - Folding",
     "frameSize": ["S", "M"],
     "colors": ["Đen nhám", "Xám ghi", "Trắng sữa"],
     "image": "bike20.png",
@@ -753,7 +753,7 @@
     "id": "BK-021",
     "name": "Giant ATX",
     "brand": "Giant",
-    "category": "Xe địa hình (MTB)",
+    "category": "Xe địa hình - MTB",
     "frameSize": ["S", "M", "L"],
     "colors": ["Đen đỏ", "Xám ghi", "Xanh dương"],
     "image": "bike01.png",
@@ -792,7 +792,7 @@
     "id": "BK-022",
     "name": "Merida Big Nine 300",
     "brand": "Merida",
-    "category": "Xe địa hình (MTB)",
+    "category": "Xe địa hình - MTB",
     "frameSize": ["M", "L", "XL"],
     "colors": ["Đen nhám", "Xanh rêu", "Bạc Titan"],
     "image": "bike02.png",
@@ -806,63 +806,2965 @@
     "status": "Còn hàng",
     "specs": {
       "Khung sườn và hệ thống lái": {
-        "Khung xe": "Hợp kim nhôm TFS III siêu nhẹ, thiết kế dây âm sườn thẩm mỹ.",
-        "Công nghệ khung": "Sơn tĩnh điện 3 lớp chống trầy xước, chịu lực cao.",
-        "Phuộc trước": "Suntour XCR32 LOR Air 100mm, có khóa hành trình (Lockout).",
-        "Ghi-đông (Tay lái)": "MERIDA EXPERT CC hợp kim nhôm, rộng 720mm.",
-        "Pô-tăng (Cổ lái)": "MERIDA COMP CC hợp kim nhôm góc nghiêng 6°."
-      },
-      "Bộ truyền động (Bộ chuyển số)": {
-        "Tay đề": "Shimano Deore M4100 / M5100 2x10 tốc độ.",
-        "Tốc độ": "20 tốc độ (2 đĩa trước x 10 líp sau).",
-        "Gạt đĩa (Trước)": "Shimano Deore M4100.",
-        "Củ đề / Gạt líp (Sau)": "Shimano Deore M4120 Shadow.",
-        "Đùi đĩa (Giò dĩa)": "Shimano Deore M4100-2 (36-26T) tối ưu lực đạp địa hình."
-      },
-      "Hệ thống phanh và bánh xe": {
-        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200 trước và sau, đĩa phanh 160mm.",
-        "Kích thước bánh": "29 inch chuyên dụng vượt địa hình.",
-        "Lốp xe": "Maxxis Ikon 29x2.2\" bám đường tốt.",
-        "Trọng lượng": "13.6 kg"
+        "Khung xe": "Hợp kim nhôm TFS III siêu nhẹ, thiết kế dây âm sườn thẩm mỹ."
       }
     }
   },
   {
     "id": "BK-023",
-    "name": "Giant ATX",
+    "name": "Specialized Sirrus 2.0",
+    "brand": "Specialized",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L", "XL"],
+    "colors": ["Đen nhám", "Xanh rêu", "Xám bạc"],
+    "image": "bike13.png",
+    "images": ["bike13.png", "bike12.png", "bike03.png"],
+    "price": 15500000,
+    "originalPrice": 17500000,
+    "discount": "Giảm 11%",
+    "stock": 9,
+    "soldCount": 24,
+    "isNew": true,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm A1 Premium nhẹ, tư thế ngồi thẳng thoải mái khi đi phố.",
+        "Công nghệ khung": "Dây đi âm sườn gọn gàng, tích hợp ngàm gắn baga và chắn bùn.",
+        "Phuộc trước": "Phuộc thép Hi-Ten cứng cáp, hấp thụ rung chấn mặt đường tốt.",
+        "Ghi-đông (Tay lái)": "Specialized hợp kim nhôm tay ngang rộng 680mm dễ kiểm soát.",
+        "Pô-tăng (Cổ lái)": "Specialized 3D-forged hợp kim nhôm 31.8mm, góc nghiêng 7°."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Acera / Altus 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ (2 đĩa trước 46/30T x 8 líp sau 12-32T).",
+        "Gạt đĩa (Trước)": "Shimano Tourney FD-TY710.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Acera 8S chuyển số mượt mà.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 46/30T tối ưu lực đạp đường phố."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Promax F1 trước và sau, đĩa phanh 160mm.",
+        "Kích thước bánh": "700c lăn nhanh và ổn định trên đường nhựa.",
+        "Lốp xe": "RoadSport Reflect 700x32c có viền phản quang an toàn.",
+        "Trọng lượng": "11.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-024",
+    "name": "Giant Talon 2",
     "brand": "Giant",
-    "category": "Xe địa hình (MTB)",
+    "category": "Xe địa hình - MTB",
     "frameSize": ["S", "M", "L"],
-    "colors": ["Đen đỏ", "Xám ghi", "Xanh dương"],
+    "colors": ["Đen nhám", "Xanh rêu", "Xám xi măng"],
     "image": "bike01.png",
     "images": ["bike01.png", "bike06.png", "bike07.png"],
-    "price": 8500000,
-    "originalPrice": 10500000,
-    "discount": "Giảm 19%",
-    "stock": 15,
+    "price": 13500000,
+    "originalPrice": 15200000,
+    "discount": "Giảm 11%",
+    "stock": 12,
+    "soldCount": 34,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX nhẹ, thiết kế hình học thể thao ổn định.",
+        "Công nghệ khung": "Đi dây âm sườn gọn gàng, sơn tĩnh điện chống trầy.",
+        "Phuộc trước": "SR Suntour XCM30 hành trình 100mm có khóa hành trình.",
+        "Ghi-đông (Tay lái)": "Giant Connect Trail hợp kim nhôm rộng 780mm.",
+        "Pô-tăng (Cổ lái)": "Giant Sport hợp kim nhôm góc nghiêng 7 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT Advent 1x9 tốc độ.",
+        "Tốc độ": "9 tốc độ líp lớn dễ dàng leo dốc.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T chống rơi xích hiệu quả.",
+        "Củ đề / Gạt líp (Sau)": "MicroSHIFT Advent có bộ căng xích ổn định.",
+        "Đùi đĩa (Giò dĩa)": "ProWheel Charm hợp kim nhôm 32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro TKD 143 hãm lực nhạy.",
+        "Kích thước bánh": "27.5 inch hoặc 29 inch tùy chọn theo chiều cao.",
+        "Lốp xe": "Kenda Booster 27.5x2.2\" bám đường tốt trên sỏi đá.",
+        "Trọng lượng": "13.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-025",
+    "name": "Giant Contend 3",
+    "brand": "Giant",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen bóng", "Trắng ngọc", "Xanh dương"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 16800000,
+    "stock": 9,
+    "soldCount": 28,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX tối ưu sự cân bằng giữa tốc độ và êm ái.",
+        "Công nghệ khung": "Cọc yên D-Fuse giảm chấn động từ mặt đường.",
+        "Phuộc trước": "Phuộc carbon composite nhẹ, cổ lái OverDrive chính xác.",
+        "Ghi-đông (Tay lái)": "Giant Connect dáng cong đường trường.",
+        "Pô-tăng (Cổ lái)": "Giant Sport hợp kim nhôm cứng vững."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Claris 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ chuyển số mượt mà trên đường trường.",
+        "Gạt đĩa (Trước)": "Shimano Claris.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Claris GS.",
+        "Đùi đĩa (Giò dĩa)": "FSA Tempo 50/34T tối ưu lực đạp."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh ngàm hợp kim nhôm Tektro TK-B177.",
+        "Kích thước bánh": "700c lướt nhanh trên đường nhựa.",
+        "Lốp xe": "Giant S-R3 AC 700x28c bám cua an toàn.",
+        "Trọng lượng": "9.7 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-026",
+    "name": "Merida Crossway 100",
+    "brand": "Merida",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xám titan", "Xanh rêu", "Đen mờ"],
+    "image": "bike08.png",
+    "images": ["bike08.png", "bike12.png", "bike13.png"],
+    "price": 14900000,
+    "originalPrice": 16900000,
+    "discount": "Giảm 12%",
+    "stock": 7,
+    "soldCount": 21,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm TFS III dáng thoải mái cho di chuyển đường dài.",
+        "Công nghệ khung": "Dây đi âm sườn, tích hợp ngàm gắn baga và chắn bùn.",
+        "Phuộc trước": "SR Suntour NEX HLO hành trình 63mm có khóa hành trình.",
+        "Ghi-đông (Tay lái)": "MERIDA COMP CC hợp kim nhôm rộng 660mm.",
+        "Pô-tăng (Cổ lái)": "MERIDA COMP TK điều chỉnh được góc nâng."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 3x9 tốc độ.",
+        "Tốc độ": "27 tốc độ linh hoạt mọi cung đường phố và ngoại ô.",
+        "Gạt đĩa (Trước)": "Shimano M370.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Alivio chuyển số chính xác.",
+        "Đùi đĩa (Giò dĩa)": "SR Suntour XCM 48/36/26T có chắn đĩa."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200 kiểm soát tốt.",
+        "Kích thước bánh": "700c ổn định và êm ái.",
+        "Lốp xe": "Merida K1171 700x40c chống trượt hiệu quả.",
+        "Trọng lượng": "13.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-027",
+    "name": "Tern Link D8",
+    "brand": "Tern",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen đỏ", "Xám bạc", "Xanh dương"],
+    "image": "bike15.png",
+    "images": ["bike15.png", "bike04.png", "bike14.png"],
+    "price": 16500000,
+    "stock": 4,
+    "soldCount": 19,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Link độc quyền gập gọn chỉ trong 10 giây.",
+        "Công nghệ khung": "Khớp gập OCL+ siêu cứng cáp, nam châm giữ bánh khi gập.",
+        "Phuộc trước": "Phuộc thép cường lực phản hồi lái chính xác.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập Physis 3D kèm khóa Andros điều chỉnh nhanh."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "SRAM MRX Comp 8 tốc độ.",
+        "Tốc độ": "8 líp sau tỷ số truyền rộng leo cầu nhẹ nhàng.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn bảo vệ.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Claris 8S mượt mà.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn nguội 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm nhẹ, dừng xe nhanh gọn.",
+        "Kích thước bánh": "20 inch cơ động cao trong đô thị.",
+        "Lốp xe": "Schwalbe Big Apple 20x2.0\" giảm xóc tự nhiên.",
+        "Trọng lượng": "12.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-028",
+    "name": "Trek Marlin 7",
+    "brand": "Trek",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L", "XL"],
+    "colors": ["Cam đỏ", "Xanh navy", "Đen nhám"],
+    "image": "bike07.png",
+    "images": ["bike07.png", "bike01.png", "bike06.png"],
+    "price": 21900000,
+    "originalPrice": 24500000,
+    "discount": "Giảm 11%",
+    "stock": 6,
+    "soldCount": 24,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha Silver nhẹ, đi dây âm khung chuẩn Blendr.",
+        "Công nghệ khung": "Hình học khung tối ưu độ ổn định khi đổ dốc địa hình.",
+        "Phuộc trước": "RockShox Judy hành trình 100mm có khóa hành trình TurnKey.",
+        "Ghi-đông (Tay lái)": "Bontrager hợp kim nhôm 31.8mm rộng 720mm.",
+        "Pô-tăng (Cổ lái)": "Bontrager hợp kim nhôm 7 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore M4100 1x10 tốc độ.",
+        "Tốc độ": "10 tốc độ líp 11-46T chinh phục mọi con dốc.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 28T/30T chống tuột xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore M5120 Shadow Plus.",
+        "Đùi đĩa (Giò dĩa)": "FSA Alpha Drive hợp kim nhôm."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200 chính xác.",
+        "Kích thước bánh": "29 inch vượt địa hình gồ ghề mượt mà.",
+        "Lốp xe": "Bontrager XR2 Comp 29x2.20\" độ bám cao.",
+        "Trọng lượng": "13.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-029",
+    "name": "Trek Domane AL 2",
+    "brand": "Trek",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh dương", "Đen tuyền", "Đỏ đô"],
+    "image": "bike09.png",
+    "images": ["bike09.png", "bike02.png", "bike10.png"],
+    "price": 23500000,
+    "stock": 5,
+    "soldCount": 17,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha 100 Series thiết kế Endurance thoải mái đường dài.",
+        "Công nghệ khung": "Mối hàn mịn thẩm mỹ, hỗ trợ lắp baga và chắn bùn.",
+        "Phuộc trước": "Phuộc carbon Domane hấp thụ rung chấn cổ tay.",
+        "Ghi-đông (Tay lái)": "Bontrager Comp VR-C hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Bontrager Elite 31.8mm tương thích phụ kiện Blendr."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Claris R2000 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ vận hành ổn định, dễ bảo dưỡng.",
+        "Gạt đĩa (Trước)": "Shimano Claris R2000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Claris R2000 GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano RS200 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Tektro C550 hai piston hãm đều.",
+        "Kích thước bánh": "700c tốc độ và đầm chắc.",
+        "Lốp xe": "Bontrager R1 Hard-Case Lite 700x32c êm ái.",
+        "Trọng lượng": "10.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-030",
+    "name": "Specialized Sirrus 2.0",
+    "brand": "Specialized",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen nhám", "Xanh bạc hà", "Đỏ cam"],
+    "image": "bike13.png",
+    "images": ["bike13.png", "bike08.png", "bike18.png"],
+    "price": 17500000,
+    "stock": 8,
+    "soldCount": 23,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm A1 Premium thiết kế Fitness tối ưu tư thế ngồi.",
+        "Công nghệ khung": "Đi dây âm sườn sạch sẽ, tích hợp ngàm Plug + Play.",
+        "Phuộc trước": "Phuộc thép Hi-Ten cứng vững, hấp thụ lực tốt.",
+        "Ghi-đông (Tay lái)": "Specialized hợp kim nhôm tay thẳng kèm bao tay Body Geometry.",
+        "Pô-tăng (Cổ lái)": "Specialized 3D-forged hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ chuyển số nhanh gọn trên phố.",
+        "Gạt đĩa (Trước)": "MicroSHIFT FD-R252.",
+        "Củ đề / Gạt líp (Sau)": "MicroSHIFT RD-M26S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 46/30T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Promax F1 an toàn dưới trời mưa.",
+        "Kích thước bánh": "700c lăn nhẹ và linh hoạt.",
+        "Lốp xe": "RoadSport Reflect 700x32c có viền phản quang ban đêm.",
+        "Trọng lượng": "11.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-031",
+    "name": "Dahon Mariner D8",
+    "brand": "Dahon",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Bạc ánh kim", "Xanh navy", "Đen mờ"],
+    "image": "bike04.png",
+    "images": ["bike04.png", "bike15.png", "bike14.png"],
+    "price": 14200000,
+    "originalPrice": 16000000,
+    "discount": "Giảm 11%",
+    "stock": 11,
+    "soldCount": 32,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Dalloy Sonus siêu nhẹ chống ăn mòn muối biển.",
+        "Công nghệ khung": "Bản lề Lattice Forged chắc chắn, gập gọn nhanh chóng.",
+        "Phuộc trước": "Phuộc hợp kim nhôm nhẹ và linh hoạt.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm 6061 rộng 580mm.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập Radius V điều chỉnh chiều cao."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 8 tốc độ.",
+        "Tốc độ": "8 tốc độ linh hoạt cho cả đi làm lẫn du lịch biển.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm chắn xích nhôm CNC.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus RD-M310.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn nguội 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm Dahon 110mm.",
+        "Kích thước bánh": "20 inch nhỏ gọn dễ mang lên tàu xe.",
+        "Lốp xe": "Dahon Custom 20x1.75\" bám đường êm ái.",
+        "Trọng lượng": "11.8 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-032",
+    "name": "Specialized Rockhopper Sport",
+    "brand": "Specialized",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen nhám", "Xám bạc"],
+    "image": "bike06.png",
+    "images": ["bike06.png", "bike01.png", "bike07.png"],
+    "price": 15800000,
+    "stock": 10,
+    "soldCount": 26,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm A1 ống định hình tối ưu trọng lượng và độ bền.",
+        "Công nghệ khung": "Dây đi âm sườn gọn gàng, hỗ trợ nâng cấp cọc yên tăng giảm.",
+        "Phuộc trước": "SR Suntour XCM hành trình 80-100mm tùy size khung.",
+        "Ghi-đông (Tay lái)": "Specialized Stout hợp kim nhôm 31.8mm.",
+        "Pô-tăng (Cổ lái)": "Stout 3D-forged hợp kim nhôm 6 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT Advent 1x9 tốc độ.",
+        "Tốc độ": "9 tốc độ thao tác đơn giản bằng một tay.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 30T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "MicroSHIFT Advent 9S có khóa căng xích.",
+        "Đùi đĩa (Giò dĩa)": "Stout 1x hợp kim nhôm rèn."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro BR-M275.",
+        "Kích thước bánh": "27.5 inch hoặc 29 inch cân đối theo size khung.",
+        "Lốp xe": "Ground Control Sport 29x2.3\" bám đất cực tốt.",
+        "Trọng lượng": "13.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-033",
+    "name": "Sava X9 Pro Carbon",
+    "brand": "Sava",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Đỏ đen", "Xám titan", "Trắng bạc"],
+    "image": "bike10.png",
+    "images": ["bike10.png", "bike02.png", "bike09.png"],
+    "price": 26900000,
+    "originalPrice": 31000000,
+    "discount": "Giảm 13%",
+    "stock": 4,
+    "soldCount": 15,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Toray T800 siêu nhẹ, thiết kế khí động học xé gió.",
+        "Công nghệ khung": "Đi dây âm toàn phần từ ghi-đông vào khung.",
+        "Phuộc trước": "Phuộc Full Carbon T800 giảm chấn tối ưu.",
+        "Ghi-đông (Tay lái)": "Ghi-đông liền pô-tăng Carbon đầu cá mập.",
+        "Pô-tăng (Cổ lái)": "Tích hợp liền khối Carbon siêu cứng."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7000 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ chuẩn thi đấu bán chuyên.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000 sang số tức thì.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 R7000 trục rỗng 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ dầu Shimano / Pro hiệu năng cao.",
+        "Kích thước bánh": "700c vành hợp kim nhôm cao 40mm xé gió.",
+        "Lốp xe": "Continental Ultra Sport 700x25c.",
+        "Trọng lượng": "8.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-034",
+    "name": "Cannondale Quick 4",
+    "brand": "Cannondale",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh ngọc", "Đen nhám", "Cam cháy"],
+    "image": "bike18.png",
+    "images": ["bike18.png", "bike08.png", "bike19.png"],
+    "price": 18900000,
+    "originalPrice": 21200000,
+    "discount": "Giảm 11%",
+    "stock": 6,
+    "soldCount": 20,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm SmartForm C3 tích hợp cảm biến bánh xe thông minh.",
+        "Công nghệ khung": "Hệ thống giảm chấn SAVE ở đuôi sau cùng viền phản quang 360 độ.",
+        "Phuộc trước": "Phuộc thép Chromoly nhẹ, hấp thụ rung mặt đường.",
+        "Ghi-đông (Tay lái)": "Hợp kim nhôm 6061 rộng 640mm dễ điều khiển.",
+        "Pô-tăng (Cổ lái)": "Cannondale 3 tích hợp ngàm gắn điện thoại Intellimount."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT Advent 1x9 tốc độ.",
+        "Tốc độ": "9 tốc độ tối giản, nhẹ nhàng khi đi phố.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 38T có chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "MicroSHIFT Advent 9S.",
+        "Đùi đĩa (Giò dĩa)": "Prowheel hợp kim nhôm 38T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro HD-R280 đĩa 160mm.",
+        "Kích thước bánh": "700c lướt êm và ổn định.",
+        "Lốp xe": "Schwalbe Spicer 700x35c chống đâm thủng K-Guard.",
+        "Trọng lượng": "11.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-035",
+    "name": "Java Fit 18S",
+    "brand": "Java",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen vàng", "Trắng đỏ", "Xám titan"],
+    "image": "bike14.png",
+    "images": ["bike14.png", "bike04.png", "bike15.png"],
+    "price": 11500000,
+    "stock": 13,
+    "soldCount": 37,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 thiết kế thể thao khí động học, gập gọn 2 khúc.",
+        "Công nghệ khung": "Khóa gập hợp kim nhôm chắc chắn, dây đi âm khung.",
+        "Phuộc trước": "Phuộc đơ hợp kim nhôm siêu nhẹ.",
+        "Ghi-đông (Tay lái)": "DECA hợp kim nhôm tay ngang thể thao.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập nhôm điều chỉnh độ cao linh hoạt."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ cho khả năng bứt tốc như xe đường trường.",
+        "Gạt đĩa (Trước)": "Shimano Sora R3000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus 9S.",
+        "Đùi đĩa (Giò dĩa)": "DECA trục rỗng 53/39T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ DECA trước và sau.",
+        "Kích thước bánh": "20 inch vành nhôm hai lớp 451 chạy trớn.",
+        "Lốp xe": "CST 20x1-3/8\" ma sát thấp.",
+        "Trọng lượng": "11.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-036",
+    "name": "Cannondale Trail 6",
+    "brand": "Cannondale",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh navy", "Đen nhám", "Xám bạc"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 14600000,
+    "stock": 8,
+    "soldCount": 22,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm SmartForm C3 nhẹ, độ cứng xoắn cao.",
+        "Công nghệ khung": "Công nghệ SAVE micro-suspension giảm xóc đuôi sau.",
+        "Phuộc trước": "SR Suntour XCT hành trình 100mm.",
+        "Ghi-đông (Tay lái)": "Cannondale Riser hợp kim nhôm rộng 720mm.",
+        "Pô-tăng (Cổ lái)": "Hợp kim nhôm 6061, 31.8mm, góc 8°."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano M315 Rapidfire Plus 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ vận hành bền bỉ trên đường mòn.",
+        "Gạt đĩa (Trước)": "Shimano Altus.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Acera 8S.",
+        "Đùi đĩa (Giò dĩa)": "Prowheel 36/22T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro M275 đĩa 160mm.",
+        "Kích thước bánh": "29 inch lăn qua chướng ngại vật dễ dàng.",
+        "Lốp xe": "Schwalbe Rocket Rick 29x2.25\" bám đường tốt.",
+        "Trọng lượng": "14.0 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-037",
+    "name": "Merida Scultura 200",
+    "brand": "Merida",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Đen bóng", "Xanh ngọc", "Đỏ cam"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 22800000,
+    "stock": 0,
+    "soldCount": 30,
+    "isNew": false,
+    "status": "Hết hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm SCULTURA LITE ba lớp siêu nhẹ, tối ưu leo đèo.",
+        "Công nghệ khung": "Mối hàn mịn công nghệ Smooth Welding, đi dây âm.",
+        "Phuộc trước": "Phuộc Full Carbon SCULTURA CF2 hấp thụ xung lực.",
+        "Ghi-đông (Tay lái)": "MERIDA EXPERT SL hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "MERIDA COMP CC hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Sora 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ chuyển số mượt và ổn định.",
+        "Gạt đĩa (Trước)": "Shimano Sora.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano Sora 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Promax DSK-330R kiểm soát tốc độ tốt.",
+        "Kích thước bánh": "700c tăng tốc nhanh.",
+        "Lốp xe": "Maxxis Pursuer 700x25c gấp gọn.",
+        "Trọng lượng": "9.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-038",
+    "name": "Giant Roam 3 Disc",
+    "brand": "Giant",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen nhám", "Xanh dương", "Xám bạc"],
+    "image": "bike12.png",
+    "images": ["bike12.png", "bike03.png", "bike08.png"],
+    "price": 13200000,
+    "originalPrice": 14800000,
+    "discount": "Giảm 11%",
+    "stock": 14,
     "soldCount": 39,
     "isNew": false,
     "status": "Còn hàng",
     "specs": {
       "Khung sườn và hệ thống lái": {
-        "Khung xe": "Hợp kim nhôm ALUXX nhẹ, bền bỉ, thiết kế thể thao địa hình.",
-        "Công nghệ khung": "Sơn tĩnh điện chống trầy xước, chịu tải tốt.",
-        "Phuộc trước": "Phuộc nhún lò xo hành trình 100mm hỗ trợ giảm xóc.",
-        "Ghi-đông (Tay lái)": "Giant hợp kim nhôm tay ngang dễ điều khiển.",
-        "Pô-tăng (Cổ lái)": "Giant hợp kim nhôm cứng cáp, ổn định lái."
+        "Khung xe": "Hợp kim nhôm ALUXX đa dụng đi tốt cả đường nhựa lẫn đường đất.",
+        "Công nghệ khung": "Cọc yên D-Fuse giảm chấn động, hỗ trợ gắn baga sau.",
+        "Phuộc trước": "SR Suntour NEX HLO hành trình 63mm có khóa phuộc.",
+        "Ghi-đông (Tay lái)": "Giant Connect XC hợp kim nhôm 31.8mm.",
+        "Pô-tăng (Cổ lái)": "Giant Sport hợp kim nhôm."
       },
       "Bộ truyền động (Bộ chuyển số)": {
-        "Tay đề": "Shimano Altus 3x7 tốc độ.",
-        "Tốc độ": "21 tốc độ (3 đĩa trước x 7 líp sau).",
-        "Gạt đĩa (Trước)": "Shimano Tourney.",
-        "Củ đề / Gạt líp (Sau)": "Shimano Altus sang số mượt mà.",
-        "Đùi đĩa (Giò dĩa)": "Hợp kim thép 24/34/42T phù hợp nhiều địa hình."
+        "Tay đề": "Shimano Altus 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ linh hoạt nhiều địa hình.",
+        "Gạt đĩa (Trước)": "Shimano Acera.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Acera 8S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 46/30T."
       },
       "Hệ thống phanh và bánh xe": {
-        "Hệ thống phanh": "Phanh đĩa cơ trước và sau, phản hồi ổn định.",
-        "Kích thước bánh": "26 inch linh hoạt trên đường mòn và phố.",
-        "Lốp xe": "Lốp gai địa hình 26x1.95\" bám đường tốt.",
-        "Trọng lượng": "14.2 kg"
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro TKD-143.",
+        "Kích thước bánh": "700c lăn êm và vững vàng.",
+        "Lốp xe": "Giant CrossCut 700x42c chống thủng.",
+        "Trọng lượng": "12.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-039",
+    "name": "Brompton C Line Explore",
+    "brand": "Brompton",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Xanh rêu cổ điển", "Đen bóng", "Đỏ đô"],
+    "image": "bike15.png",
+    "images": ["bike15.png", "bike04.png", "bike14.png"],
+    "price": 48500000,
+    "stock": 2,
+    "soldCount": 8,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Thép hàn thủ công tại Anh Quốc, gập siêu gọn 3 khúc.",
+        "Công nghệ khung": "Cơ chế gập bánh sau dưới khung thông minh kèm bánh xe đẩy.",
+        "Phuộc trước": "Phuộc thép hàn đồng thủ công chịu lực cao.",
+        "Ghi-đông (Tay lái)": "Tay lái Mid-rise hợp kim nhôm tư thế ngồi chuẩn.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập thép Brompton chắc chắn."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Hệ thống tay bấm 2x3 (6 tốc độ) tích hợp đùm sau.",
+        "Tốc độ": "6 tốc độ dải truyền rộng 300% leo dốc thoải mái.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 50T kèm chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Đùm số trong Sturmey Archer 3 cấp kết hợp 2 líp ngoài.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 6061 50T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh ngàm hai trục Brompton hãm chính xác.",
+        "Kích thước bánh": "16 inch siêu gọn nhẹ mang lên máy bay hoặc văn phòng.",
+        "Lốp xe": "Schwalbe Marathon Racer 16x1-1/3\" bền bỉ.",
+        "Trọng lượng": "12.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-040",
+    "name": "Trinx M136 Pro",
+    "brand": "Trinx",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M"],
+    "colors": ["Đen xanh", "Xám cam", "Trắng đỏ"],
+    "image": "bike07.png",
+    "images": ["bike07.png", "bike01.png", "bike06.png"],
+    "price": 4900000,
+    "originalPrice": 5600000,
+    "discount": "Giảm 13%",
+    "stock": 22,
+    "soldCount": 64,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 nhẹ, thiết kế thể thao năng động.",
+        "Công nghệ khung": "Sơn tĩnh điện 3 lớp chống bong tróc, đi dây âm khung.",
+        "Phuộc trước": "Phuộc nhún lò xo Trinx hành trình 100mm có khóa hành trình.",
+        "Ghi-đông (Tay lái)": "Trinx hợp kim nhôm tay ngang thể thao.",
+        "Pô-tăng (Cổ lái)": "Trinx hợp kim nhôm bền bỉ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano EF500 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ dễ sử dụng cho học sinh và người mới tập.",
+        "Gạt đĩa (Trước)": "Shimano Tourney TZ500.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney TZ500.",
+        "Đùi đĩa (Giò dĩa)": "Trinx 24/34/42T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ hợp kim nhôm trước và sau.",
+        "Kích thước bánh": "26 inch hoặc 27.5 inch linh hoạt.",
+        "Lốp xe": "CST 26x1.95\" gai địa hình bám đường.",
+        "Trọng lượng": "14.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-041",
+    "name": "Java Siluro 3",
+    "brand": "Java",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xám xi măng", "Đen đỏ", "Trắng ngọc"],
+    "image": "bike09.png",
+    "images": ["bike09.png", "bike02.png", "bike10.png"],
+    "price": 15400000,
+    "originalPrice": 17500000,
+    "discount": "Giảm 12%",
+    "stock": 9,
+    "soldCount": 31,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 thiết kế khí động học bản dẹt xé gió.",
+        "Công nghệ khung": "Mối hàn mịn như carbon, đi dây âm toàn bộ.",
+        "Phuộc trước": "Phuộc sợi Carbon nhẹ hấp thụ rung động mặt đường.",
+        "Ghi-đông (Tay lái)": "DECA hợp kim nhôm dáng dẹt khí động học.",
+        "Pô-tăng (Cổ lái)": "DECA hợp kim nhôm đi dây âm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Lắc tay DECA / Shimano Sora 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ bứt tốc mượt mà trên đường bằng.",
+        "Gạt đĩa (Trước)": "Shimano Sora R3000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora R3000.",
+        "Đùi đĩa (Giò dĩa)": "DECA trục rỗng 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ dầu DECA hãm lực mạnh và ổn định.",
+        "Kích thước bánh": "700c vành nhôm cao 40mm.",
+        "Lốp xe": "CST 700x25c.",
+        "Trọng lượng": "10.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-042",
+    "name": "Trek Dual Sport 2",
+    "brand": "Trek",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh dương", "Đen nhám", "Xám bạc"],
+    "image": "bike19.png",
+    "images": ["bike19.png", "bike08.png", "bike13.png"],
+    "price": 15900000,
+    "stock": 7,
+    "soldCount": 25,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha Gold nhẹ, thiết kế lai đa dụng đường phố và đường mòn.",
+        "Công nghệ khung": "Đi dây âm khung, tương thích cảm biến DuoTrap S.",
+        "Phuộc trước": "SR Suntour NEX hành trình 63mm có khóa hành trình.",
+        "Ghi-đông (Tay lái)": "Bontrager hợp kim nhôm 31.8mm.",
+        "Pô-tăng (Cổ lái)": "Bontrager Blendr hợp kim nhôm 7 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus M2010 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ chuyển số êm ái và chính xác.",
+        "Gạt đĩa (Trước)": "Shimano Acera T3000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus M2000.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 46/30T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro HD-M275.",
+        "Kích thước bánh": "700c đa địa hình nhẹ.",
+        "Lốp xe": "Bontrager GR1 Comp 700x40c bám đường tốt.",
+        "Trọng lượng": "13.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-043",
+    "name": "Trinx Dolphin 2.0",
+    "brand": "Trinx",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Trắng xanh", "Đen đỏ", "Vàng đen"],
+    "image": "bike04.png",
+    "images": ["bike04.png", "bike14.png", "bike15.png"],
+    "price": 5400000,
+    "originalPrice": 6200000,
+    "discount": "Giảm 13%",
+    "stock": 16,
+    "soldCount": 49,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 dáng cá heo cong mềm mại, gập gọn tiện lợi.",
+        "Công nghệ khung": "Chốt khóa gập an toàn 2 nấc chống bung khi di chuyển.",
+        "Phuộc trước": "Phuộc thép cường lực chịu tải tốt.",
+        "Ghi-đông (Tay lái)": "Trinx hợp kim nhôm tay ngang.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập nhôm tăng giảm chiều cao dễ dàng."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano SL-RS35 dạng vặn 7 tốc độ.",
+        "Tốc độ": "7 tốc độ phù hợp đi học, đi làm và dạo phố.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney TZ500 7S.",
+        "Đùi đĩa (Giò dĩa)": "Trinx hợp kim nhôm 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau an toàn.",
+        "Kích thước bánh": "20 inch nhỏ gọn dễ cất cốp ô tô.",
+        "Lốp xe": "CST 20x1.5\" lăn nhẹ trên đường nhựa.",
+        "Trọng lượng": "12.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-044",
+    "name": "Twitter Storm 2.0 Carbon",
+    "brand": "Twitter",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L"],
+    "colors": ["Đen đỏ", "Xám bạc", "Xanh ngọc"],
+    "image": "bike06.png",
+    "images": ["bike06.png", "bike01.png", "bike07.png"],
+    "price": 17900000,
+    "originalPrice": 20500000,
+    "discount": "Giảm 13%",
+    "stock": 5,
+    "soldCount": 18,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon EPS siêu nhẹ chuẩn xe đua địa hình XC.",
+        "Công nghệ khung": "Đi dây âm sườn toàn phần, sơn đổi màu phản quang.",
+        "Phuộc trước": "Phuộc hơi Twitter hành trình 100mm có khóa trên tay lái.",
+        "Ghi-đông (Tay lái)": "Twitter hợp kim nhôm siêu nhẹ 720mm.",
+        "Pô-tăng (Cổ lái)": "Twitter hợp kim nhôm CNC."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Retrospec / Shimano Deore 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp lớn 11-50T chinh phục đồi núi.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 34T CNC chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore M6100 12S.",
+        "Đùi đĩa (Giò dĩa)": "Retrospec trục rỗng hợp kim nhôm."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "29 inch vượt địa hình tốc độ cao.",
+        "Lốp xe": "Maxxis Pace 29x2.1\" bám đường và lướt nhanh.",
+        "Trọng lượng": "11.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-045",
+    "name": "Bianchi Via Nirone 7",
+    "brand": "Bianchi",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Xanh Celeste", "Đen nhám", "Trắng bạc"],
+    "image": "bike10.png",
+    "images": ["bike10.png", "bike02.png", "bike09.png"],
+    "price": 29500000,
+    "stock": 3,
+    "soldCount": 13,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Hydroformed Triple Butted thương hiệu Ý danh tiếng.",
+        "Công nghệ khung": "Công nghệ BAT và K-VID giảm chấn động đường trường.",
+        "Phuộc trước": "Phuộc carbon sợi Kevlar triệt tiêu rung xóc.",
+        "Ghi-đông (Tay lái)": "Reparto Corse hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Reparto Corse hợp kim nhôm 3D Forged."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Sora R3000 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ vận hành êm ái và bền bỉ.",
+        "Gạt đĩa (Trước)": "Shimano Sora R3000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora R3000.",
+        "Đùi đĩa (Giò dĩa)": "Shimano Sora 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh ngàm Reparto Corse hợp kim nhôm.",
+        "Kích thước bánh": "700c chuẩn đường trường châu Âu.",
+        "Lốp xe": "Vittoria Zaffiro V 700x25c.",
+        "Trọng lượng": "9.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-046",
+    "name": "Giant Momentum iNeed Street",
+    "brand": "Giant",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M"],
+    "colors": ["Xanh rêu", "Kem sữa", "Xám đậm"],
+    "image": "bike05.png",
+    "images": ["bike05.png", "bike12.png", "bike16.png"],
+    "price": 9800000,
+    "stock": 12,
+    "soldCount": 36,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX tích hợp sẵn giá để bình nước và baga sau.",
+        "Công nghệ khung": "Thiết kế thời trang đô thị, dáng ngồi thẳng thoải mái.",
+        "Phuộc trước": "Phuộc thép Chromoly nhẹ, hấp thụ chấn động mặt phố.",
+        "Ghi-đông (Tay lái)": "Hợp kim nhôm hơi cong cổ điển.",
+        "Pô-tăng (Cổ lái)": "Hợp kim nhôm dễ điều chỉnh tầm tay."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano RevoShift 7 tốc độ dạng vặn.",
+        "Tốc độ": "7 tốc độ nhẹ nhàng khi dạo phố và đi làm.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 42T có chắn xích đồng màu khung.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney 7S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm 42T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm nhẹ, dễ bảo trì.",
+        "Kích thước bánh": "700c lướt êm trên đường nhựa.",
+        "Lốp xe": "Kenda Kwest 700x32c.",
+        "Trọng lượng": "12.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-047",
+    "name": "Tern Verge N8",
+    "brand": "Tern",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen xanh", "Bạc đen", "Đỏ đen"],
+    "image": "bike11.png",
+    "images": ["bike11.png", "bike15.png", "bike04.png"],
+    "price": 21900000,
+    "originalPrice": 24500000,
+    "discount": "Giảm 11%",
+    "stock": 5,
+    "soldCount": 14,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Hydroformed 7005 siêu nhẹ, tối ưu tốc độ.",
+        "Công nghệ khung": "Bản lề OCL+ cùng công nghệ N-Fold gập gọn nhanh chóng.",
+        "Phuộc trước": "Phuộc hợp kim nhôm khí động học.",
+        "Ghi-đông (Tay lái)": "Kinetix Comp hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập Physis 3D cứng cáp như xe khung liền."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 1x8 tốc độ.",
+        "Tốc độ": "8 tốc độ tỉ số truyền tối ưu cho đường trường đô thị.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T CNC chống tuột xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Claris 8S.",
+        "Đùi đĩa (Giò dĩa)": "FSA Vero hợp kim nhôm 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V Kinetix SpeedStop phản hồi nhạy.",
+        "Kích thước bánh": "20 inch vành nhẹ chạy trớn cao.",
+        "Lốp xe": "Schwalbe Kojak 20x1.35\" lốp trơn tốc độ.",
+        "Trọng lượng": "11.0 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-048",
+    "name": "Scott Aspect 950",
+    "brand": "Scott",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L", "XL"],
+    "colors": ["Xám đen", "Cam đất", "Xanh rêu"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 16200000,
+    "stock": 0,
+    "soldCount": 21,
+    "isNew": false,
+    "status": "Hết hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 ống định hình nhẹ, tư thế lái thoải mái.",
+        "Công nghệ khung": "Đi dây âm sườn gọn gàng, ngàm gắn chân chống tích hợp.",
+        "Phuộc trước": "Suntour XCT30-HLO hành trình 100mm có khóa hành trình.",
+        "Ghi-đông (Tay lái)": "Syncros 3.0 rộng 720mm hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Syncros 3.0 góc nghiêng 7°."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano SL-M2010 Rapidfire Plus 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ leo dốc và đổ đèo linh hoạt.",
+        "Gạt đĩa (Trước)": "Shimano FD-M2020.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus RD-M2000 9S.",
+        "Đùi đĩa (Giò dĩa)": "Shimano FC-MT2102 36/22T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro HDM275.",
+        "Kích thước bánh": "29 inch lướt êm qua địa hình đá sỏi.",
+        "Lốp xe": "Kenda Booster 29x2.4\" bản rộng bám đường.",
+        "Trọng lượng": "14.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-049",
+    "name": "Twitter Sniper 2.0",
+    "brand": "Twitter",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen bạc", "Đỏ đen", "Xanh dương"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 12800000,
+    "originalPrice": 14500000,
+    "discount": "Giảm 12%",
+    "stock": 11,
+    "soldCount": 43,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 7005 siêu nhẹ không mối hàn, dáng khí động học.",
+        "Công nghệ khung": "Sơn tĩnh điện UV chống phai màu, đi dây âm khung.",
+        "Phuộc trước": "Phuộc Carbon 18K nhẹ và êm ái.",
+        "Ghi-đông (Tay lái)": "Twitter hợp kim nhôm dáng đua Drop bar.",
+        "Pô-tăng (Cổ lái)": "Twitter hợp kim nhôm nhẹ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Lắc tay Retrospec 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ tỷ số truyền mượt mà trên đường trường.",
+        "Gạt đĩa (Trước)": "Retrospec 2S.",
+        "Củ đề / Gạt líp (Sau)": "Retrospec 11S.",
+        "Đùi đĩa (Giò dĩa)": "Prowheel trục rỗng 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh ngàm hợp kim nhôm Tektro đường trường.",
+        "Kích thước bánh": "700c vành nhôm cao 36mm.",
+        "Lốp xe": "Innova-Pro 700x25c.",
+        "Trọng lượng": "9.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-050",
+    "name": "Dahon K3 Plus",
+    "brand": "Dahon",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đỏ đen", "Vàng đen", "Trắng bạc"],
+    "image": "bike17.png",
+    "images": ["bike17.png", "bike15.png", "bike04.png"],
+    "price": 17600000,
+    "stock": 6,
+    "soldCount": 16,
+    "isNew": true,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm siêu nhẹ tối ưu trọng lượng chỉ dưới 10kg.",
+        "Công nghệ khung": "Cáp gia cường Deltec tăng độ cứng khung khi đạp nước rút.",
+        "Phuộc trước": "Phuộc hợp kim nhôm nhẹ, điều hướng linh hoạt.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm siêu nhẹ.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập nhôm liền khối chắc chắn."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Dahon Custom 9 tốc độ.",
+        "Tốc độ": "9 tốc độ đáp ứng tốt cả đường phố bằng lẫn dốc cầu.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 55T CNC tốc độ cao.",
+        "Củ đề / Gạt líp (Sau)": "Dahon 9S hành trình ngắn chống chạm đất.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rỗng 55T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau dừng xe an toàn.",
+        "Kích thước bánh": "16 inch (349) nhỏ gọn nhưng chạy trớn ấn tượng.",
+        "Lốp xe": "CST 16x1.35\" áp suất cao lướt êm.",
+        "Trọng lượng": "9.8 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-051",
+    "name": "Giant Talon 1",
+    "brand": "Giant",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen nhám", "Xanh navy", "Xám bạc"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 16900000,
+    "originalPrice": 18900000,
+    "discount": "Giảm 11%",
+    "stock": 9,
+    "soldCount": 27,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX nhẹ, thiết kế hình học thể thao ổn định.",
+        "Công nghệ khung": "Đi dây âm sườn gọn gàng, sơn tĩnh điện chống trầy.",
+        "Phuộc trước": "Phuộc hơi SXC32-2 RL hành trình 100mm có khóa trên tay lái.",
+        "Ghi-đông (Tay lái)": "Giant Connect Trail hợp kim nhôm rộng 780mm.",
+        "Pô-tăng (Cổ lái)": "Giant Sport hợp kim nhôm góc 7 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore M4100 1x10 tốc độ.",
+        "Tốc độ": "10 tốc độ líp 11-42T leo dốc mượt mà.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore M5120 Shadow+ ổn định xích.",
+        "Đùi đĩa (Giò dĩa)": "ProWheel Charm hợp kim nhôm 32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro TKD 143 đĩa 180/160mm.",
+        "Kích thước bánh": "29 inch vượt địa hình gồ ghề êm ái.",
+        "Lốp xe": "Kenda Booster 29x2.4\" bám đất tốt.",
+        "Trọng lượng": "13.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-052",
+    "name": "Giant TCR Advanced 2 Disc",
+    "brand": "Giant",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen carbon", "Xanh dương", "Đỏ đô"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 46500000,
+    "stock": 4,
+    "soldCount": 14,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Advanced-Grade siêu nhẹ tối ưu tỷ lệ cứng/trọng lượng.",
+        "Công nghệ khung": "Ống khung khí động học cắt gió, cọc yên Variant Carbon.",
+        "Phuộc trước": "Phuộc Full Carbon OverDrive hấp thụ rung chấn đường trường.",
+        "Ghi-đông (Tay lái)": "Giant Contact hợp kim nhôm dáng đua Drop bar.",
+        "Pô-tăng (Cổ lái)": "Giant Contact hợp kim nhôm cứng vững."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7020 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ chuyển số nhanh và chính xác.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000 GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 52/36T truyền lực tối đa."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105 kiểm soát tốc độ chuẩn xác.",
+        "Kích thước bánh": "700c vành Giant PR-2 Disc không săm.",
+        "Lốp xe": "Giant Course 1 Tubeless 700x25c.",
+        "Trọng lượng": "8.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-053",
+    "name": "Giant FastRoad AR 2",
+    "brand": "Giant",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen nhám", "Xám titan"],
+    "image": "bike08.png",
+    "images": ["bike08.png", "bike18.png", "bike19.png"],
+    "price": 21500000,
+    "originalPrice": 23900000,
+    "discount": "Giảm 10%",
+    "stock": 7,
+    "soldCount": 19,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX lai giữa tốc độ xe đua và sự thoải mái đi phố.",
+        "Công nghệ khung": "Cọc yên D-Fuse giảm chấn động, đi dây âm khung.",
+        "Phuộc trước": "Phuộc carbon composite nhẹ, phản hồi tay lái nhạy.",
+        "Ghi-đông (Tay lái)": "Giant Connect XC tay ngang kèm bao tay giảm mỏi.",
+        "Pô-tăng (Cổ lái)": "Giant Contact hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT Advent X 1x10 tốc độ.",
+        "Tốc độ": "10 tốc độ tối giản, dễ vận hành trong đô thị.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 42T có chắn bảo vệ.",
+        "Củ đề / Gạt líp (Sau)": "MicroSHIFT Advent X 10S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 42T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro HD-R280.",
+        "Kích thước bánh": "700c lướt nhanh và đầm chắc.",
+        "Lốp xe": "Giant Gavia Fondo AR 700x40c Tubeless.",
+        "Trọng lượng": "10.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-054",
+    "name": "Dahon Launch D8",
+    "brand": "Dahon",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen nhám", "Cam cháy", "Xám bạc"],
+    "image": "bike15.png",
+    "images": ["bike15.png", "bike04.png", "bike14.png"],
+    "price": 15800000,
+    "stock": 8,
+    "soldCount": 22,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Dalloy siêu cứng, thiết kế khớp gập giấu kín.",
+        "Công nghệ khung": "Công nghệ khóa bản lề Jaw tăng độ vững chắc khi đạp mạnh.",
+        "Phuộc trước": "Phuộc hợp kim nhôm nhẹ, điều hướng linh hoạt.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm 6061 rộng 580mm.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập Radius V điều chỉnh chiều cao."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 8 tốc độ.",
+        "Tốc độ": "8 tốc độ linh hoạt trên nhiều cung đường phố.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 53T kèm chắn xích nhôm CNC.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus 8S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 53T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau dừng xe an toàn.",
+        "Kích thước bánh": "20 inch cơ động dễ mang lên tàu xe.",
+        "Lốp xe": "Kenda Kwest 20x1.5\" lăn êm trên đường nhựa.",
+        "Trọng lượng": "11.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-055",
+    "name": "Trek X-Caliber 8",
+    "brand": "Trek",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L", "XL"],
+    "colors": ["Xanh navy", "Đen mờ", "Xám xi măng"],
+    "image": "bike07.png",
+    "images": ["bike07.png", "bike01.png", "bike06.png"],
+    "price": 28900000,
+    "originalPrice": 32500000,
+    "discount": "Giảm 11%",
+    "stock": 5,
+    "soldCount": 16,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha Gold siêu nhẹ, trục Boost 141 cứng vững.",
+        "Công nghệ khung": "Đi dây âm sườn toàn bộ, tương thích cọc yên tăng giảm.",
+        "Phuộc trước": "Phuộc hơi RockShox Judy Silver hành trình 100mm có khóa phuộc.",
+        "Ghi-đông (Tay lái)": "Bontrager hợp kim nhôm rộng 720mm.",
+        "Pô-tăng (Cổ lái)": "Bontrager Elite 31.8mm chuẩn Blendr."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore M6100 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp 10-51T chinh phục dốc cao.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 30T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano XT M8100 Shadow Plus.",
+        "Đùi đĩa (Giò dĩa)": "Shimano MT511 hợp kim nhôm."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "29 inch vành Bontrager Kovee Tubeless Ready.",
+        "Lốp xe": "Maxxis Ardent Race 29x2.35\".",
+        "Trọng lượng": "12.8 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-056",
+    "name": "Trek Emonda ALR 5",
+    "brand": "Trek",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đỏ mận", "Xám titan", "Đen bóng"],
+    "image": "bike09.png",
+    "images": ["bike09.png", "bike02.png", "bike10.png"],
+    "price": 44900000,
+    "stock": 3,
+    "soldCount": 11,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm siêu nhẹ Alpha 300 Series công nghệ hàn tàng hình.",
+        "Công nghệ khung": "Ống khung Kammtail khí động học tối ưu leo đèo và nước rút.",
+        "Phuộc trước": "Phuộc Full Carbon Emonda SL hấp thụ xung lực.",
+        "Ghi-đông (Tay lái)": "Bontrager Comp VR-C hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Bontrager Elite 31.8mm, góc 7 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7020 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ vận hành mượt mà ở cường độ cao.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105 phẳng.",
+        "Kích thước bánh": "700c vành Bontrager Paradigm SL.",
+        "Lốp xe": "Bontrager R1 Hard-Case Lite 700x28c.",
+        "Trọng lượng": "9.0 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-057",
+    "name": "Trek FX 3 Disc",
+    "brand": "Trek",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen nhám", "Đỏ đô", "Xanh dương"],
+    "image": "bike13.png",
+    "images": ["bike13.png", "bike08.png", "bike12.png"],
+    "price": 21900000,
+    "stock": 10,
+    "soldCount": 29,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha Gold nhẹ, thiết kế Fitness thể thao linh hoạt.",
+        "Công nghệ khung": "Đi dây âm sườn, có sẵn ngàm gắn baga và chân chống.",
+        "Phuộc trước": "Phuộc Carbon FX nhẹ, giảm chấn cổ tay khi đi đường dài.",
+        "Ghi-đông (Tay lái)": "Bontrager Satellite Plus IsoZone giảm tê tay.",
+        "Pô-tăng (Cổ lái)": "Bontrager Elite 31.8mm chuẩn Blendr."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore M4100 1x10 tốc độ.",
+        "Tốc độ": "10 tốc độ líp 11-46T leo dốc nhẹ nhàng.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 40T có chắn bảo vệ.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore M5120.",
+        "Đùi đĩa (Giò dĩa)": "Prowheel hợp kim nhôm 40T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT201.",
+        "Kích thước bánh": "700c tốc độ và ổn định.",
+        "Lốp xe": "Bontrager H2 Comp 700x32c.",
+        "Trọng lượng": "11.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-058",
+    "name": "Tern Verge P10",
+    "brand": "Tern",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Xám đen", "Đỏ bạc", "Xanh rêu"],
+    "image": "bike11.png",
+    "images": ["bike11.png", "bike15.png", "bike04.png"],
+    "price": 34500000,
+    "originalPrice": 38000000,
+    "discount": "Giảm 9%",
+    "stock": 4,
+    "soldCount": 12,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Hydroformed 7005 siêu nhẹ, thiết kế khí động học.",
+        "Công nghệ khung": "Khớp gập OCL+ chắc chắn kết hợp công nghệ N-Fold.",
+        "Phuộc trước": "Phuộc Tarsus hợp kim nhôm Hydroformed cứng cáp.",
+        "Ghi-đông (Tay lái)": "Kinetix Comp hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập Physis 3D kèm khóa Syntace VRO điều chỉnh góc."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore 1x10 tốc độ.",
+        "Tốc độ": "10 tốc độ líp rộng 11-40T bứt tốc mạnh mẽ.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 53T CNC chống tuột xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore Shadow+ 10S.",
+        "Đùi đĩa (Giò dĩa)": "FSA Vero hợp kim nhôm 53T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "20 inch (451) vành Kinetix Pro chạy trớn vượt trội.",
+        "Lốp xe": "Schwalbe Durano 20x1-1/8\" tốc độ cao.",
+        "Trọng lượng": "11.7 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-059",
+    "name": "Specialized Chisel Comp",
+    "brand": "Specialized",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đỏ cam", "Đen nhám", "Xanh bạc hà"],
+    "image": "bike06.png",
+    "images": ["bike06.png", "bike01.png", "bike07.png"],
+    "price": 36500000,
+    "stock": 4,
+    "soldCount": 13,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm D'Aluisio Smartweld M5 nhẹ nhất phân khúc XC nhôm.",
+        "Công nghệ khung": "Công nghệ hàn thông minh tối ưu độ cứng và giảm chấn.",
+        "Phuộc trước": "Phuộc hơi RockShox Judy Gold hành trình 100mm có khóa phuộc.",
+        "Ghi-đông (Tay lái)": "Specialized Alloy XC Minirise rộng 750mm.",
+        "Pô-tăng (Cổ lái)": "Specialized 3D-forged hợp kim nhôm 6 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "SRAM NX Eagle 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp 11-50T chinh phục địa hình kỹ thuật.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T X-Sync 2 chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "SRAM NX Eagle 12S.",
+        "Đùi đĩa (Giò dĩa)": "SRAM X1000 Eagle DUB."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực SRAM Level T.",
+        "Kích thước bánh": "29 inch không săm Tubeless Ready.",
+        "Lốp xe": "Specialized Fast Trak Control 29x2.35\".",
+        "Trọng lượng": "11.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-060",
+    "name": "Specialized Tarmac SL6 Sport",
+    "brand": "Specialized",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Đen carbon", "Xanh ngọc", "Trắng bạc"],
+    "image": "bike10.png",
+    "images": ["bike10.png", "bike02.png", "bike09.png"],
+    "price": 62000000,
+    "originalPrice": 68000000,
+    "discount": "Giảm 9%",
+    "stock": 2,
+    "soldCount": 7,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon FACT 9r thiết kế Rider-First Engineered chuẩn đua.",
+        "Công nghệ khung": "Tối ưu khí động học và độ cứng theo từng kích cỡ khung.",
+        "Phuộc trước": "Phuộc Full Carbon FACT nhẹ và chính xác khi vào cua.",
+        "Ghi-đông (Tay lái)": "Specialized Shallow Drop hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Specialized 3D-forged hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7020 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ chuẩn thi đấu đường trường.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000 GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105.",
+        "Kích thước bánh": "700c vành DT Swiss R470 Disc bền bỉ.",
+        "Lốp xe": "Turbo Pro 700x26c bám cua cực tốt.",
+        "Trọng lượng": "8.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-061",
+    "name": "Specialized Diverge E5",
+    "brand": "Specialized",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen nhám", "Cam đất"],
+    "image": "bike18.png",
+    "images": ["bike18.png", "bike08.png", "bike19.png"],
+    "price": 27500000,
+    "stock": 6,
+    "soldCount": 18,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm E5 Premium thiết kế Gravel đường trường đa địa hình.",
+        "Công nghệ khung": "Nhiều ngàm gắn túi bikepacking và bình nước.",
+        "Phuộc trước": "Phuộc Full Carbon FACT nhẹ, triệt tiêu rung xóc đường sỏi.",
+        "Ghi-đông (Tay lái)": "Specialized Shallow Drop hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Specialized 3D-forged hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Claris 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ linh hoạt đường nhựa lẫn đường mòn.",
+        "Gạt đĩa (Trước)": "Shimano Claris.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Claris 8S.",
+        "Đùi đĩa (Giò dĩa)": "Shimano Claris 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Tektro Mira đĩa 160mm.",
+        "Kích thước bánh": "700c vành Axis Elite Disc.",
+        "Lốp xe": "Specialized Pathfinder Sport 700x38c.",
+        "Trọng lượng": "10.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-062",
+    "name": "Brompton P Line Urban",
+    "brand": "Brompton",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Xám titan", "Đen bóng", "Xanh dương"],
+    "image": "bike14.png",
+    "images": ["bike14.png", "bike15.png", "bike04.png"],
+    "price": 64500000,
+    "stock": 2,
+    "soldCount": 5,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Khung chính thép hàn thủ công kết hợp đuôi sau và phuộc Titan siêu nhẹ.",
+        "Công nghệ khung": "Gập gọn 3 khúc trong 15 giây, nhẹ hơn dòng C Line gần 2kg.",
+        "Phuộc trước": "Phuộc Titan siêu nhẹ giảm chấn tự nhiên.",
+        "Ghi-đông (Tay lái)": "Tay lái Mid-rise hợp kim nhôm đen anodized.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập thép Brompton chắc chắn."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Tay bấm 4 tốc độ thế hệ mới siêu nhẹ.",
+        "Tốc độ": "4 tốc độ tối ưu di chuyển nhanh trong đô thị.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 50T CNC.",
+        "Củ đề / Gạt líp (Sau)": "Củ đề 4S thiết kế riêng cho bánh 16 inch.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 6061 50T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh ngàm hai trục Brompton chính xác.",
+        "Kích thước bánh": "16 inch siêu gọn mang lên tàu điện hoặc văn phòng.",
+        "Lốp xe": "Continental Contact Urban 16x1.35\".",
+        "Trọng lượng": "9.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-063",
+    "name": "Cannondale Scalpel HT Carbon 4",
+    "brand": "Cannondale",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L"],
+    "colors": ["Xanh rêu", "Đen carbon", "Cam đất"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 54000000,
+    "originalPrice": 59500000,
+    "discount": "Giảm 9%",
+    "stock": 3,
+    "soldCount": 8,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Proportional Response tối ưu hình học theo từng size.",
+        "Công nghệ khung": "Vùng uốn Flex Zones giảm xóc đuôi sau, đi dây âm khung.",
+        "Phuộc trước": "Phuộc hơi RockShox SID SL hành trình 100mm có khóa trên tay lái.",
+        "Ghi-đông (Tay lái)": "Cannondale 2 Flat hợp kim nhôm rộng 760mm.",
+        "Pô-tăng (Cổ lái)": "Cannondale 2 hợp kim nhôm 6061."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore M6100 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp 10-51T leo dốc chuyên nghiệp.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano XT 12S Shadow+.",
+        "Đùi đĩa (Giò dĩa)": "Shimano M5121 32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT501 đĩa 160/160mm.",
+        "Kích thước bánh": "29 inch vành WTB STX i23 Tubeless Ready.",
+        "Lốp xe": "Schwalbe Racing Ray & Racing Ralph 29x2.25\".",
+        "Trọng lượng": "10.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-064",
+    "name": "Cannondale SuperSix EVO 4",
+    "brand": "Cannondale",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen bóng", "Cam cháy", "Xám bạc"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 68500000,
+    "stock": 2,
+    "soldCount": 6,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon khí động học thế hệ mới siêu nhẹ và xé gió.",
+        "Công nghệ khung": "Đi dây âm giấu kín qua cổ lái Delta Steerer.",
+        "Phuộc trước": "Phuộc Full Carbon SuperSix EVO giảm chấn tối ưu.",
+        "Ghi-đông (Tay lái)": "Vision Trimax Aero hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Cannondale C1 Conceal đi dây âm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7120 2x12 tốc độ.",
+        "Tốc độ": "24 tốc độ chuyển số mượt mà ở tốc độ cao.",
+        "Gạt đĩa (Trước)": "Shimano 105 12S.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 12S.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 R7100 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105 đĩa 160/160mm.",
+        "Kích thước bánh": "700c vành DT Swiss R470 db.",
+        "Lốp xe": "Vittoria Rubino Pro Bright Black 700x25c.",
+        "Trọng lượng": "8.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-065",
+    "name": "Cannondale Topstone 4",
+    "brand": "Cannondale",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen nhám", "Vàng cát", "Xanh rêu"],
+    "image": "bike19.png",
+    "images": ["bike19.png", "bike18.png", "bike08.png"],
+    "price": 26800000,
+    "originalPrice": 29900000,
+    "discount": "Giảm 10%",
+    "stock": 6,
+    "soldCount": 15,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm SmartForm C2 thiết kế Gravel đường dài đa năng.",
+        "Công nghệ khung": "Nhiều ngàm gắn phụ kiện trên khung và phuộc.",
+        "Phuộc trước": "Phuộc Full Carbon Topstone nhẹ, hấp thụ chấn động tốt.",
+        "Ghi-đông (Tay lái)": "Cannondale 3 hợp kim nhôm loe 16 độ.",
+        "Pô-tăng (Cổ lái)": "Cannondale 3 hợp kim nhôm 6061."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT Advent X 1x10 tốc độ.",
+        "Tốc độ": "10 tốc độ líp 11-48T leo đèo nhẹ nhàng.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 40T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "MicroSHIFT Advent X 10S.",
+        "Đùi đĩa (Giò dĩa)": "Prowheel Charm 40T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Promax Render R đĩa 160/160mm.",
+        "Kích thước bánh": "700c vành GXD 1.0 bền bỉ.",
+        "Lốp xe": "WTB Riddler Comp 700x37c.",
+        "Trọng lượng": "10.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-066",
+    "name": "Birdy R20 Disc",
+    "brand": "Birdy",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Xám titan", "Đen vàng", "Xanh navy"],
+    "image": "bike17.png",
+    "images": ["bike17.png", "bike15.png", "bike04.png"],
+    "price": 52000000,
+    "stock": 3,
+    "soldCount": 6,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Monocoque nguyên khối không khớp gập giữa khung.",
+        "Công nghệ khung": "Hệ thống giảm xóc trước và sau độc lập chạy êm như xe lớn.",
+        "Phuộc trước": "Phuộc nhún lò xo giò gà đặc trưng của Birdy.",
+        "Ghi-đông (Tay lái)": "Hợp kim nhôm thể thao rộng 540mm.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập 3D điều chỉnh góc nghiêng linh hoạt."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 1x11 tốc độ.",
+        "Tốc độ": "11 tốc độ bứt tốc ấn tượng trên đường phố.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T CNC kèm chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000 11S.",
+        "Đùi đĩa (Giò dĩa)": "Birdy hợp kim nhôm rỗng 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ dầu Juin Tech R1 hiệu năng cao.",
+        "Kích thước bánh": "20 inch (406) vành Hubsmith chạy trớn cực tốt.",
+        "Lốp xe": "Panaracer Minits Tough 20x1.25\".",
+        "Trọng lượng": "10.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-067",
+    "name": "Merida Big Seven 100",
+    "brand": "Merida",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M"],
+    "colors": ["Xanh rêu", "Đen nhám", "Đỏ cam"],
+    "image": "bike07.png",
+    "images": ["bike07.png", "bike01.png", "bike06.png"],
+    "price": 14800000,
+    "stock": 11,
+    "soldCount": 25,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm TFS III nhẹ, đi dây âm khung thẩm mỹ.",
+        "Công nghệ khung": "Hình học khung thoải mái phù hợp vóc dáng người châu Á.",
+        "Phuộc trước": "SR Suntour XCR32 LOR hành trình 100mm có khóa phuộc.",
+        "Ghi-đông (Tay lái)": "MERIDA EXPERT CC hợp kim nhôm rộng 720mm.",
+        "Pô-tăng (Cổ lái)": "MERIDA COMP CC hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ chuyển số mượt mà.",
+        "Gạt đĩa (Trước)": "Shimano M2020.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Alivio Shadow 9S.",
+        "Đùi đĩa (Giò dĩa)": "Shimano MT101 36/22T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "27.5 inch linh hoạt trên đường mòn và phố.",
+        "Lốp xe": "Maxxis Ikon 27.5x2.2\".",
+        "Trọng lượng": "13.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-068",
+    "name": "Merida Reacto 4000",
+    "brand": "Merida",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Đen carbon", "Xanh ngọc", "Đỏ bạc"],
+    "image": "bike09.png",
+    "images": ["bike09.png", "bike02.png", "bike10.png"],
+    "price": 56000000,
+    "originalPrice": 62000000,
+    "discount": "Giảm 10%",
+    "stock": 3,
+    "soldCount": 9,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon CF3 IV khí động học chuẩn xe đua chuyên nghiệp.",
+        "Công nghệ khung": "Công nghệ tản nhiệt phanh Disc Cooler, đi dây âm toàn phần.",
+        "Phuộc trước": "Phuộc Full Carbon REACTO CF3 IV Disc.",
+        "Ghi-đông (Tay lái)": "MERIDA EXPERT CW hợp kim nhôm khí động học.",
+        "Pô-tăng (Cổ lái)": "FSA SMR ACR đi dây âm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7120 2x12 tốc độ.",
+        "Tốc độ": "24 tốc độ tối ưu tốc độ đường bằng.",
+        "Gạt đĩa (Trước)": "Shimano 105 12S.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 12S.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 52/36T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105 tích hợp tản nhiệt.",
+        "Kích thước bánh": "700c vành MERIDA EXPERT CW cao 30mm.",
+        "Lốp xe": "Continental Ultra Sport III 700x25c.",
+        "Trọng lượng": "8.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-069",
+    "name": "Merida Speeder 200",
+    "brand": "Merida",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xám titan", "Xanh dương", "Đen mờ"],
+    "image": "bike12.png",
+    "images": ["bike12.png", "bike03.png", "bike08.png"],
+    "price": 17800000,
+    "stock": 8,
+    "soldCount": 21,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm SPEEDER LITE II nhẹ, thiết kế thể thao đi phố.",
+        "Công nghệ khung": "Mối hàn mịn công nghệ cao, đi dây âm sườn.",
+        "Phuộc trước": "Phuộc Full Carbon SPEEDER CF2 giảm rung cổ tay.",
+        "Ghi-đông (Tay lái)": "MERIDA COMP TK hợp kim nhôm tay ngang rộng 600mm.",
+        "Pô-tăng (Cổ lái)": "MERIDA COMP CC hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Sora 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ lướt nhanh trên đường nhựa.",
+        "Gạt đĩa (Trước)": "Shimano Sora.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora GS.",
+        "Đùi đĩa (Giò dĩa)": "FSA Tempo 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "700c tốc độ và ổn định.",
+        "Lốp xe": "Maxxis Detonator 700x32c.",
+        "Trọng lượng": "10.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-070",
+    "name": "Dahon Vybe D7",
+    "brand": "Dahon",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Trắng ngọc", "Xanh dương", "Đen nhám"],
+    "image": "bike04.png",
+    "images": ["bike04.png", "bike14.png", "bike15.png"],
+    "price": 10900000,
+    "originalPrice": 12200000,
+    "discount": "Giảm 11%",
+    "stock": 14,
+    "soldCount": 41,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Dalloy nhẹ, cơ chế gập gọn gàng chỉ mất 10 giây.",
+        "Công nghệ khung": "Khớp gập bản lề Vice Grip chắc chắn, chống rung lắc.",
+        "Phuộc trước": "Phuộc thép cường lực chịu tải tốt.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập nhôm điều chỉnh độ cao."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano FT35 dạng bấm 7 tốc độ.",
+        "Tốc độ": "7 tốc độ đáp ứng tốt nhu cầu di chuyển đô thị.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney 7S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm nhẹ, dễ căn chỉnh.",
+        "Kích thước bánh": "20 inch cơ động cao.",
+        "Lốp xe": "Dahon Custom 20x1.5\" bám đường êm ái.",
+        "Trọng lượng": "11.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-071",
+    "name": "Scott Scale 970",
+    "brand": "Scott",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L", "XL"],
+    "colors": ["Vàng chanh", "Đen nhám", "Xám bạc"],
+    "image": "bike06.png",
+    "images": ["bike06.png", "bike01.png", "bike07.png"],
+    "price": 27500000,
+    "stock": 6,
+    "soldCount": 17,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 Custom Butted siêu nhẹ chuẩn đua XC.",
+        "Công nghệ khung": "Đi dây âm khung toàn bộ, chuẩn trục Boost 12x148mm.",
+        "Phuộc trước": "Phuộc hơi RockShox Judy Silver hành trình 100mm có khóa RideLoc.",
+        "Ghi-đông (Tay lái)": "Syncros Alloy 6061 rộng 740mm.",
+        "Pô-tăng (Cổ lái)": "Syncros Alloy 6061 góc 6 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "SRAM SX Eagle Trigger 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp 11-50T chinh phục mọi địa hình.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "SRAM NX Eagle 12S.",
+        "Đùi đĩa (Giò dĩa)": "SRAM SX Eagle DUB 32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "29 inch vành Syncros bền bỉ.",
+        "Lốp xe": "Maxxis Rekon Race 29x2.25\".",
+        "Trọng lượng": "13.2 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-072",
+    "name": "Scott Speedster 20",
+    "brand": "Scott",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen bóng", "Bạc ánh kim"],
+    "image": "bike10.png",
+    "images": ["bike10.png", "bike02.png", "bike09.png"],
+    "price": 31500000,
+    "originalPrice": 35000000,
+    "discount": "Giảm 10%",
+    "stock": 5,
+    "soldCount": 14,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 D.Butted thiết kế Endurance thoải mái.",
+        "Công nghệ khung": "Đi dây âm hoàn toàn từ ghi-đông xuống khung.",
+        "Phuộc trước": "Phuộc Full Carbon Speedster HMF giảm rung chấn.",
+        "Ghi-đông (Tay lái)": "Syncros Creston 2.0 Compact hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Syncros RR2.5 hợp kim nhôm đi dây âm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Tiagra ST-4700 2x10 tốc độ.",
+        "Tốc độ": "20 tốc độ sang số êm ái và chính xác.",
+        "Gạt đĩa (Trước)": "Shimano Tiagra FD-4700.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tiagra RD-4700-GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano Tiagra FC-4700 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Shimano BR-RS305 đĩa 160/160mm.",
+        "Kích thước bánh": "700c vành Syncros Race 24 Disc.",
+        "Lốp xe": "Schwalbe Lugano 700x32c.",
+        "Trọng lượng": "10.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-073",
+    "name": "Polygon Path 3",
+    "brand": "Polygon",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen nhám", "Xám ghi", "Xanh dương"],
+    "image": "bike13.png",
+    "images": ["bike13.png", "bike03.png", "bike12.png"],
+    "price": 12400000,
+    "stock": 12,
+    "soldCount": 33,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm AL6 Urban nhẹ, tư thế ngồi thẳng quan sát tốt.",
+        "Công nghệ khung": "Đi dây âm sườn, có ngàm gắn baga và chắn bùn.",
+        "Phuộc trước": "Phuộc hợp kim nhôm cứng cáp, lái nhạy trong phố.",
+        "Ghi-đông (Tay lái)": "Entity Sport hợp kim nhôm rộng 680mm.",
+        "Pô-tăng (Cổ lái)": "Entity Sport hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus M2010 3x9 tốc độ.",
+        "Tốc độ": "27 tốc độ linh hoạt trên mọi cung đường đô thị.",
+        "Gạt đĩa (Trước)": "Shimano Altus M370.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Alivio M3100.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm 48/36/26T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT201.",
+        "Kích thước bánh": "700c lướt êm trên đường nhựa.",
+        "Lốp xe": "Vee Speedster 700x40c.",
+        "Trọng lượng": "12.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-074",
+    "name": "Tern BYB P8",
+    "brand": "Tern",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Xanh navy", "Bạc ánh kim", "Đen mờ"],
+    "image": "bike15.png",
+    "images": ["bike15.png", "bike11.png", "bike04.png"],
+    "price": 29800000,
+    "stock": 4,
+    "soldCount": 10,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm DoubleDeck gập 3 khúc siêu gọn nhỏ hơn 30% xe gấp thường.",
+        "Công nghệ khung": "Tích hợp bánh xe đẩy Metro Transit dễ kéo như vali.",
+        "Phuộc trước": "Phuộc Tarsus hợp kim nhôm Hydroformed.",
+        "Ghi-đông (Tay lái)": "Hợp kim nhôm 6061 rộng 580mm.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập Physis 3D kèm khóa Andros."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Acera 1x8 tốc độ.",
+        "Tốc độ": "8 tốc độ tỉ số truyền rộng đi phố nhẹ nhàng.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Acera Shadow RD.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 6061 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V Kinetix SpeedStop.",
+        "Kích thước bánh": "20 inch (406) vành nhôm hai lớp.",
+        "Lốp xe": "Schwalbe Citizen 20x1.6\" có dải phản quang.",
+        "Trọng lượng": "14.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-075",
+    "name": "Polygon Xtrada 6",
+    "brand": "Polygon",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen đỏ", "Xanh rêu", "Xám xi măng"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 17500000,
+    "originalPrice": 19800000,
+    "discount": "Giảm 12%",
+    "stock": 9,
+    "soldCount": 28,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALX XC Trail siêu nhẹ, trục Boost cứng cáp.",
+        "Công nghệ khung": "Đi dây âm sườn toàn bộ, sơn tĩnh điện bền bỉ.",
+        "Phuộc trước": "SR Suntour XCR32 LO-R hành trình 120mm có khóa phuộc.",
+        "Ghi-đông (Tay lái)": "Entity Expert hợp kim nhôm rộng 760mm.",
+        "Pô-tăng (Cổ lái)": "Entity Expert hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore SL-M5100 1x11 tốc độ.",
+        "Tốc độ": "11 tốc độ líp 11-51T vượt dốc dễ dàng.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore RD-M5100 Shadow+.",
+        "Đùi đĩa (Giò dĩa)": "Shimano Deore FC-M5100 32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT201.",
+        "Kích thước bánh": "29 inch vành Entity XL2 Tubeless Ready.",
+        "Lốp xe": "Entity Spiderbait 29x2.25\".",
+        "Trọng lượng": "13.7 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-076",
+    "name": "Cervelo Caledonia 105",
+    "brand": "Cervelo",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Đen bóng", "Xanh rêu", "Đỏ mận"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 74000000,
+    "stock": 2,
+    "soldCount": 4,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon cao cấp tối ưu sự cân bằng giữa tốc độ đua và đường dài.",
+        "Công nghệ khung": "Ống khung khí động học cắt gió, hỗ trợ lốp rộng tới 34mm.",
+        "Phuộc trước": "Phuộc Full Carbon Caledonia Tapered giảm chấn tối ưu.",
+        "Ghi-đông (Tay lái)": "Cervelo Alloy hợp kim nhôm dáng đua.",
+        "Pô-tăng (Cổ lái)": "Cervelo Alloy hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7020 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ vận hành chuẩn xác.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000 GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 52/36T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105 đĩa 160/160mm.",
+        "Kích thước bánh": "700c vành Alexrims Boondocks-5D.",
+        "Lốp xe": "Vittoria Zaffiro Pro V Folding 700x30c.",
+        "Trọng lượng": "8.7 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-077",
+    "name": "Marin Fairfax 2",
+    "brand": "Marin",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh dương", "Đen nhám", "Xám bạc"],
+    "image": "bike08.png",
+    "images": ["bike08.png", "bike18.png", "bike13.png"],
+    "price": 14500000,
+    "stock": 9,
+    "soldCount": 24,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Series 2 Fitness nhẹ, thiết kế đến từ California.",
+        "Công nghệ khung": "Đi dây âm sườn gọn gàng, có sẵn lỗ bắt baga và chắn bùn.",
+        "Phuộc trước": "Phuộc hợp kim nhôm 6061 thẳng, phản hồi lái nhạy.",
+        "Ghi-đông (Tay lái)": "Marin hợp kim nhôm tay ngang.",
+        "Pô-tăng (Cổ lái)": "Marin 3D Forged hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Acera 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ chuyển số mượt mà trong phố.",
+        "Gạt đĩa (Trước)": "Shimano TY710.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Acera 8S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 46/30T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro HDM275 đĩa 160mm.",
+        "Kích thước bánh": "700c lăn nhẹ và ổn định.",
+        "Lốp xe": "Marin Fitness 700x35c chống đâm thủng.",
+        "Trọng lượng": "11.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-078",
+    "name": "Java Zelo 7S",
+    "brand": "Java",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Vàng đen", "Đỏ đen", "Trắng xanh"],
+    "image": "bike14.png",
+    "images": ["bike14.png", "bike04.png", "bike15.png"],
+    "price": 6800000,
+    "originalPrice": 7800000,
+    "discount": "Giảm 13%",
+    "stock": 18,
+    "soldCount": 52,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 nhẹ, dáng thể thao gập gọn 2 khúc.",
+        "Công nghệ khung": "Chốt khóa gập hợp kim nhôm an toàn, sơn tĩnh điện bền màu.",
+        "Phuộc trước": "Phuộc thép cường lực chịu tải tốt.",
+        "Ghi-đông (Tay lái)": "DECA hợp kim nhôm tay ngang.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập nhôm tăng giảm chiều cao linh hoạt."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Tourney TX30 7 tốc độ.",
+        "Tốc độ": "7 tốc độ phù hợp đi làm, đi học và dạo phố.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney TZ500 7S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ DECA trước và sau.",
+        "Kích thước bánh": "20 inch nhỏ gọn dễ cất cốp ô tô.",
+        "Lốp xe": "CST 20x1.5\" bám đường tốt.",
+        "Trọng lượng": "12.0 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-079",
+    "name": "Marin Bobcat Trail 4",
+    "brand": "Marin",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh ngọc", "Đen nhám", "Cam cháy"],
+    "image": "bike07.png",
+    "images": ["bike07.png", "bike01.png", "bike06.png"],
+    "price": 16200000,
+    "stock": 7,
+    "soldCount": 20,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Series 2 6061 thiết kế Trail hiện đại.",
+        "Công nghệ khung": "Đi dây âm khung, tương thích cọc yên tăng giảm Dropper.",
+        "Phuộc trước": "SR Suntour XCM HLO hành trình 120mm có khóa phuộc.",
+        "Ghi-đông (Tay lái)": "Marin 31.8 Riser rộng 780mm.",
+        "Pô-tăng (Cổ lái)": "Marin Alloy dài 45mm kiểm soát lái nhạy."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "MicroSHIFT Advent 1x9 tốc độ.",
+        "Tốc độ": "9 tốc độ líp 11-46T chinh phục đường mòn.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T Narrow-Wide chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "MicroSHIFT Advent 9S có khóa căng xích.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro M275 đĩa 180/160mm.",
+        "Kích thước bánh": "29 inch hoặc 27.5 inch tùy size khung.",
+        "Lốp xe": "WTB Trailboss Comp 29x2.25\".",
+        "Trọng lượng": "13.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-080",
+    "name": "Pinarello Razha Disc",
+    "brand": "Pinarello",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Đen bóng", "Xanh navy", "Đỏ đô"],
+    "image": "bike09.png",
+    "images": ["bike09.png", "bike02.png", "bike10.png"],
+    "price": 78000000,
+    "stock": 1,
+    "soldCount": 3,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Torayca T600 thiết kế bất đối xứng Think2 danh tiếng.",
+        "Công nghệ khung": "Ống khung khí động học thừa hưởng DNA dòng Dogma.",
+        "Phuộc trước": "Phuộc Carbon ONDA dạng sóng giảm chấn và ổn định cua.",
+        "Ghi-đông (Tay lái)": "MOST Jaguar XA Aero hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "MOST Tiger Alu Aero."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7020 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ chuẩn đua đường trường.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105.",
+        "Kích thước bánh": "700c vành Fulcrum Racing 800 DB.",
+        "Lốp xe": "Vittoria Zaffiro Pro 700x28c.",
+        "Trọng lượng": "8.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-081",
+    "name": "Cube Hyde Pro",
+    "brand": "Cube",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen nhám", "Xám titan"],
+    "image": "bike19.png",
+    "images": ["bike19.png", "bike08.png", "bike18.png"],
+    "price": 24900000,
+    "stock": 5,
+    "soldCount": 12,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Superlite Urban thiết kế từ Đức siêu bền.",
+        "Công nghệ khung": "Truyền động dây curoa Gates CDX sạch sẽ không cần tra dầu.",
+        "Phuộc trước": "Phuộc cứng hợp kim nhôm nhẹ, phản hồi lái chính xác.",
+        "Ghi-đông (Tay lái)": "CUBE Flat Race Bar rộng 660mm.",
+        "Pô-tăng (Cổ lái)": "CUBE Performance Stem Pro 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Nexus SL-C6000 8 tốc độ.",
+        "Tốc độ": "8 cấp số đùm trong Shimano Nexus chống bụi nước.",
+        "Gạt đĩa (Trước)": "Bánh răng dây curoa Gates CDN 46T.",
+        "Củ đề / Gạt líp (Sau)": "Đùm số trong Shimano Nexus SG-C6001-8D.",
+        "Đùi đĩa (Giò dĩa)": "Gates S150 CDN 46T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano BR-MT200.",
+        "Kích thước bánh": "29 inch lướt êm và vượt ổ gà tốt.",
+        "Lốp xe": "Schwalbe Big Apple 29x2.15\".",
+        "Trọng lượng": "13.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-082",
+    "name": "Fornix F160",
+    "brand": "Fornix",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Cam đen", "Đen đỏ", "Xanh dương"],
+    "image": "bike04.png",
+    "images": ["bike04.png", "bike14.png", "bike15.png"],
+    "price": 3600000,
+    "originalPrice": 4200000,
+    "discount": "Giảm 14%",
+    "stock": 25,
+    "soldCount": 68,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim thép cường lực gập gọn 2 khúc tiết kiệm diện tích.",
+        "Công nghệ khung": "Sơn tĩnh điện chống gỉ sét, chốt khóa an toàn.",
+        "Phuộc trước": "Phuộc cứng thép chịu lực tốt.",
+        "Ghi-đông (Tay lái)": "Tay lái gập điều chỉnh độ cao cho cả trẻ em và người lớn.",
+        "Pô-tăng (Cổ lái)": "Cổ gập hợp kim thép gọn nhẹ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano RevoShift 6 tốc độ dạng vặn.",
+        "Tốc độ": "6 tốc độ đáp ứng tốt nhu cầu đi dạo quanh khu phố.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 48T có chắn bảo vệ.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney TZ500 6S.",
+        "Đùi đĩa (Giò dĩa)": "Thép bọc nhựa 48T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau ổn định.",
+        "Kích thước bánh": "16 inch nhỏ gọn dễ mang lên chung cư.",
+        "Lốp xe": "Lốp 16x1.75\" bám đường đô thị.",
+        "Trọng lượng": "11.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-083",
+    "name": "Cube Aim Pro",
+    "brand": "Cube",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh olive", "Đen nhám", "Cam đỏ"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 15200000,
+    "stock": 8,
+    "soldCount": 21,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Lite AMF nhẹ, thiết kế hình học Agile Ride.",
+        "Công nghệ khung": "Đi dây âm sườn, tích hợp ngàm gắn baga và chân chống.",
+        "Phuộc trước": "SR Suntour XCT hành trình 100mm.",
+        "Ghi-đông (Tay lái)": "CUBE Rise Trail Bar rộng 680mm.",
+        "Pô-tăng (Cổ lái)": "CUBE Performance Stem 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano SL-M315 Rapidfire-Plus 2x8 tốc độ.",
+        "Tốc độ": "16 tốc độ vận hành bền bỉ trên đường mòn.",
+        "Gạt đĩa (Trước)": "Shimano FD-M315.",
+        "Củ đề / Gạt líp (Sau)": "Shimano RD-TX800 8S.",
+        "Đùi đĩa (Giò dĩa)": "Shimano FC-M315 36/22T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro HD-M275 đĩa 160/160mm.",
+        "Kích thước bánh": "29 inch lướt êm qua địa hình sỏi đá.",
+        "Lốp xe": "CUBE IMPAC Smartpac 29x2.25\".",
+        "Trọng lượng": "14.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-084",
+    "name": "Polygon Strattos S4",
+    "brand": "Polygon",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh dương", "Đen bóng", "Trắng đỏ"],
+    "image": "bike10.png",
+    "images": ["bike10.png", "bike02.png", "bike09.png"],
+    "price": 21900000,
+    "originalPrice": 24500000,
+    "discount": "Giảm 11%",
+    "stock": 7,
+    "soldCount": 23,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALX All-Round nhẹ, tối ưu sự thoải mái đường trường.",
+        "Công nghệ khung": "Đi dây âm sườn gọn gàng, mối hàn mịn thẩm mỹ.",
+        "Phuộc trước": "Phuộc Full Carbon ACX nhẹ, hấp thụ rung mặt đường.",
+        "Ghi-đông (Tay lái)": "Entity Sport hợp kim nhôm dáng đua Drop bar.",
+        "Pô-tăng (Cổ lái)": "Entity Sport hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Tiagra ST-4700 2x10 tốc độ.",
+        "Tốc độ": "20 tốc độ chuyển số mượt mà và chính xác.",
+        "Gạt đĩa (Trước)": "Shimano Tiagra FD-4700.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tiagra RD-4700-GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano Tiagra FC-4700 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh ngàm hợp kim nhôm Tektro R315.",
+        "Kích thước bánh": "700c vành Entity XL3.",
+        "Lốp xe": "Performance Tire 700x28c.",
+        "Trọng lượng": "9.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-085",
+    "name": "Giant Revolt 2",
+    "brand": "Giant",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh rêu", "Đen nhám", "Xám cát"],
+    "image": "bike18.png",
+    "images": ["bike18.png", "bike08.png", "bike19.png"],
+    "price": 28500000,
+    "stock": 5,
+    "soldCount": 14,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX thiết kế Gravel đa dụng đường dài.",
+        "Công nghệ khung": "Công nghệ Flip Chip điều chỉnh chiều dài trục cơ sở.",
+        "Phuộc trước": "Phuộc Full Carbon Advanced-Grade hấp thụ rung chấn.",
+        "Ghi-đông (Tay lái)": "Giant Contact XR D-Fuse loe 5 độ giảm mỏi tay.",
+        "Pô-tăng (Cổ lái)": "Giant Contact hợp kim nhôm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Sora 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ chinh phục cả đường nhựa lẫn đường sỏi.",
+        "Gạt đĩa (Trước)": "Shimano Sora.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora GS.",
+        "Đùi đĩa (Giò dĩa)": "FSA Vero Pro 48/32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ Tektro MD-C550 đĩa 160/160mm.",
+        "Kích thước bánh": "700c vành Giant S-X2 Disc không săm.",
+        "Lốp xe": "Giant CrossCut AT 2 700x38c.",
+        "Trọng lượng": "10.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-086",
+    "name": "Giant Expressway 1",
+    "brand": "Giant",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen nhám", "Xám bạc", "Xanh dương"],
+    "image": "bike15.png",
+    "images": ["bike15.png", "bike14.png", "bike04.png"],
+    "price": 13500000,
+    "originalPrice": 15000000,
+    "discount": "Giảm 10%",
+    "stock": 9,
+    "soldCount": 26,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX siêu nhẹ, tích hợp sẵn baga và chắn bùn.",
+        "Công nghệ khung": "Khớp gập hợp kim nhôm chắc chắn, kèm túi đựng xe.",
+        "Phuộc trước": "Phuộc hợp kim nhôm nhẹ, điều hướng linh hoạt.",
+        "Ghi-đông (Tay lái)": "Hợp kim nhôm tay ngang rộng 560mm.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập nhôm điều chỉnh độ cao."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus 8 tốc độ.",
+        "Tốc độ": "8 tốc độ linh hoạt khi đi làm và du lịch.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn bảo vệ.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus 8S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm nhẹ, dễ bảo dưỡng.",
+        "Kích thước bánh": "20 inch cơ động cao trong đô thị.",
+        "Lốp xe": "Kenda Kwest 20x1.5\" lăn êm trên phố.",
+        "Trọng lượng": "12.3 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-087",
+    "name": "Orbea Alma H30",
+    "brand": "Orbea",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L"],
+    "colors": ["Xanh bạc hà", "Đen nhám", "Đỏ cam"],
+    "image": "bike06.png",
+    "images": ["bike06.png", "bike01.png", "bike07.png"],
+    "price": 32900000,
+    "stock": 4,
+    "soldCount": 11,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm Hydroformed Triple Butted thương hiệu Tây Ban Nha.",
+        "Công nghệ khung": "Đi dây âm sườn toàn bộ, chuẩn trục Boost 12x148mm.",
+        "Phuộc trước": "Phuộc hơi SR Suntour RAIDON 32 hành trình 100mm có khóa phuộc.",
+        "Ghi-đông (Tay lái)": "OC1 Flat 31.8mm rộng 740mm.",
+        "Pô-tăng (Cổ lái)": "OC1 3D Forged 31.8mm góc 7 độ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore M6100 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp 10-51T chinh phục dốc gắt.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 32T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore M6100 SGS Shadow Plus.",
+        "Đùi đĩa (Giò dĩa)": "OC1 Alloy forged Boost 32T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT201.",
+        "Kích thước bánh": "29 inch vành Orbea OC1 Tubeless Ready.",
+        "Lốp xe": "Maxxis Ikon 29x2.20\".",
+        "Trọng lượng": "12.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-088",
+    "name": "Bianchi Sprint 105",
+    "brand": "Bianchi",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Xanh Celeste", "Đen bóng", "Trắng bạc"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 59000000,
+    "originalPrice": 65000000,
+    "discount": "Giảm 9%",
+    "stock": 2,
+    "soldCount": 6,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Monocoque siêu nhẹ mang phong cách đua Ý cổ điển.",
+        "Công nghệ khung": "Ống khung khí động học, đi dây âm khung gọn gàng.",
+        "Phuộc trước": "Phuộc Full Carbon Bianchi 1.4\"-1.1/8\" chính xác.",
+        "Ghi-đông (Tay lái)": "Velomann Compact hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Velomann Alloy 6061."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7020 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ vận hành mượt mà trên đường trường.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000 GS.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105 đĩa 160/160mm.",
+        "Kích thước bánh": "700c vành Velomann VR30.",
+        "Lốp xe": "Vittoria Rubino IV 700x28c.",
+        "Trọng lượng": "8.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-089",
+    "name": "Trek Checkpoint ALR 4",
+    "brand": "Trek",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đỏ đô", "Xanh navy", "Đen nhám"],
+    "image": "bike19.png",
+    "images": ["bike19.png", "bike18.png", "bike13.png"],
+    "price": 38900000,
+    "stock": 4,
+    "soldCount": 9,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Nhôm Alpha 300 Series thiết kế Gravel đường dài chuyên dụng.",
+        "Công nghệ khung": "Nhiều ngàm gắn túi khung, baga trước sau và bình nước.",
+        "Phuộc trước": "Phuộc Full Carbon Checkpoint hấp thụ rung xóc mặt đường.",
+        "Ghi-đông (Tay lái)": "Bontrager Elite Gravel hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Bontrager Elite 31.8mm chuẩn Blendr."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano GRX RX400 2x10 tốc độ chuyên Gravel.",
+        "Tốc độ": "20 tốc độ vận hành ổn định trên đường gồ ghề.",
+        "Gạt đĩa (Trước)": "Shimano GRX RX400.",
+        "Củ đề / Gạt líp (Sau)": "Shimano GRX RX400 Shadow Plus.",
+        "Đùi đĩa (Giò dĩa)": "Shimano GRX RX600 46/30T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano GRX RX400.",
+        "Kích thước bánh": "700c vành Bontrager Paradigm Tubeless Ready.",
+        "Lốp xe": "Bontrager GR1 Team Issue 700x40c.",
+        "Trọng lượng": "10.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-090",
+    "name": "Dahon Speed Uno",
+    "brand": "Dahon",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen bóng", "Bạc ánh kim", "Đỏ đô"],
+    "image": "bike11.png",
+    "images": ["bike11.png", "bike15.png", "bike04.png"],
+    "price": 11800000,
+    "stock": 7,
+    "soldCount": 19,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Thép Chromoly 4130 thanh mảnh, tối giản không dây đề dây phanh.",
+        "Công nghệ khung": "Bản lề V-Clamp chắc chắn, gập gọn thanh lịch.",
+        "Phuộc trước": "Phuộc thép Chromoly nhẹ, giảm chấn tự nhiên.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập hợp kim nhôm liền khối."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Hệ thống truyền động đơn tốc độ (Single Speed) siêu bền.",
+        "Tốc độ": "1 tốc độ tối giản, không lo bảo dưỡng bộ đề.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Líp đơn 16T tích hợp phanh đùm ngược (Coaster brake).",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đùm đạp ngược phía sau kết hợp phanh V trước.",
+        "Kích thước bánh": "20 inch cơ động cao trong đô thị.",
+        "Lốp xe": "Schwalbe Big Apple 20x2.0\" êm ái.",
+        "Trọng lượng": "11.0 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-091",
+    "name": "Twitter Leopard Pro",
+    "brand": "Twitter",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen đỏ", "Xám xi măng", "Xanh dương"],
+    "image": "bike07.png",
+    "images": ["bike07.png", "bike01.png", "bike06.png"],
+    "price": 16500000,
+    "originalPrice": 18900000,
+    "discount": "Giảm 13%",
+    "stock": 8,
+    "soldCount": 31,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon EPS siêu nhẹ chuẩn xe đua địa hình XC.",
+        "Công nghệ khung": "Đi dây âm khung toàn bộ, sơn đổi màu tĩnh điện.",
+        "Phuộc trước": "Phuộc hơi Twitter hành trình 100mm có khóa trên tay lái.",
+        "Ghi-đông (Tay lái)": "Twitter hợp kim nhôm nhẹ rộng 720mm.",
+        "Pô-tăng (Cổ lái)": "Twitter hợp kim nhôm CNC."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Retrospec 1x12 tốc độ.",
+        "Tốc độ": "12 tốc độ líp lớn 11-50T vượt đồi dốc dễ dàng.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 34T CNC chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Retrospec 12S.",
+        "Đùi đĩa (Giò dĩa)": "Retrospec trục rỗng hợp kim nhôm."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "29 inch vành hợp kim nhôm hai lớp.",
+        "Lốp xe": "Maxxis Pace 29x2.1\".",
+        "Trọng lượng": "11.8 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-092",
+    "name": "Sava Aurora 7.0 Carbon",
+    "brand": "Sava",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["M", "L"],
+    "colors": ["Đen vàng", "Trắng đỏ", "Xám titan"],
+    "image": "bike09.png",
+    "images": ["bike09.png", "bike02.png", "bike10.png"],
+    "price": 32500000,
+    "originalPrice": 36900000,
+    "discount": "Giảm 12%",
+    "stock": 5,
+    "soldCount": 16,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Toray T800 đạt chuẩn UCI thi đấu quốc tế.",
+        "Công nghệ khung": "Thiết kế khí động học xé gió, đi dây âm toàn phần.",
+        "Phuộc trước": "Phuộc Full Carbon T800 hấp thụ rung chấn.",
+        "Ghi-đông (Tay lái)": "Ghi-đông liền pô-tăng Carbon đầu cá mập.",
+        "Pô-tăng (Cổ lái)": "Liền khối Carbon đi dây âm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7120 2x12 tốc độ.",
+        "Tốc độ": "24 tốc độ chuyển số nhanh và mượt mà.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7100.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7100.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105.",
+        "Kích thước bánh": "700c vành Carbon cao 50mm xé gió.",
+        "Lốp xe": "Continental Ultra Sport 700x25c.",
+        "Trọng lượng": "8.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-093",
+    "name": "Trinx Tempo 1.1 Touring",
+    "brand": "Trinx",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M"],
+    "colors": ["Đen xanh", "Xám cam", "Trắng đen"],
+    "image": "bike12.png",
+    "images": ["bike12.png", "bike03.png", "bike08.png"],
+    "price": 5200000,
+    "originalPrice": 5900000,
+    "discount": "Giảm 12%",
+    "stock": 19,
+    "soldCount": 48,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 nhẹ, thiết kế thể thao đi phố.",
+        "Công nghệ khung": "Sơn tĩnh điện 3 lớp chống trầy xước.",
+        "Phuộc trước": "Phuộc thép cường lực chịu tải tốt.",
+        "Ghi-đông (Tay lái)": "Trinx hợp kim nhôm tay ngang thoải mái.",
+        "Pô-tăng (Cổ lái)": "Trinx hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano SL-A050 3x7 tốc độ.",
+        "Tốc độ": "21 tốc độ đáp ứng tốt nhu cầu đi làm và tập thể dục.",
+        "Gạt đĩa (Trước)": "Shimano Tourney TZ510.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney TZ500.",
+        "Đùi đĩa (Giò dĩa)": "Trinx 28/38/48T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ trước và sau an toàn.",
+        "Kích thước bánh": "700c vành nhôm hai lớp chạy trớn.",
+        "Lốp xe": "CST 700x28c lăn nhẹ trên đường nhựa.",
+        "Trọng lượng": "12.1 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-094",
+    "name": "Tern Link C8",
+    "brand": "Tern",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen vàng", "Xanh dương", "Trắng đỏ"],
+    "image": "bike14.png",
+    "images": ["bike14.png", "bike15.png", "bike04.png"],
+    "price": 13900000,
+    "stock": 10,
+    "soldCount": 27,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 thiết kế gập gọn nhanh chóng trong 10 giây.",
+        "Công nghệ khung": "Khớp gập FBL 2 chắc chắn, nam châm giữ bánh khi gập.",
+        "Phuộc trước": "Phuộc thép Hi-Ten chịu lực cao.",
+        "Ghi-đông (Tay lái)": "Tay lái thẳng hợp kim nhôm 6061.",
+        "Pô-tăng (Cổ lái)": "Trụ lái gập Q-Lock điều chỉnh chiều cao."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano RevoShift 8 tốc độ dạng vặn.",
+        "Tốc độ": "8 tốc độ linh hoạt trên các tuyến phố.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 52T kèm đĩa chắn xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Tourney TX800 8S.",
+        "Đùi đĩa (Giò dĩa)": "Hợp kim nhôm rèn 6061 52T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh V hợp kim nhôm nhẹ, dễ căn chỉnh.",
+        "Kích thước bánh": "20 inch cơ động cao.",
+        "Lốp xe": "Impac StreetPac 20x1.75\" êm ái.",
+        "Trọng lượng": "12.8 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-095",
+    "name": "Trinx X7 Elite",
+    "brand": "Trinx",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen đỏ", "Xanh dương", "Xám bạc"],
+    "image": "bike01.png",
+    "images": ["bike01.png", "bike06.png", "bike07.png"],
+    "price": 9800000,
+    "originalPrice": 11200000,
+    "discount": "Giảm 13%",
+    "stock": 14,
+    "soldCount": 37,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm 6061 không mối hàn, thiết kế thể thao mạnh mẽ.",
+        "Công nghệ khung": "Đi dây âm sườn toàn bộ, sơn tĩnh điện chống trầy.",
+        "Phuộc trước": "Phuộc hơi Trinx hành trình 100mm có khóa trên tay lái.",
+        "Ghi-đông (Tay lái)": "Trinx hợp kim nhôm rộng 720mm.",
+        "Pô-tăng (Cổ lái)": "Trinx hợp kim nhôm 31.8mm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Altus M2010 3x9 tốc độ.",
+        "Tốc độ": "27 tốc độ leo dốc và đi đường trường linh hoạt.",
+        "Gạt đĩa (Trước)": "Shimano Altus M2000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Altus M2000 9S.",
+        "Đùi đĩa (Giò dĩa)": "ProWheel hợp kim nhôm 22/32/44T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano MT200.",
+        "Kích thước bánh": "27.5 inch linh hoạt trên mọi cung đường.",
+        "Lốp xe": "CST Jack Rabbit 27.5x2.1\".",
+        "Trọng lượng": "13.5 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-096",
+    "name": "Java Fuoco Top",
+    "brand": "Java",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen bạc", "Đỏ đen", "Xanh ngọc"],
+    "image": "bike10.png",
+    "images": ["bike10.png", "bike02.png", "bike09.png"],
+    "price": 23900000,
+    "stock": 6,
+    "soldCount": 19,
+    "isNew": false,
+    "status": "Còn hàng",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Toray T800 thiết kế khí động học xé gió.",
+        "Công nghệ khung": "Đi dây âm toàn phần qua ghi-đông và cổ lái.",
+        "Phuộc trước": "Phuộc Full Carbon T800 giảm rung mặt đường.",
+        "Ghi-đông (Tay lái)": "DECA Carbon liền pô-tăng đầu cá mập.",
+        "Pô-tăng (Cổ lái)": "Liền khối Carbon đi dây âm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7000 2x11 tốc độ.",
+        "Tốc độ": "22 tốc độ bứt tốc mượt mà trên đường trường.",
+        "Gạt đĩa (Trước)": "Shimano 105 R7000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 R7000.",
+        "Đùi đĩa (Giò dĩa)": "DECA trục rỗng 50/34T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ dầu DECA hiệu năng cao.",
+        "Kích thước bánh": "700c vành hợp kim nhôm cao 40mm.",
+        "Lốp xe": "Continental Ultra Sport 700x25c.",
+        "Trọng lượng": "8.9 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-097",
+    "name": "Bianchi C-Sport 2",
+    "brand": "Bianchi",
+    "category": "Xe đường phố - Touring",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Xanh Celeste", "Đen nhám", "Xám bạc"],
+    "image": "bike08.png",
+    "images": ["bike08.png", "bike13.png", "bike18.png"],
+    "price": 22500000,
+    "originalPrice": 25000000,
+    "discount": "Giảm 10%",
+    "stock": 5,
+    "soldCount": 15,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm C-Sport Disc nhẹ, thiết kế tinh tế chuẩn Ý.",
+        "Công nghệ khung": "Đi dây âm sườn gọn gàng, hỗ trợ lắp baga và chắn bùn.",
+        "Phuộc trước": "Phuộc hợp kim nhôm 1.1/8\" cứng cáp, lái nhạy.",
+        "Ghi-đông (Tay lái)": "Velomann hợp kim nhôm 6061 rộng 620mm.",
+        "Pô-tăng (Cổ lái)": "Velomann 3D Forged Alloy 6061."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Acera 3x8 tốc độ.",
+        "Tốc độ": "24 tốc độ linh hoạt trên mọi cung đường đô thị.",
+        "Gạt đĩa (Trước)": "Shimano Tourney TY700.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Acera RD-M360.",
+        "Đùi đĩa (Giò dĩa)": "Shimano FC-TY301 42/34/24T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano BR-MT200.",
+        "Kích thước bánh": "700c lướt êm trên đường nhựa.",
+        "Lốp xe": "Kenda Kwick Tendril 700x38c.",
+        "Trọng lượng": "12.0 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-098",
+    "name": "Java Aria Carbon Fold",
+    "brand": "Java",
+    "category": "Xe đạp gấp - Folding",
+    "frameSize": ["S"],
+    "colors": ["Đen carbon", "Xám titan", "Đỏ đen"],
+    "image": "bike17.png",
+    "images": ["bike17.png", "bike15.png", "bike14.png"],
+    "price": 24500000,
+    "stock": 4,
+    "soldCount": 11,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Toray T800 siêu nhẹ, cơ chế gập gọn thể thao.",
+        "Công nghệ khung": "Khớp gập CNC chính xác, đi dây âm khung toàn bộ.",
+        "Phuộc trước": "Phuộc Full Carbon siêu nhẹ hấp thụ rung mặt đường.",
+        "Ghi-đông (Tay lái)": "DECA Carbon tay ngang rộng 560mm.",
+        "Pô-tăng (Cổ lái)": "Cổ lái gập hợp kim nhôm siêu nhẹ."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Sora 2x9 tốc độ.",
+        "Tốc độ": "18 tốc độ cho khả năng bứt tốc như xe đường trường.",
+        "Gạt đĩa (Trước)": "Shimano Sora R3000.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Sora R3000 9S.",
+        "Đùi đĩa (Giò dĩa)": "DECA trục rỗng 53/39T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa cơ dầu DECA đĩa 160/160mm.",
+        "Kích thước bánh": "20 inch (451) vành Carbon cao 40mm.",
+        "Lốp xe": "CST 20x1-3/8\" tốc độ cao.",
+        "Trọng lượng": "9.6 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-099",
+    "name": "Giant Fathom 29 2",
+    "brand": "Giant",
+    "category": "Xe địa hình - MTB",
+    "frameSize": ["M", "L", "XL"],
+    "colors": ["Xanh rêu", "Đen nhám", "Xám titan"],
+    "image": "bike06.png",
+    "images": ["bike06.png", "bike01.png", "bike07.png"],
+    "price": 31500000,
+    "originalPrice": 35000000,
+    "discount": "Giảm 10%",
+    "stock": 5,
+    "soldCount": 13,
+    "isNew": false,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Hợp kim nhôm ALUXX SL-Grade thiết kế Trail đổ đèo mạnh mẽ.",
+        "Công nghệ khung": "Tích hợp sẵn cọc yên tăng giảm Giant Contact Switch Dropper.",
+        "Phuộc trước": "Phuộc hơi Giant Crest 34 RCL hành trình 130mm.",
+        "Ghi-đông (Tay lái)": "Giant Contact TR35 rộng 780mm.",
+        "Pô-tăng (Cổ lái)": "Giant Contact SL 35."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano Deore M4100 1x10 tốc độ.",
+        "Tốc độ": "10 tốc độ líp 11-46T chinh phục địa hình phức tạp.",
+        "Gạt đĩa (Trước)": "Đĩa đơn 30T chống rơi xích.",
+        "Củ đề / Gạt líp (Sau)": "Shimano Deore M5120 Shadow+.",
+        "Đùi đĩa (Giò dĩa)": "Praxis Cadet Boost 30T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Tektro HDM 275 đĩa 180/180mm.",
+        "Kích thước bánh": "29 inch vành Giant AM 29 không săm.",
+        "Lốp xe": "Maxxis Minion DHF & Aggressor 29x2.5\".",
+        "Trọng lượng": "13.4 kg"
+      }
+    }
+  },
+  {
+    "id": "BK-100",
+    "name": "Giant Propel Advanced 2",
+    "brand": "Giant",
+    "category": "Xe đạp đua - Road",
+    "frameSize": ["S", "M", "L"],
+    "colors": ["Đen carbon", "Xanh dương", "Đỏ cam"],
+    "image": "bike02.png",
+    "images": ["bike02.png", "bike09.png", "bike10.png"],
+    "price": 66000000,
+    "stock": 3,
+    "soldCount": 8,
+    "isNew": true,
+    "status": "Sắp hết",
+    "specs": {
+      "Khung sườn và hệ thống lái": {
+        "Khung xe": "Sợi Carbon Advanced-Grade khí động học tối ưu nước rút.",
+        "Công nghệ khung": "Hệ thống dây âm giấu kín hoàn toàn, cọc yên Vector Carbon.",
+        "Phuộc trước": "Phuộc Full Carbon OverDrive Aero cắt gió tối đa.",
+        "Ghi-đông (Tay lái)": "Giant Contact SL Aero hợp kim nhôm.",
+        "Pô-tăng (Cổ lái)": "Giant Contact SL Aero đi dây âm."
+      },
+      "Bộ truyền động (Bộ chuyển số)": {
+        "Tay đề": "Shimano 105 R7120 2x12 tốc độ.",
+        "Tốc độ": "24 tốc độ chuyển số chuẩn xác ở tốc độ cao.",
+        "Gạt đĩa (Trước)": "Shimano 105 12S.",
+        "Củ đề / Gạt líp (Sau)": "Shimano 105 12S.",
+        "Đùi đĩa (Giò dĩa)": "Shimano 105 52/36T."
+      },
+      "Hệ thống phanh và bánh xe": {
+        "Hệ thống phanh": "Phanh đĩa thủy lực Shimano 105 đĩa 160/140mm.",
+        "Kích thước bánh": "700c vành Giant P-A2 Disc không săm.",
+        "Lốp xe": "Giant Gavia Course 1 Tubeless 700x25c.",
+        "Trọng lượng": "8.4 kg"
       }
     }
   }

@@ -222,13 +222,13 @@ export default function BikeList({ selectedCategory = 'Tất cả', searchKeywor
     };
 
     const getTitle = () => {
-        if (Array.isArray(selectedCategory)) return 'XE ĐIỆN & GẤP CHÍNH HÃNG';
         if (isHomePage) return 'DANH SÁCH XE ĐẠP NỔI BẬT';
-        const upper = selectedCategory.toUpperCase();
+        const label = Array.isArray(selectedCategory) ? selectedCategory[0] : selectedCategory;
+        const upper = label.toUpperCase();
         return upper.startsWith('XE ') ? upper : `XE ĐẠP ${upper}`;
     };
 
-    const categoryName = Array.isArray(selectedCategory) ? 'Xe điện & Gấp' : selectedCategory;
+    const categoryName = Array.isArray(selectedCategory) ? selectedCategory[0] : selectedCategory;
 
     const filteredBrandList = availableBrands.filter((b) =>
         b.toLowerCase().includes(brandSearch.toLowerCase())
@@ -641,7 +641,7 @@ export default function BikeList({ selectedCategory = 'Tất cả', searchKeywor
                         <>
                             <div className="row g-4">
                                 {paginatedBikes.map((bike: any) => (
-                                    <BikeCard key={bike.id} bike={bike} onDetailClick={onSelectBike} />
+                                    <BikeCard key={bike.id} bike={bike} onDetailClick={onSelectBike} showCategory={false} />
                                 ))}
                             </div>
                             {renderPagination()}

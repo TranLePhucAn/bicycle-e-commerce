@@ -2,7 +2,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { hasPermission } from '../../services/permissions';
 
-export default function BikeCard({ bike, onDetailClick }: { bike: any; onDetailClick?: (bike: any) => void }) {
+export default function BikeCard({bike, onDetailClick, showCategory = true,}: { bike: any; onDetailClick?: (bike: any) => void; showCategory?: boolean; }) {
     const { user } = useAuth();
     const { isInWishlist, toggleWishlist } = useWishlist();
 
@@ -26,6 +26,17 @@ export default function BikeCard({ bike, onDetailClick }: { bike: any; onDetailC
         const fileName = imagePath.split('/').pop();
         return `/src/assets/images/${fileName}`;
     };
+
+    const wishlistButton = canUseCart && (
+        <button
+            type="button"
+            className="btn btn-sm p-0 border-0 bg-transparent flex-shrink-0"
+            title={liked ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích'}
+            onClick={() => toggleWishlist(bike)}
+        >
+            <i className={`${liked ? 'fa-solid text-danger' : 'fa-regular text-secondary'} fa-heart fs-6`}></i>
+        </button>
+    );
 
     return (
         <div className="col-12 col-sm-6 col-md-4 col-lg-3">
@@ -65,28 +76,34 @@ export default function BikeCard({ bike, onDetailClick }: { bike: any; onDetailC
                 </div>
 
                 <div className="card-body d-flex flex-column">
-                    <div className="d-flex justify-content-between align-items-center mb-1 gap-2">
-                        <small className="text-muted text-truncate">{bike.category}</small>
-                        {canUseCart && (
-                            <button
-                                type="button"
-                                className="btn btn-sm p-0 border-0 bg-transparent flex-shrink-0"
-                                title={liked ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích'}
-                                onClick={() => toggleWishlist(bike)}
+                    {showCategory ? (
+                        <>
+                            <div className="d-flex justify-content-between align-items-center mb-1 gap-2">
+                                <small className="text-muted text-truncate">{bike.category}</small>
+                                {wishlistButton}
+                            </div>
+                            <h5
+                                className="card-title fs-6 fw-bold text-dark text-truncate mb-2"
+                                title={bike.name}
+                                style={{ cursor: 'pointer' }}
+                                onClick={() => onDetailClick?.(bike)}
                             >
-                                <i className={`${liked ? 'fa-solid text-danger' : 'fa-regular text-secondary'} fa-heart fs-6`}></i>
-                            </button>
-                        )}
-                    </div>
-
-                    <h5
-                        className="card-title fs-6 fw-bold text-dark text-truncate mb-2"
-                        title={bike.name}
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => onDetailClick?.(bike)}
-                    >
-                        {bike.name}
-                    </h5>
+                                {bike.name}
+                            </h5>
+                        </>
+                    ) : (
+                        <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <h5
+                                className="card-title fs-6 fw-bold text-dark text-truncate mb-0"
+                                title={bike.name}
+                                style={{ cursor: 'pointer' }}
+                                onClick={() => onDetailClick?.(bike)}
+                            >
+                                {bike.name}
+                            </h5>
+                            {wishlistButton}
+                        </div>
+                    )}
 
                     <div className="mt-auto">
                         <div className="d-flex flex-column justify-content-start mb-2" style={{ minHeight: '48px' }}>

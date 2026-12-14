@@ -17,14 +17,10 @@ interface CatalogManagerPageProps {
 }
 
 const DEFAULT_CATEGORIES = [
-    'Xe địa hình (MTB)',
-    'Xe đạp đua',
-    'Xe đường phố (Touring)',
-    'Xe đạp điện',
-    'Xe đạp điện trợ lực',
+    'Xe địa hình - MTB',
+    'Xe đạp đua - Road',
+    'Xe đường phố - Touring',
     'Xe đạp gấp',
-    'Xe đạp Hybrid',
-    'Cổ điển',
 ];
 
 const ALL_FRAME_SIZES = ['S', 'M', 'L', 'XL'];
@@ -389,90 +385,90 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
                     <div className="table-responsive">
                         <table className="table table-hover align-middle mb-0">
                             <thead className="table-light">
-                                <tr>
-                                    <th>Mã</th>
-                                    <th>Sản phẩm</th>
-                                    <th>Danh mục</th>
-                                    <th className="text-end">Giá bán</th>
-                                    <th className="text-center">Tồn kho</th>
-                                    <th className="text-center">Trạng thái</th>
-                                    <th className="text-end">Thao tác</th>
-                                </tr>
+                            <tr>
+                                <th>Mã</th>
+                                <th>Sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th className="text-end">Giá bán</th>
+                                <th className="text-center">Tồn kho</th>
+                                <th className="text-center">Trạng thái</th>
+                                <th className="text-end">Thao tác</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                {filteredProducts.length === 0 ? (
-                                    <tr>
-                                        <td colSpan={7} className="text-center text-muted py-4">
-                                            Không tìm thấy sản phẩm phù hợp.
+                            {filteredProducts.length === 0 ? (
+                                <tr>
+                                    <td colSpan={7} className="text-center text-muted py-4">
+                                        Không tìm thấy sản phẩm phù hợp.
+                                    </td>
+                                </tr>
+                            ) : (
+                                filteredProducts.map((item) => (
+                                    <tr key={item.id}>
+                                        <td className="fw-semibold text-nowrap">{item.id}</td>
+                                        <td>
+                                            <div className="d-flex align-items-center gap-2">
+                                                <img
+                                                    src={resolvePreviewImage(item.image)}
+                                                    alt={item.name}
+                                                    className="rounded border bg-light object-fit-contain p-1 flex-shrink-0"
+                                                    style={{ width: '44px', height: '44px' }}
+                                                />
+                                                <div>
+                                                    <div className="fw-semibold text-dark">{item.name}</div>
+                                                    <small className="text-muted">{item.brand}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td className="small text-secondary">{item.category}</td>
+                                        <td className="text-end text-nowrap">
+                                            <div className="fw-bold text-danger">{item.price?.toLocaleString('vi-VN')} đ</div>
+                                            {item.originalPrice && (
+                                                <small className="text-muted text-decoration-line-through">
+                                                    {item.originalPrice.toLocaleString('vi-VN')} đ
+                                                </small>
+                                            )}
+                                        </td>
+                                        <td className="text-center fw-semibold">{item.stock}</td>
+                                        <td className="text-center">
+                                            {(() => {
+                                                const statusLabel = getProductStatusLabel(item);
+                                                return (
+                                                    <span
+                                                        className={`badge ${
+                                                            statusLabel === 'Hết hàng'
+                                                                ? 'bg-secondary'
+                                                                : statusLabel === 'Sắp hết'
+                                                                    ? 'bg-warning text-dark'
+                                                                    : 'bg-success'
+                                                        }`}
+                                                    >
+                                                        {statusLabel}
+                                                    </span>
+                                                );
+                                            })()}
+                                        </td>
+                                        <td className="text-end text-nowrap">
+                                            <div className="d-inline-flex gap-1">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm btn-outline-primary"
+                                                    onClick={() => openEditModal(item)}
+                                                >
+                                                    Sửa
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm btn-outline-danger"
+                                                    onClick={() => setDeletingProduct(item)}
+                                                >
+                                                    Xóa
+                                                </button>
+                                            </div>
                                         </td>
                                     </tr>
-                                ) : (
-                                    filteredProducts.map((item) => (
-                                        <tr key={item.id}>
-                                            <td className="fw-semibold text-nowrap">{item.id}</td>
-                                            <td>
-                                                <div className="d-flex align-items-center gap-2">
-                                                    <img
-                                                        src={resolvePreviewImage(item.image)}
-                                                        alt={item.name}
-                                                        className="rounded border bg-light object-fit-contain p-1 flex-shrink-0"
-                                                        style={{ width: '44px', height: '44px' }}
-                                                    />
-                                                    <div>
-                                                        <div className="fw-semibold text-dark">{item.name}</div>
-                                                        <small className="text-muted">{item.brand}</small>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td className="small text-secondary">{item.category}</td>
-                                            <td className="text-end text-nowrap">
-                                                <div className="fw-bold text-danger">{item.price?.toLocaleString('vi-VN')} đ</div>
-                                                {item.originalPrice && (
-                                                    <small className="text-muted text-decoration-line-through">
-                                                        {item.originalPrice.toLocaleString('vi-VN')} đ
-                                                    </small>
-                                                )}
-                                            </td>
-                                            <td className="text-center fw-semibold">{item.stock}</td>
-                                            <td className="text-center">
-                                                {(() => {
-                                                    const statusLabel = getProductStatusLabel(item);
-                                                    return (
-                                                        <span
-                                                            className={`badge ${
-                                                                statusLabel === 'Hết hàng'
-                                                                    ? 'bg-secondary'
-                                                                    : statusLabel === 'Sắp hết'
-                                                                        ? 'bg-warning text-dark'
-                                                                        : 'bg-success'
-                                                            }`}
-                                                        >
-                                                            {statusLabel}
-                                                        </span>
-                                                    );
-                                                })()}
-                                            </td>
-                                            <td className="text-end text-nowrap">
-                                                <div className="d-inline-flex gap-1">
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-sm btn-outline-primary"
-                                                        onClick={() => openEditModal(item)}
-                                                    >
-                                                        Sửa
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-sm btn-outline-danger"
-                                                        onClick={() => setDeletingProduct(item)}
-                                                    >
-                                                        Xóa
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                )}
+                                ))
+                            )}
                             </tbody>
                         </table>
                     </div>
@@ -484,21 +480,33 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
                     className="modal fade show d-block"
                     role="dialog"
                     aria-modal="true"
-                    style={{ backgroundColor: 'rgba(15, 23, 42, 0.55)', zIndex: 1060 }}
+                    style={{ backgroundColor: 'rgba(15, 23, 42, 0.6)', zIndex: 1080 }}
                     onMouseDown={(e) => {
-                        if (e.target === e.currentTarget) setShowModal(false);
+                        if (e.target === e.currentTarget && !saving) setShowModal(false);
                     }}
                 >
-                    <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-                        <div className="modal-content border-0 rounded-4 shadow-lg">
-                            <div className="modal-header bg-dark text-white">
+                    <div
+                        className="modal-dialog modal-lg modal-dialog-centered"
+                        style={{ maxHeight: 'calc(100vh - 2rem)', margin: '1rem auto' }}
+                    >
+                        <div
+                            className="modal-content border-0 rounded-4 shadow-lg overflow-hidden d-flex flex-column"
+                            style={{ maxHeight: 'calc(100vh - 2rem)' }}
+                        >
+                            <div className="modal-header bg-dark text-white flex-shrink-0">
                                 <h5 className="modal-title fw-bold">
                                     {editingId ? `Cập nhật sản phẩm (${editingId})` : 'Thêm sản phẩm mới'}
                                 </h5>
-                                <button type="button" className="btn-close btn-close-white" onClick={() => setShowModal(false)} />
+                                <button
+                                    type="button"
+                                    className="btn-close btn-close-white"
+                                    disabled={saving}
+                                    onClick={() => setShowModal(false)}
+                                />
                             </div>
-                            <form onSubmit={handleSubmit}>
-                                <div className="modal-body p-4">
+
+                            <div className="modal-body p-4" style={{ overflowY: 'auto' }}>
+                                <form id="catalog-product-form" onSubmit={handleSubmit}>
                                     <div className="row g-3">
                                         <div className="col-12 col-md-6">
                                             <label className="form-label small fw-semibold">Tên xe *</label>
@@ -534,12 +542,20 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
                                         </div>
                                         <div className="col-12 col-md-6">
                                             <label className="form-label small fw-semibold">Ảnh đại diện (ví dụ: bike01.png hoặc URL)</label>
-                                            <input
-                                                type="text"
-                                                className="form-control"
-                                                value={form.image}
-                                                onChange={(e) => setForm({ ...form, image: e.target.value })}
-                                            />
+                                            <div className="d-flex align-items-center gap-2">
+                                                <input
+                                                    type="text"
+                                                    className="form-control"
+                                                    value={form.image}
+                                                    onChange={(e) => setForm({ ...form, image: e.target.value })}
+                                                />
+                                                <img
+                                                    src={resolvePreviewImage(form.image)}
+                                                    alt="Preview"
+                                                    className="rounded border bg-light object-fit-contain p-1 flex-shrink-0"
+                                                    style={{ width: '38px', height: '38px' }}
+                                                />
+                                            </div>
                                         </div>
                                         <div className="col-12 col-md-4">
                                             <label className="form-label small fw-semibold">Giá bán (đ) *</label>
@@ -620,16 +636,27 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
                                             </div>
                                         )}
                                     </div>
-                                </div>
-                                <div className="modal-footer bg-light">
-                                    <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setShowModal(false)}>
-                                        Hủy
-                                    </button>
-                                    <button type="submit" className="btn btn-primary btn-sm px-4 fw-semibold" disabled={saving}>
-                                        {saving ? 'Đang lưu...' : editingId ? 'Lưu cập nhật' : 'Thêm sản phẩm'}
-                                    </button>
-                                </div>
-                            </form>
+                                </form>
+                            </div>
+
+                            <div className="modal-footer bg-light flex-shrink-0 py-3 px-4 d-flex justify-content-end gap-2">
+                                <button
+                                    type="button"
+                                    className="btn btn-outline-secondary px-3"
+                                    disabled={saving}
+                                    onClick={() => setShowModal(false)}
+                                >
+                                    Hủy
+                                </button>
+                                <button
+                                    type="submit"
+                                    form="catalog-product-form"
+                                    className="btn btn-primary px-4 fw-semibold"
+                                    disabled={saving}
+                                >
+                                    {saving ? 'Đang lưu...' : editingId ? 'Lưu cập nhật' : 'Thêm sản phẩm'}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -640,7 +667,7 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
                     className="modal fade show d-block"
                     role="dialog"
                     aria-modal="true"
-                    style={{ backgroundColor: 'rgba(15, 23, 42, 0.55)', zIndex: 1060 }}
+                    style={{ backgroundColor: 'rgba(15, 23, 42, 0.6)', zIndex: 1080 }}
                     onMouseDown={(e) => {
                         if (e.target === e.currentTarget) setDeletingProduct(null);
                     }}

@@ -114,19 +114,19 @@ async function resolveVnPayReturn(result: string, txnRef: string): Promise<Payme
     }
 }
 
-const CATEGORY_SLUG_MAP: Record<string, string | string[]> = {
-    mtb: 'Xe địa hình (MTB)',
-    road: 'Xe đạp đua',
-    touring: 'Xe đường phố (Touring)',
-    'electric-folding': ['Xe đạp điện', 'Xe đạp gấp'],
+const CATEGORY_SLUG_MAP: Record<string, string> = {
+    mtb: 'Xe địa hình - MTB',
+    road: 'Xe đạp đua - Road',
+    touring: 'Xe đường phố - Touring',
+    folding: 'Xe đạp gấp - Folding',
 };
 
 function getCategoryPath(category: string | string[]): string {
-    if (Array.isArray(category)) return '/category/electric-folding';
-    if (category === 'Tất cả') return '/';
-    const matchedEntry = Object.entries(CATEGORY_SLUG_MAP).find(([, value]) => value === category);
+    const target = Array.isArray(category) ? category[0] : category;
+    if (!target || target === 'Tất cả') return '/';
+    const matchedEntry = Object.entries(CATEGORY_SLUG_MAP).find(([, value]) => value === target);
     if (matchedEntry) return `/category/${matchedEntry[0]}`;
-    return `/category/${encodeURIComponent(category)}`;
+    return `/category/${encodeURIComponent(target)}`;
 }
 
 function resolveCategorySlug(slug: string | undefined): string | string[] {
