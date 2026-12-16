@@ -66,23 +66,29 @@ function writeArray<T extends FakeRecord>(collection: 'reviews' | 'returnRequest
     writeCollection(collection, value);
 }
 
+function matchesBaseProductId(reviewProductId: string, productId: string): boolean {
+    return reviewProductId === productId || reviewProductId.startsWith(`${productId}-`);
+}
+
 export function canReviewProduct(orderId: string, productId: string, userId: string): boolean {
     const order = readCollection<OrderRecord & FakeRecord>('orders').find((saved) => saved.id === orderId);
     return Boolean(order
         && order.userId === userId
         && getOrderStatus(order) === 'Giao hàng thành công'
-        && order.items.some((item) => (item.originalBikeId || item.id) === productId));
+        && order.items.some((item) => (item.originalBikeId || item.id) === productId || item.id === productId));
 }
 
-export function getProductReview(orderId: string, productId: string, userId: string): ProductReview | null {
+export function getProductReview(orderId: string, productId: string, userId: string, variantId?: string): ProductReview | null {
     return readArray<ProductReview>('reviews').find((review) =>
-        review.orderId === orderId && review.productId === productId && review.userId === userId
+        review.orderId === orderId
+        && review.userId === userId
+        && (matchesBaseProductId(review.productId, productId) || (variantId ? review.productId === variantId : false))
     ) ?? null;
 }
 
 export function getProductReviews(productId: string): ProductReview[] {
     return readArray<ProductReview>('reviews')
-        .filter((review) => review.productId === productId)
+        .filter((review) => matchesBaseProductId(review.productId, productId))
         .sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt));
 }
 
@@ -142,7 +148,7 @@ export function saveProductReview({
     if (!trimmedComment) throw new Error('Vui lòng nhập nội dung đánh giá.');
 
     const reviews = readArray<ProductReview>('reviews');
-    if (reviews.some((review) => review.orderId === orderId && review.productId === productId && review.userId === userId)) {
+    if (reviews.some((review) => review.orderId === orderId && review.userId === userId && matchesBaseProductId(review.productId, productId))) {
         throw new Error('Bạn đã đánh giá sản phẩm này trong đơn hàng.');
     }
     const review: ProductReview = {
