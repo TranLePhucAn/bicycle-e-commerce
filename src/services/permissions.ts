@@ -4,7 +4,7 @@ export type Permission = 'browse-catalog' | 'use-cart' | 'place-order' | 'manage
 const permissionsByRole: Record<UserRole, Permission[]> = {
     viewer: ['browse-catalog'],
     customer: ['browse-catalog', 'use-cart', 'place-order'],
-    'content-manager': ['browse-catalog', 'use-cart', 'place-order', 'manage-catalog', 'manage-content'],
+    'content-manager': ['manage-catalog', 'manage-content'],
 };
 
 export function hasPermission(role: string | null | undefined, permission: Permission): boolean {

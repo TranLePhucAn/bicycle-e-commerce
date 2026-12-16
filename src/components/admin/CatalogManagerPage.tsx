@@ -13,7 +13,7 @@ import { useAuth } from '../../context/AuthContext';
 import { hasPermission } from '../../services/permissions';
 
 interface CatalogManagerPageProps {
-    onGoHome: () => void;
+    onGoHome?: () => void;
 }
 
 const DEFAULT_CATEGORIES = [
@@ -38,7 +38,11 @@ function resolvePreviewImage(imagePath: string | undefined): string {
     return (bikeImages[`../../assets/images/${fileName}`] as string | undefined) || imagePath;
 }
 
-export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps) {
+function getProductStatusLabel(product: BikeProduct): string {
+    return product.status || ((product.stock ?? 0) === 0 ? 'Hết hàng' : (product.stock ?? 0) <= 5 ? 'Sắp hết' : 'Còn hàng');
+}
+
+export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
     const { showToast } = useToast();
     const { user } = useAuth();
     const canManageContent = hasPermission(user?.role, 'manage-content');
@@ -46,6 +50,7 @@ export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps
     const [products, setProducts] = useState<BikeProduct[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
+    const [statusFilter, setStatusFilter] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
@@ -81,7 +86,7 @@ export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps
         loadProducts();
     }, []);
 
-    const filteredProducts = useMemo(() => {
+    const searchedProducts = useMemo(() => {
         const kw = search.trim().toLowerCase();
         if (!kw) return products;
         return products.filter((item) =>
@@ -91,6 +96,81 @@ export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps
             item.category.toLowerCase().includes(kw)
         );
     }, [products, search]);
+
+    const summary = useMemo(() => {
+        const counts = {
+            total: 0,
+            totalUnits: 0,
+            inStock: 0,
+            inStockUnits: 0,
+            lowStock: 0,
+            lowStockUnits: 0,
+            outOfStock: 0,
+            outOfStockUnits: 0,
+        };
+        for (const item of searchedProducts) {
+            const stock = Number(item.stock ?? 0);
+            const label = getProductStatusLabel(item);
+            counts.total += 1;
+            counts.totalUnits += stock;
+            if (label === 'Còn hàng') {
+                counts.inStock += 1;
+                counts.inStockUnits += stock;
+            } else if (label === 'Sắp hết') {
+                counts.lowStock += 1;
+                counts.lowStockUnits += stock;
+            } else if (label === 'Hết hàng') {
+                counts.outOfStock += 1;
+                counts.outOfStockUnits += stock;
+            }
+        }
+        return counts;
+    }, [searchedProducts]);
+
+    const filterCards = [
+        {
+            value: '',
+            label: 'Tất cả sản phẩm',
+            count: summary.total,
+            subtext: `Tồn kho: ${summary.totalUnits}`,
+            textClass: 'text-primary',
+            activeBorder: 'border-primary',
+        },
+        {
+            value: 'Còn hàng',
+            label: 'Còn hàng',
+            count: summary.inStock,
+            subtext: `Tồn kho: ${summary.inStockUnits}`,
+            textClass: 'text-success',
+            activeBorder: 'border-success',
+        },
+        {
+            value: 'Sắp hết',
+            label: 'Sắp hết',
+            count: summary.lowStock,
+            subtext: `Tồn kho: ${summary.lowStockUnits}`,
+            textClass: 'text-warning',
+            activeBorder: 'border-warning',
+        },
+        {
+            value: 'Hết hàng',
+            label: 'Hết hàng',
+            count: summary.outOfStock,
+            subtext: `Tồn kho: ${summary.outOfStockUnits}`,
+            textClass: 'text-secondary',
+            activeBorder: 'border-secondary',
+        },
+    ];
+
+    const filteredProducts = useMemo(() => {
+        if (!statusFilter) return searchedProducts;
+        return searchedProducts.filter((item) => getProductStatusLabel(item) === statusFilter);
+    }, [searchedProducts, statusFilter]);
+
+    const filteredStockTotal = useMemo(
+        () => filteredProducts.reduce((sum, item) => sum + Number(item.stock ?? 0), 0),
+        [filteredProducts]
+    );
 
     const openCreateModal = () => {
         setEditingId(null);
@@ -234,24 +314,69 @@ export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps
                     <button type="button" className="btn btn-primary btn-sm fw-semibold" onClick={openCreateModal}>
                         <i className="fa-solid fa-plus me-1"></i> Thêm sản phẩm
                     </button>
-                    <button type="button" className="btn btn-outline-dark btn-sm" onClick={onGoHome}>
-                        <i className="fa-solid fa-arrow-left me-1"></i> Về trang chủ
-                    </button>
+                </div>
+            </div>
+
+            <div className="row g-3 mb-4">
+                {filterCards.map((card) => {
+                    const isActive = statusFilter === card.value;
+                    return (
+                        <div className="col-6 col-md-3" key={card.label}>
+                            <button
+                                type="button"
+                                onClick={() => setStatusFilter((current) => (card.value && current === card.value ? '' : card.value))}
+                                className={`card w-100 text-start rounded-3 h-100 shadow-sm ${
+                                    isActive ? `border-2 ${card.activeBorder}` : 'border border-light-subtle'
+                                }`}
+                                aria-pressed={isActive}
+                            >
+                                <div className="card-body">
+                                    <div className="d-flex justify-content-between align-items-center mb-1">
+                                        <span className="small text-muted">{card.label}</span>
+                                        {isActive && <i className={`fa-solid fa-filter small ${card.textClass}`}></i>}
+                                    </div>
+                                    <div className={`fs-4 fw-bold ${card.textClass}`}>{card.count} mẫu</div>
+                                    <div className="text-muted" style={{ fontSize: '12px' }}>{card.subtext}</div>
+                                </div>
+                            </button>
+                        </div>
+                    );
+                })}
+            </div>
+
+            <div className="mb-4">
+                <div className="input-group input-group-lg shadow-sm rounded-3 overflow-hidden">
+                    <span className="input-group-text bg-white border-end-0 text-muted px-3">
+                        <i className="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input
+                        type="text"
+                        className="form-control border-start-0 shadow-none"
+                        placeholder="Tìm kiếm sản phẩm theo mã (BK-...), tên xe, thương hiệu hoặc danh mục..."
+                        aria-label="Tìm kiếm sản phẩm"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                    {search && (
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary border-start-0"
+                            onClick={() => setSearch('')}
+                            title="Xóa từ khóa tìm kiếm"
+                            aria-label="Xóa từ khóa tìm kiếm"
+                        >
+                            <i className="fa-solid fa-xmark"></i>
+                        </button>
+                    )}
                 </div>
             </div>
 
             <div className="card border-0 shadow-sm rounded-3 overflow-hidden">
                 <div className="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <span className="fw-semibold text-dark">Danh sách sản phẩm ({filteredProducts.length})</span>
-                    <div style={{ maxWidth: '300px', width: '100%' }}>
-                        <input
-                            type="text"
-                            className="form-control form-control-sm"
-                            placeholder="Tìm theo mã, tên, hãng, loại..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
-                    </div>
+                    <span className="fw-semibold text-dark">
+                        Danh sách sản phẩm ({filteredProducts.length} mẫu • Tồn kho: {filteredStockTotal})
+                        {statusFilter && <span className="badge bg-primary-subtle text-primary ms-2">{statusFilter}</span>}
+                    </span>
                 </div>
 
                 {loading ? (
@@ -306,17 +431,22 @@ export default function CatalogManagerPage({ onGoHome }: CatalogManagerPageProps
                                         </td>
                                         <td className="text-center fw-semibold">{item.stock}</td>
                                         <td className="text-center">
-                                                <span
-                                                    className={`badge ${
-                                                        item.status === 'Hết hàng'
-                                                            ? 'bg-secondary'
-                                                            : item.status === 'Sắp hết'
-                                                                ? 'bg-warning text-dark'
-                                                                : 'bg-success'
-                                                    }`}
-                                                >
-                                                    {item.status || 'Còn hàng'}
-                                                </span>
+                                            {(() => {
+                                                const statusLabel = getProductStatusLabel(item);
+                                                return (
+                                                    <span
+                                                        className={`badge ${
+                                                            statusLabel === 'Hết hàng'
+                                                                ? 'bg-secondary'
+                                                                : statusLabel === 'Sắp hết'
+                                                                    ? 'bg-warning text-dark'
+                                                                    : 'bg-success'
+                                                        }`}
+                                                    >
+                                                        {statusLabel}
+                                                    </span>
+                                                );
+                                            })()}
                                         </td>
                                         <td className="text-end text-nowrap">
                                             <div className="d-inline-flex gap-1">

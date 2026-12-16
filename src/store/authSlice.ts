@@ -23,6 +23,7 @@ export type AuthModalMode = 'login' | 'register';
 export interface AuthResult {
     success: boolean;
     message: string;
+    role?: string;
 }
 
 export interface AuthState {
@@ -58,7 +59,10 @@ export const initializeAuthSession = createAsyncThunk<User | null>(
                 phone: account.phone,
                 role: account.role,
             };
-            saveCurrentUser(currentUser);
+            const remember = !localStorage.getItem('current_user') && Boolean(sessionStorage.getItem('current_user'))
+                ? false
+                : true;
+            saveCurrentUser(currentUser, remember);
             return currentUser;
         } catch (error) {
             console.error('Không thể kiểm tra phiên đăng nhập:', error);
@@ -68,12 +72,12 @@ export const initializeAuthSession = createAsyncThunk<User | null>(
     }
 );
 
-export const loginUser = createAsyncThunk<User, { email: string; password: string }, { rejectValue: string }>(
+export const loginUser = createAsyncThunk<User, { email: string; password: string; remember?: boolean }, { rejectValue: string }>(
     'auth/loginUser',
-    async ({ email, password }, { rejectWithValue }) => {
+    async ({ email, password, remember = true }, { rejectWithValue }) => {
         try {
             const signedIn = await authenticateUser(email, password);
-            saveCurrentUser(signedIn);
+            saveCurrentUser(signedIn, remember);
             return signedIn;
         } catch (error) {
             return rejectWithValue(error instanceof Error ? error.message : 'Không thể đăng nhập.');

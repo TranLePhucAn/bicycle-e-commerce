@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth, type AuthModalMode } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
-import { requestPasswordReset, resetStoredPassword } from '../../services/authFakeService';
+import { readRememberedLogin, requestPasswordReset, resetStoredPassword, saveRememberedLogin } from '../../services/authFakeService';
+import { hasPermission } from '../../services/permissions';
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -12,13 +14,14 @@ export default function LoginModal() {
         authModalMode,
         setAuthModalMode,
         login,
-        quickLogin,
         register,
     } = useAuth();
     const { showToast } = useToast();
+    const navigate = useNavigate();
 
-    const [loginEmail, setLoginEmail] = useState('');
+    const [loginEmail, setLoginEmail] = useState(() => readRememberedLogin().email);
     const [loginPassword, setLoginPassword] = useState('');
+    const [rememberLogin, setRememberLogin] = useState(() => readRememberedLogin().remember);
     const [loginErrors, setLoginErrors] = useState<{ email?: string; password?: string }>({});
 
     const [regName, setRegName] = useState('');
@@ -44,6 +47,13 @@ export default function LoginModal() {
     useEffect(() => {
         setLoginErrors({});
         setRegErrors({});
+        if (isLoginModalOpen) {
+            const saved = readRememberedLogin();
+            setRememberLogin(saved.remember);
+            if (saved.remember && saved.email) {
+                setLoginEmail((current) => current || saved.email);
+            }
+        }
     }, [authModalMode, isLoginModalOpen]);
 
     if (!isLoginModalOpen) return null;
@@ -111,9 +121,17 @@ export default function LoginModal() {
             return;
         }
 
-        const res = await login(loginEmail, loginPassword);
+        const res = await login(loginEmail, loginPassword, rememberLogin);
         if (res.success) {
+            saveRememberedLogin(loginEmail, rememberLogin);
+            if (!rememberLogin) {
+                setLoginEmail('');
+            }
+            setLoginPassword('');
             showToast(res.message, 'success');
+            if (hasPermission(res.role, 'manage-catalog')) {
+                navigate('/manage');
+            }
         } else {
             showToast(res.message, 'danger');
             setLoginErrors((prev) => ({ ...prev, password: res.message }));
@@ -142,13 +160,6 @@ export default function LoginModal() {
         } else {
             showToast(res.message, 'danger');
             setRegErrors((prev) => ({ ...prev, email: res.message }));
-        }
-    };
-
-    const handleQuickLogin = async () => {
-        const res = await quickLogin();
-        if (res.success) {
-            showToast(res.message, 'success');
         }
     };
 
@@ -294,6 +305,7 @@ export default function LoginModal() {
                                         </span>
                                         <input
                                             type="email"
+                                            autoComplete="username"
                                             className={`form-control border-start-0 ${
                                                 loginErrors.email ? 'is-invalid' : ''
                                             }`}
@@ -312,7 +324,7 @@ export default function LoginModal() {
                                     </div>
                                 </div>
 
-                                <div className="mb-4">
+                                <div className="mb-3">
                                     <div className="d-flex justify-content-between align-items-center mb-1">
                                         <label className="form-label fw-semibold text-secondary small m-0">
                                             Mật khẩu <span className="text-danger">*</span>
@@ -324,6 +336,7 @@ export default function LoginModal() {
                                         </span>
                                         <input
                                             type={showLoginPassword ? 'text' : 'password'}
+                                            autoComplete="current-password"
                                             className={`form-control border-start-0 border-end-0 ${
                                                 loginErrors.password ? 'is-invalid' : ''
                                             }`}
@@ -350,15 +363,23 @@ export default function LoginModal() {
                                     </div>
                                 </div>
 
-                                <button
-                                    type="submit"
-                                    className="btn btn-primary w-100 py-2 fw-semibold rounded-3 mb-2 shadow-sm"
-                                >
-                                    <i className="fa-solid fa-arrow-right-to-bracket me-2"></i>
-                                    Đăng Nhập
-                                </button>
-
-                                <div className="text-end mb-2">
+                                <div className="d-flex justify-content-between align-items-center mb-3">
+                                    <div className="form-check m-0">
+                                        <input
+                                            className="form-check-input"
+                                            type="checkbox"
+                                            id="remember-login"
+                                            checked={rememberLogin}
+                                            onChange={(e) => {
+                                                const checked = e.target.checked;
+                                                setRememberLogin(checked);
+                                                if (!checked) saveRememberedLogin('', false);
+                                            }}
+                                        />
+                                        <label className="form-check-label small text-secondary" htmlFor="remember-login">
+                                            Lưu thông tin đăng nhập
+                                        </label>
+                                    </div>
                                     <button type="button" className="btn btn-link p-0 small text-decoration-none"
                                         onClick={() => { setResetEmail(loginEmail); setShowForgotPassword(true); }}>
                                         Quên mật khẩu?
@@ -366,13 +387,11 @@ export default function LoginModal() {
                                 </div>
 
                                 <button
-                                    type="button"
-                                    className="btn btn-outline-success w-100 py-2 fw-semibold rounded-3 mb-3"
-                                    onClick={handleQuickLogin}
-                                    title="Tự động đăng nhập với tài khoản an.tran@example.com"
+                                    type="submit"
+                                    className="btn btn-primary w-100 py-2 fw-semibold rounded-3 mb-3 shadow-sm"
                                 >
-                                    <i className="fa-solid fa-bolt me-2"></i>
-                                    Đăng Nhập Nhanh (Demo)
+                                    <i className="fa-solid fa-arrow-right-to-bracket me-2"></i>
+                                    Đăng Nhập
                                 </button>
 
                                 <div className="text-center pt-2 border-top">
