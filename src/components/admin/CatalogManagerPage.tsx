@@ -42,6 +42,17 @@ function getProductStatusLabel(product: BikeProduct): string {
     return product.status || ((product.stock ?? 0) === 0 ? 'Hết hàng' : (product.stock ?? 0) <= 5 ? 'Sắp hết' : 'Còn hàng');
 }
 
+function parseVndPrice(raw: string): number {
+    const cleaned = raw.trim().replace(/[.\s,]/g, '').replace(/(đ|vnd)$/i, '');
+    if (!cleaned || !/^\d+$/.test(cleaned)) return NaN;
+    return Number(cleaned);
+}
+
+function formatVndInput(raw: string): string {
+    const parsed = parseVndPrice(raw);
+    return Number.isFinite(parsed) ? parsed.toLocaleString('vi-VN') : raw;
+}
+
 export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
     const { showToast } = useToast();
     const { user } = useAuth();
@@ -196,8 +207,8 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
             name: product.name || '',
             brand: product.brand || '',
             category: product.category || DEFAULT_CATEGORIES[0],
-            price: String(product.price ?? ''),
-            originalPrice: product.originalPrice ? String(product.originalPrice) : '',
+            price: product.price !== undefined ? Number(product.price).toLocaleString('vi-VN') : '',
+            originalPrice: product.originalPrice ? Number(product.originalPrice).toLocaleString('vi-VN') : '',
             discount: product.discount || '',
             stock: String(product.stock ?? 0),
             image: product.image || 'bike01.png',
@@ -224,16 +235,16 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
         const name = form.name.trim();
         const brand = form.brand.trim();
         const category = form.category.trim();
-        const price = Number(form.price);
+        const price = parseVndPrice(form.price);
         const stock = Number(form.stock);
-        const originalPrice = form.originalPrice.trim() ? Number(form.originalPrice) : undefined;
+        const originalPrice = form.originalPrice.trim() ? parseVndPrice(form.originalPrice) : undefined;
 
         if (!name || !brand || !category) {
             showToast('Vui lòng nhập đầy đủ tên xe, thương hiệu và danh mục.', 'warning');
             return;
         }
         if (!Number.isFinite(price) || price < 0) {
-            showToast('Giá bán không hợp lệ.', 'warning');
+            showToast('Giá bán không hợp lệ (chỉ nhập số hoặc dấu chấm phân cách nghìn).', 'warning');
             return;
         }
         if (!Number.isInteger(stock) || stock < 0) {
@@ -560,22 +571,26 @@ export default function CatalogManagerPage(_props: CatalogManagerPageProps) {
                                         <div className="col-12 col-md-4">
                                             <label className="form-label small fw-semibold">Giá bán (đ) *</label>
                                             <input
-                                                type="number"
-                                                min={0}
+                                                type="text"
+                                                inputMode="numeric"
+                                                placeholder="8.590.000"
                                                 className="form-control"
                                                 value={form.price}
                                                 onChange={(e) => setForm({ ...form, price: e.target.value })}
+                                                onBlur={() => setForm((prev) => ({ ...prev, price: formatVndInput(prev.price) }))}
                                                 required
                                             />
                                         </div>
                                         <div className="col-12 col-md-4">
                                             <label className="form-label small fw-semibold">Giá gốc (đ)</label>
                                             <input
-                                                type="number"
-                                                min={0}
+                                                type="text"
+                                                inputMode="numeric"
+                                                placeholder="10.590.000"
                                                 className="form-control"
                                                 value={form.originalPrice}
                                                 onChange={(e) => setForm({ ...form, originalPrice: e.target.value })}
+                                                onBlur={() => setForm((prev) => ({ ...prev, originalPrice: prev.originalPrice.trim() ? formatVndInput(prev.originalPrice) : '' }))}
                                             />
                                         </div>
                                         <div className="col-12 col-md-4">

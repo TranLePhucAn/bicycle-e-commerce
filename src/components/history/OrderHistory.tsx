@@ -439,8 +439,9 @@ function OrderDetails({
     const [reviewDrafts, setReviewDrafts] = useState<Record<string, { rating: number; comment: string }>>(() => {
         if (!user) return {};
         return Object.fromEntries(order.items.map((item) => {
-            const review = getProductReview(order.id, item.id, user.id);
-            return [item.id, { rating: review?.rating ?? 0, comment: review?.comment ?? '' }];
+            const baseProductId = item.originalBikeId || item.id;
+            const review = getProductReview(order.id, baseProductId, user.id, item.id);
+            return [baseProductId, { rating: review?.rating ?? 0, comment: review?.comment ?? '' }];
         }));
     });
     const [returnRequest, setReturnRequest] = useState<ReturnRequest | null>(() =>
@@ -565,8 +566,9 @@ function OrderDetails({
                         <h5 className="fw-bold">Đánh giá sản phẩm</h5>
                         <div className="row g-3">
                             {order.items.map((item, index) => {
-                                const draft = reviewDrafts[item.id] ?? { rating: 0, comment: '' };
-                                const savedReview = user ? getProductReview(order.id, item.id, user.id) : null;
+                                const baseProductId = item.originalBikeId || item.id;
+                                const draft = reviewDrafts[baseProductId] ?? { rating: 0, comment: '' };
+                                const savedReview = user ? getProductReview(order.id, baseProductId, user.id, item.id) : null;
                                 return (
                                     <div className="col-12 col-lg-6" key={`${item.id}-${index}`}>
                                         <div className="border rounded p-3 h-100">
@@ -589,7 +591,7 @@ function OrderDetails({
                                                                 className="btn btn-link p-0 border-0 text-decoration-none"
                                                                 onClick={() => setReviewDrafts((current) => ({
                                                                     ...current,
-                                                                    [item.id]: { ...draft, rating },
+                                                                    [baseProductId]: { ...draft, rating },
                                                                 }))}
                                                                 aria-label={`${rating} sao`}
                                                             >
@@ -605,12 +607,12 @@ function OrderDetails({
                                                         value={draft.comment}
                                                         onChange={(event) => setReviewDrafts((current) => ({
                                                             ...current,
-                                                            [item.id]: { ...draft, comment: event.target.value },
+                                                            [baseProductId]: { ...draft, comment: event.target.value },
                                                         }))}
                                                         placeholder="Chia sẻ cảm nhận của bạn..."
                                                     />
                                                     <button type="button" className="btn btn-outline-primary btn-sm mt-2"
-                                                        onClick={() => handleSaveReview(item.id)}>
+                                                        onClick={() => handleSaveReview(baseProductId)}>
                                                         Lưu đánh giá
                                                     </button>
                                                 </>
